@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seguridad fácil</title>
-<meta name="claude:search" content="Web de repaso de seguridad informática para principiantes adultos, en español. Se avanza por 21 temas con pantallas cortas, ejemplos cotidianos, preguntas, prácticas interactivas (detectar un correo falso, probar contraseñas, matriz de riesgos, cortafuegos, cifrado César) , tarjetas de repaso y casos prácticos guiados con empresas ficticias (auditoría, matriz de permisos, plano de oficina). Letra grande, botones amplios y mapa de temas como una línea de metro.">
+<meta name="claude:search" content="Web de repaso de seguridad informática para principiantes adultos, en español. Se avanza por 22 temas con pantallas cortas, ejemplos cotidianos, preguntas, prácticas interactivas (detectar un correo falso, probar contraseñas, matriz de riesgos, cortafuegos, cifrado César) , tarjetas de repaso y casos prácticos guiados con empresas ficticias (auditoría, matriz de permisos, plano de oficina). Letra grande, botones amplios y mapa de temas como una línea de metro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -470,6 +470,17 @@ input[type=range]{width:100%;max-width:28rem;height:44px;accent-color:var(--u1)}
 .tsteps{max-height:18rem;overflow:auto}.tsteps li.now{background:color-mix(in srgb,var(--u3) 12%,transparent);border-radius:10px;padding-left:6px}
 .tw .rside h3{margin:.2em 0 .3em}
 @media(max-width:760px){.tout{height:15rem}.tw .rside{order:-1}.tsteps{display:none}}
+.pbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:.3rem 0 .7rem}.pbar i{display:block;height:100%;background:var(--u3);border-radius:99px}
+.pcalc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:.6rem 0}
+.pcol{background:var(--soft);border-radius:18px;padding:10px;text-align:center}
+.pcol>b{display:block;font-size:.92rem;margin-bottom:6px}
+.pbits{display:flex;justify-content:center;gap:6px}
+.pbit{min-width:48px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 1.2rem ui-monospace,Consolas,monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pbit small{font:700 .75rem Nunito,sans-serif;opacity:.75}
+.pbit.on{background:var(--u3);border-color:var(--u3);color:#fff}
+.psum{display:block;margin-top:6px;font-weight:700}
+.pres{font-size:1.1rem;text-align:center;margin:.4rem 0}.pres code{font:800 1.05rem ui-monospace,Consolas,monospace;background:var(--soft);padding:2px 8px;border-radius:8px}
+@media(max-width:600px){.pcalc{grid-template-columns:1fr}}
 .pmt{display:flex;gap:12px;background:var(--soft);border-radius:20px;padding:12px 16px;margin:.8rem 0}
 .pmt.good{background:light-dark(#e9f8ef,#15301f);border:3px dashed var(--u2)}
 .pbad,.pgood{display:inline-block;font-weight:800;font-size:.78rem;border-radius:999px;padding:2px 10px;background:var(--badb);color:var(--bad)}
@@ -531,6 +542,7 @@ const IC = {
   terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
   chispa: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
   boveda: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M12 17v-1.5M15.5 12H17M7 12h1.5M6 20v1M18 20v1"/>',
+  usuarios: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16.5 14.6c2.8.2 4.6 2 5 5"/>',
   candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
   edificio: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/>',
   persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
@@ -1786,6 +1798,431 @@ PR.terminal = (el, p) => {
   if (!M.out.length) M.out.push('<span class="tt">Bienvenida a la terminal de prácticas. Es de mentira: aquí no se puede romper nada.</span>', '<span class="tt">Escribe un comando y pulsa Intro. Escribe ayuda para ver la lista.</span>', '');
   paint();
 };
+
+/* ---------- terminal de permisos y usuarios (Linux, sesión 02) ---------- */
+const TPM = {};
+PR.permisos = (el, p) => {
+  const modo = p.modo || 'permisos';
+  const fresh = () => {
+    const D = (m, o = 'root', g = o) => ({ t: 'd', m, o, g }), F = (m, o = 'root', g = o, c = '') => ({ t: 'f', m, o, g, c });
+    return {
+      fs: { '/': D(0o755), '/home': D(0o755), '/home/alumno': D(0o750, 'alumno'), '/home/alumno/.bashrc': F(0o644, 'alumno', 'alumno', '# configuración de la terminal\n'), '/home/alumno/.profile': F(0o644, 'alumno', 'alumno', '# perfil del usuario\n'), '/root': D(0o700), '/etc': D(0o755), '/etc/passwd': F(0o644), '/etc/group': F(0o644), '/etc/shadow': F(0o640, 'root', 'shadow'), '/opt': D(0o755) },
+      users: { root: { uid: 0, home: '/root', pw: '-' }, alumno: { uid: 1000, home: '/home/alumno', pw: '-', gec: 'alumno,,,' } },
+      groups: { root: { gid: 0, mem: [] }, adm: { gid: 4, mem: ['alumno'] }, sudo: { gid: 27, mem: ['alumno'] }, shadow: { gid: 42, mem: [] }, users: { gid: 100, mem: ['alumno'] }, alumno: { gid: 1000, mem: [] } },
+      user: 'alumno', stack: [], cwd: '/home/alumno', out: [], hist: [], step: 0, flags: {}, pend: null, sudoNote: 0
+    };
+  };
+  if (!TPM[modo]) TPM[modo] = fresh();
+  const M = TPM[modo];
+  const base = s => s.split('/').pop(), dir = s => s.slice(0, s.lastIndexOf('/')) || '/';
+  const home = (u = M.user) => (M.users[u] || {}).home || '/';
+  const res = (pth) => {
+    if (!pth || pth === '~') return home();
+    let parts = pth.startsWith('/') ? [] : pth.startsWith('~/') ? home().split('/').filter(Boolean) : M.cwd.split('/').filter(Boolean);
+    if (pth.startsWith('~/')) pth = pth.slice(2);
+    for (const x of pth.split('/')) { if (!x || x === '.') continue; if (x === '..') parts.pop(); else parts.push(x); }
+    return '/' + parts.join('/');
+  };
+  const kids = d => Object.keys(M.fs).filter(k => k !== d && k !== '/' && dir(k) === d).sort((a, b) => base(a).localeCompare(base(b)));
+  const short = d => { const h = home(); return d === h ? '~' : d.startsWith(h + '/') ? '~' + d.slice(h.length) : d; };
+  const tok = s => { const r = []; let cur = '', q = null, has = false; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (q) { if (ch === q) q = null; else cur += ch; continue; } if (ch === '"' || ch === "'") { q = ch; has = true; continue; } if (ch === '>') { if (cur || has) { r.push(cur); cur = ''; has = false; } if (s[i + 1] === '>') { r.push('>>'); i++; } else r.push('>'); continue; } if (/\s/.test(ch)) { if (cur || has) { r.push(cur); cur = ''; has = false; } continue; } cur += ch; } if (cur || has) r.push(cur); return r; };
+  const NOEX = 'No existe el archivo o el directorio', DEN = 'Permiso denegado', NOP = 'Operación no permitida';
+  const now = new Date(), MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const stamp = `${MES[now.getMonth()]} ${String(now.getDate()).padStart(2, ' ')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  /* usuarios y grupos */
+  const gid = g => M.groups[g] ? M.groups[g].gid : '?';
+  const primary = u => M.groups[u] ? u : (u === 'root' ? 'root' : 'users');
+  const ugroups = u => [primary(u)].concat(Object.keys(M.groups).filter(g => g !== primary(u) && M.groups[g].mem.includes(u)).sort((a, b) => gid(a) - gid(b)));
+  const inG = (u, g) => ugroups(u).includes(g);
+  const passwdTxt = () => ['root:x:0:0:root:/root:/bin/bash', 'daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin', 'bin:x:2:2:bin:/bin:/usr/sbin/nologin', 'sys:x:3:3:sys:/dev:/usr/sbin/nologin', 'www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin', 'nobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin'].concat(Object.keys(M.users).filter(u => u !== 'root').map(u => `${u}:x:${M.users[u].uid}:${gid(primary(u))}:${M.users[u].gec || ''}:${M.users[u].home}:/bin/bash`)).join('\n') + '\n';
+  const groupTxt = () => Object.keys(M.groups).sort((a, b) => gid(a) - gid(b)).map(g => `${g}:x:${gid(g)}:${M.groups[g].mem.join(',')}`).join('\n') + '\n';
+  const content = k => k === '/etc/passwd' ? passwdTxt() : k === '/etc/group' ? groupTxt() : k === '/etc/shadow' ? Object.keys(M.users).map(u => `${u}:$y$j9T$••••••••••••:20433:0:99999:7:::`).join('\n') + '\n' : M.fs[k].c;
+  /* permisos */
+  const can = (n, bit, u = M.user) => { if (u === 'root') return bit !== 1 || n.t === 'd' || (n.m & 0o111) !== 0; const c = n.o === u ? (n.m >> 6) & 7 : inG(u, n.g) ? (n.m >> 3) & 7 : n.m & 7; return (c & bit) !== 0; };
+  const reach = r => { let c = ''; for (const s of r.split('/').filter(Boolean).slice(0, -1)) { c += '/' + s; const n = M.fs[c]; if (!n) return 'no'; if (n.t !== 'd') return 'nodir'; if (!can(n, 1)) return 'den'; } if (M.fs['/'] && !can(M.fs['/'], 1)) return 'den'; return 'ok'; };
+  const perms = m => [6, 3, 0].map(s => ((m >> s) & 4 ? 'r' : '-') + ((m >> s) & 2 ? 'w' : '-') + ((m >> s) & 1 ? 'x' : '-')).join('');
+  const size = k => M.fs[k].t === 'd' ? 4096 : new Blob([content(k)]).size;
+  const lsLine = (k, name) => { const n = M.fs[k]; return `${n.t === 'd' ? 'd' : '-'}${perms(n.m)} ${n.t === 'd' ? 2 : 1} ${n.o.padEnd(7)} ${n.g.padEnd(12)} ${String(size(k)).padStart(4, ' ')} ${stamp} ${n.t === 'd' ? `<b class="td">${esc(name)}</b>` : esc(name)}`; };
+  const parent = (r, cmd, x, verb) => { const st = reach(r); if (st === 'den') return `${cmd}: ${verb} '${x}': ${DEN}`; const d = M.fs[dir(r)]; if (!d || st === 'no') return `${cmd}: ${verb} '${x}': ${NOEX}`; if (d.t !== 'd' || st === 'nodir') return `${cmd}: ${verb} '${x}': No es un directorio`; if (!can(d, 2) || !can(d, 1)) return `${cmd}: ${verb} '${x}': ${DEN}`; return ''; };
+  const mk = (t, r) => { const u = M.user, g = primary(u); M.fs[r] = t === 'd' ? { t: 'd', m: 0o755, o: u, g } : { t: 'f', m: 0o644, o: u, g, c: '' }; };
+  const parseMode = (spec, m) => {
+    if (/^[0-7]{3,4}$/.test(spec)) return parseInt(spec.slice(-3), 8);
+    let r = m;
+    for (const cl of spec.split(',')) {
+      const x = /^([ugoa]*)([+\-=])([rwx]*)$/.exec(cl); if (!x) return null;
+      const who = (x[1] || 'a').replace('a', 'ugo'), bits = (x[3].includes('r') ? 4 : 0) | (x[3].includes('w') ? 2 : 0) | (x[3].includes('x') ? 1 : 0);
+      for (const w of new Set(who)) { const s = w === 'u' ? 6 : w === 'g' ? 3 : 0; if (x[2] === '+') r |= bits << s; else if (x[2] === '-') r &= ~(bits << s); else r = (r & ~(7 << s)) | (bits << s); }
+    }
+    return r;
+  };
+  const ask = (label, mask, cb) => { M.pend = { label, mask, cb }; };
+  const newPw = (u, done) => ask('Nueva contraseña: ', 1, a => {
+    if (!a) { M.out.push('<span class="te">No se ha introducido ninguna contraseña.</span>'); return newPw(u, done); }
+    ask('Vuelva a escribir la nueva contraseña: ', 1, b => {
+      if (a !== b) { M.out.push('<span class="te">Las contraseñas no coinciden.</span>', '<span class="tt">💡 Escribe la misma contraseña las dos veces. Usa una inventada para la práctica.</span>'); return newPw(u, done); }
+      M.users[u].pw = a; M.out.push('passwd: contraseña actualizada correctamente'); done && done();
+    });
+  });
+  const run = (line, info) => {
+    const o = [];
+    let a = tok(line.trim());
+    if (!a.length) return o;
+    const err = s => { o.push(`<span class="te">${esc(s)}</span>`); info.bad = 1; }, tip = s => o.push(`<span class="tt">💡 ${esc(s)}</span>`), note = s => o.push(`<span class="tt">${esc(s)}</span>`);
+    if (line.includes('|')) {
+      const [l, r] = line.split('|').map(s => s.trim()), rt = tok(r);
+      if (rt[0] !== 'grep' || !rt[1]) { err('En esta práctica solo se puede usar | con grep (por ejemplo: cat /etc/passwd | grep alumno).'); return o; }
+      const left = run(l, info); let re; try { re = new RegExp(rt[rt.length - 1]); } catch (e) { err('grep: patrón no válido'); return o; }
+      return left.filter(x => x.includes('class="te"') || re.test(x.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')));
+    }
+    let cmd = a[0], args = a.slice(1);
+    if (cmd === 'sudo') {
+      if (!args.length) { err('uso: sudo orden'); return o; }
+      if (M.user !== 'root' && !inG(M.user, 'sudo')) { err(`${M.user} no está en el archivo sudoers.`); tip('Solo los usuarios del grupo sudo pueden usar sudo. Vuelve a tu usuario con exit.'); return o; }
+      if (args[0] === 'su' || args[0] === '-i' || args[0] === '-s' || args[0] === 'bash') { err('sudo: bloqueado en las prácticas.'); tip('Quedarse como root todo el rato es peligroso. Usa sudo solo delante de cada orden que lo necesite.'); return o; }
+      if (!M.sudoNote++ && M.user !== 'root') note(`[sudo] contraseña para ${M.user}: (en Ubuntu de verdad aquí escribes tu contraseña y no se ve; en la práctica la damos por buena)`);
+      const prev = M.user; M.user = 'root'; info.sudo = 1; const r = run(a.slice(1).join(' ').replace(/^/, ''), info); M.user = prev; return o.concat(r);
+    }
+    info.argv = a; info.as = M.user;
+    const opts = args.filter(x => /^-\w/.test(x)).join('').replace(/-/g, ''), pos = args.filter(x => !/^-\w/.test(x));
+    const root = M.user === 'root';
+    switch (cmd) {
+      case 'pwd': o.push(esc(M.cwd)); break;
+      case 'whoami': o.push(M.user); break;
+      case 'hostname': o.push('equipo'); break;
+      case 'clear': M.out = []; info.clear = 1; break;
+      case 'history': M.hist.concat(line).forEach((h, i) => o.push(`${String(i + 1).padStart(5, ' ')}  ${esc(h)}`)); break;
+      case 'ls': {
+        const all = opts.includes('a'), lon = opts.includes('l'), dOnly = opts.includes('d');
+        const targets = pos.length ? pos : ['.'];
+        targets.forEach((t, i) => {
+          const r = res(t), n = M.fs[r], st = reach(r);
+          if (st === 'den') return err(`ls: no se puede acceder a '${t}': ${DEN}`);
+          if (!n) return err(`ls: no se puede acceder a '${t}': ${NOEX}`);
+          info.ls = (info.ls || []).concat(r); info.lsl = lon;
+          if (n.t === 'f' || dOnly) return o.push(lon ? lsLine(r, t) : n.t === 'd' ? `<b class="td">${esc(t)}</b>` : esc(t));
+          if (!can(n, 4)) return err(`ls: no se puede abrir el directorio '${t}': ${DEN}`);
+          const ks = kids(r).filter(k => all || !base(k).startsWith('.'));
+          if (targets.length > 1) o.push(esc(t) + ':');
+          if (lon) { o.push('total ' + ks.length * 4); if (all) o.push(lsLine(r, '.'), lsLine(dir(r), '..')); ks.forEach(k => o.push(lsLine(k, base(k)))); }
+          else { const names = (all ? ['<b class="td">.</b>', '<b class="td">..</b>'] : []).concat(ks.map(k => M.fs[k].t === 'd' ? `<b class="td">${esc(base(k))}</b>` : esc(base(k)))); if (names.length) o.push(names.join('  ')); }
+          if (i < targets.length - 1) o.push('');
+        });
+        break;
+      }
+      case 'cd': { const t = pos[0], r = res(t), st = reach(r), n = M.fs[r]; if (st === 'den' || (n && n.t === 'd' && !can(n, 1))) err(`bash: cd: ${t}: ${DEN}`); else if (!n) err(`bash: cd: ${t}: ${NOEX}`); else if (n.t !== 'd') err(`bash: cd: ${t}: No es un directorio`); else M.cwd = r; break; }
+      case 'mkdir': if (!pos.length) { err('mkdir: falta un operando'); break; } pos.forEach(x => { const r = res(x); if (M.fs[r]) return err(`mkdir: no se puede crear el directorio «${x}»: El archivo ya existe`); if (opts.includes('p') && !M.fs[dir(r)]) { let c = ''; for (const s of r.split('/').filter(Boolean)) { c += '/' + s; if (!M.fs[c]) { const e = parent(c, 'mkdir', x, 'no se puede crear el directorio'); if (e) return err(e); mk('d', c); } } return; } const e = parent(r, 'mkdir', x, 'no se puede crear el directorio'); if (e) return err(e.replace(/'/g, '«').replace(/«:/, '»:')); mk('d', r); }); break;
+      case 'touch': if (!pos.length) { err('touch: falta un operando'); break; } pos.forEach(x => { const r = res(x); if (M.fs[r]) { if (reach(r) === 'den' || !can(M.fs[r], 2) && M.fs[r].o !== M.user && !root) err(`touch: no se puede efectuar 'touch' sobre '${x}': ${DEN}`); return; } const e = parent(r, 'touch', x, "no se puede efectuar 'touch' sobre"); if (e) return err(e); mk('f', r); }); break;
+      case 'echo': {
+        const k = args.findIndex(x => x === '>' || x === '>>'), text = (k < 0 ? args : args.slice(0, k)).join(' ');
+        if (k < 0) { o.push(esc(text)); break; }
+        const f = args[k + 1]; if (!f) { err('bash: error sintáctico cerca del elemento inesperado «newline»'); break; }
+        const r = res(f), n = M.fs[r];
+        if (n && n.t === 'd') { err(`bash: ${f}: Es un directorio`); break; }
+        if (n) { if (reach(r) === 'den' || !can(n, 2)) { err(`bash: ${f}: ${DEN}`); if (info.sudo) tip('Ojo: sudo no sirve con > porque quien escribe el archivo es tu terminal, no la orden. Escribe el texto como tu usuario o ajusta los permisos.'); break; } n.c = args[k] === '>>' ? n.c + text + '\n' : text + '\n'; }
+        else { const e = parent(r, 'bash', f, 'no se puede crear'); if (e) { err(`bash: ${f}: ${/Permiso/.test(e) ? DEN : NOEX}`); break; } mk('f', r); M.fs[r].c = text + '\n'; }
+        break;
+      }
+      case 'cat': case 'grep': {
+        let pat = null, files = pos;
+        if (cmd === 'grep') { if (pos.length < 2) { err('grep: escribe grep, lo que buscas y el archivo (por ejemplo: grep alumno /etc/passwd)'); break; } try { pat = new RegExp(pos[0], opts.includes('i') ? 'i' : ''); } catch (e) { err('grep: patrón no válido'); break; } files = pos.slice(1); }
+        if (!files.length) { err('cat: falta un archivo (escribe cat y el nombre del archivo)'); break; }
+        files.forEach(x => { const r = res(x), n = M.fs[r]; if (reach(r) === 'den') return err(`${cmd}: ${x}: ${DEN}`); if (!n) return err(`${cmd}: ${x}: ${NOEX}`); if (n.t === 'd') return err(`${cmd}: ${x}: Es un directorio`); if (!can(n, 4)) { err(`${cmd}: ${x}: ${DEN}`); if (r === '/etc/shadow') tip('/etc/shadow guarda las contraseñas cifradas: solo root puede leerlo. Por eso en /etc/passwd aparece una x.'); return; } const c = content(r); if (c) c.replace(/\n$/, '').split('\n').filter(l => !pat || pat.test(l)).forEach(l => o.push(esc(l))); info.cat = r; });
+        break;
+      }
+      case 'cp': case 'mv': {
+        if (pos.length < 2) { err(`${cmd}: falta el destino (${cmd} origen destino)`); break; }
+        const s = res(pos[0]), n = M.fs[s]; let d = res(pos[1]);
+        if (!n) { err(`${cmd}: no se puede efectuar 'stat' sobre '${pos[0]}': ${NOEX}`); break; }
+        if (cmd === 'cp' && n.t === 'd') { err(`cp: -r no especificado; se omite el directorio '${pos[0]}'`); break; }
+        if (cmd === 'cp' && !can(n, 4)) { err(`cp: no se puede abrir '${pos[0]}' para lectura: ${DEN}`); break; }
+        if (M.fs[d] && M.fs[d].t === 'd') d = d + '/' + base(s);
+        const e = parent(d, cmd, pos[1], cmd === 'cp' ? 'no se puede crear el fichero regular' : 'no se puede mover a'); if (e) { err(e); break; }
+        if (cmd === 'cp') { mk('f', d); M.fs[d].c = n.c; break; }
+        const e2 = parent(s, 'mv', pos[0], 'no se puede mover'); if (e2) { err(e2); break; }
+        if (d === s) break; if (d.startsWith(s + '/')) { err(`mv: no se puede mover '${pos[0]}' a un subdirectorio de sí mismo`); break; }
+        Object.keys(M.fs).filter(k => k === s || k.startsWith(s + '/')).forEach(k => { M.fs[d + k.slice(s.length)] = M.fs[k]; delete M.fs[k]; });
+        if (M.cwd === s || M.cwd.startsWith(s + '/')) M.cwd = d + M.cwd.slice(s.length);
+        break;
+      }
+      case 'rm': case 'rmdir':
+        if (cmd === 'rm' && /r|f/i.test(opts)) { err('rm: opción bloqueada en las prácticas.'); tip('rm -r y rm -rf borran carpetas enteras sin preguntar, y con sudo pueden romper el sistema. Borra archivo por archivo.'); break; }
+        if (!pos.length) { err(`${cmd}: falta un operando`); break; }
+        pos.forEach(x => { const r = res(x), n = M.fs[r]; if (!n) return err(`${cmd}: no se puede borrar '${x}': ${NOEX}`); if (cmd === 'rm' && n.t === 'd') return err(`rm: no se puede borrar '${x}': Es un directorio`); if (cmd === 'rmdir' && n.t !== 'd') return err(`rmdir: fallo al borrar '${x}': No es un directorio`); if (cmd === 'rmdir' && kids(r).length) return err(`rmdir: fallo al borrar '${x}': El directorio no está vacío`); if (/^\/(etc|opt|home|root)?$/.test(r) || r.startsWith('/etc/') || Object.values(M.users).some(u => u.home === r)) return err(`${cmd}: no se puede borrar '${x}': bloqueado en las prácticas`); if (M.cwd === r || M.cwd.startsWith(r + '/')) return err(`rmdir: fallo al borrar '${x}': Estás dentro de esa carpeta`); const e = parent(r, cmd, x, 'no se puede borrar'); if (e) return err(e); delete M.fs[r]; });
+        break;
+      case 'chmod': {
+        const fl = args.filter(x => x !== '-R'), spec = fl[0], files = fl.slice(1);
+        if (!spec || !files.length) { err('chmod: falta un operando (chmod permisos archivo)'); break; }
+        if (parseMode(spec, 0) === null) { err(`chmod: modo inválido: «${spec}»`); tip('Ejemplos válidos: u+x, g-w, o=, a+r, 755, 644, 600.'); break; }
+        files.forEach(x => { const r = res(x), n = M.fs[r]; if (reach(r) === 'den') return err(`chmod: no se puede acceder a '${x}': ${DEN}`); if (!n) return err(`chmod: no se puede acceder a '${x}': ${NOEX}`); if (!root && n.o !== M.user) { err(`chmod: cambiando los permisos de '${x}': ${NOP}`); return tip('Solo el propietario del archivo (o root con sudo) puede cambiar sus permisos.'); } n.m = parseMode(spec, n.m); info.chmod = r; });
+        if (/^[0-7]*7$/.test(spec) && spec.length === 3 && spec[2] === '7') tip('El último 7 da todos los permisos a cualquier usuario del sistema. Casi nunca es buena idea.');
+        break;
+      }
+      case 'chown': case 'chgrp': {
+        const fl = args.filter(x => x !== '-R'), spec = fl[0], files = fl.slice(1);
+        if (!spec || !files.length) { err(`${cmd}: falta un operando (${cmd === 'chown' ? 'chown usuario:grupo archivo' : 'chgrp grupo archivo'})`); break; }
+        let nu = null, ng = null;
+        if (cmd === 'chgrp') ng = spec; else { const [u, g] = spec.split(':'); nu = u || null; ng = spec.includes(':') ? (g || (u ? primary(u) : null)) : null; }
+        if (nu && !M.users[nu]) { err(`chown: usuario inválido: «${spec}»`); tip('Ese usuario no existe. Créalo antes con sudo adduser.'); break; }
+        if (ng && !M.groups[ng]) { err(`${cmd}: grupo inválido: «${spec}»`); tip('Ese grupo no existe. Créalo antes con sudo groupadd.'); break; }
+        files.forEach(x => { const r = res(x), n = M.fs[r]; if (reach(r) === 'den') return err(`${cmd}: no se puede acceder a '${x}': ${DEN}`); if (!n) return err(`${cmd}: no se puede acceder a '${x}': ${NOEX}`); if (!root && (nu || n.o !== M.user || !inG(M.user, ng))) { err(`${cmd}: cambiando ${nu ? 'el propietario' : 'el grupo'} de '${x}': ${NOP}`); return tip('Cambiar el propietario es cosa del administrador: pon sudo delante.'); } if (nu) n.o = nu; if (ng) n.g = ng; info.chown = r; });
+        break;
+      }
+      case 'id': case 'groups': {
+        const u = pos[0] || M.user;
+        if (!M.users[u]) { err(`${cmd}: «${u}»: no existe ese usuario`); break; }
+        const gs = ugroups(u);
+        o.push(cmd === 'id' ? `uid=${M.users[u].uid}(${u}) gid=${gid(gs[0])}(${gs[0]}) grupos=${gs.map(g => `${gid(g)}(${g})`).join(',')}` : (pos[0] ? `${u} : ` : '') + gs.join(' '));
+        info.who = u; break;
+      }
+      case 'getent': {
+        const db = pos[0], k = pos[1];
+        if (db !== 'group' && db !== 'passwd') { err('getent: escribe getent group nombre o getent passwd nombre'); break; }
+        const lines = (db === 'group' ? groupTxt() : passwdTxt()).trim().split('\n').filter(l => !k || l.startsWith(k + ':'));
+        if (!lines.length) { info.bad = 1; break; }
+        lines.forEach(l => o.push(esc(l))); info.who = k; info.getent = db; break;
+      }
+      case 'adduser': case 'useradd': {
+        const u = pos[pos.length - 1];
+        if (cmd === 'useradd') { err('useradd: en la práctica usamos adduser.'); tip('useradd es la versión «seca»: no crea la carpeta personal ni pide contraseña. En Ubuntu usa sudo adduser nombre.'); break; }
+        if (!root) { err('fatal: Solo root puede añadir un usuario o un grupo al sistema.'); tip('Crear usuarios es tarea del administrador: escribe sudo adduser ' + (u || 'nombre')); break; }
+        if (!u) { err('fatal: Solo se permite un nombre: escribe adduser nombre'); break; }
+        if (M.users[u]) { err(`fatal: El usuario «${u}» ya existe.`); break; }
+        if (!/^[a-z][a-z0-9_-]*$/.test(u)) { err(`fatal: «${u}» no es un nombre válido.`); tip('Usa minúsculas, sin espacios ni tildes. Por ejemplo: alumno2.'); break; }
+        const id = Math.max(1000, ...Object.values(M.users).map(x => x.uid), ...Object.values(M.groups).map(x => x.gid).filter(x => x < 60000)) + 1;
+        M.groups[u] = { gid: id, mem: [] }; M.users[u] = { uid: id, home: '/home/' + u, pw: null, gec: ',,,' };
+        M.fs['/home/' + u] = { t: 'd', m: 0o750, o: u, g: u }; M.fs['/home/' + u + '/.bashrc'] = { t: 'f', m: 0o644, o: u, g: u, c: '# configuración de la terminal\n' };
+        o.push(`info: Añadiendo el usuario «${u}» ...`, `info: Seleccionando UID/GID de: ${id} ...`, `info: Añadiendo el nuevo grupo «${u}» (${id}) ...`, `info: Añadiendo el nuevo usuario «${u}» (${id}) con grupo «${u} (${id})» ...`, `info: Creando el directorio personal «/home/${u}» ...`, `info: Copiando los ficheros desde «/etc/skel» ...`);
+        o.push('<span class="tt">💡 Ahora te pedirá una contraseña dos veces. Al escribirla no se ve nada: es normal. Usa una inventada.</span>');
+        info.added = u;
+        newPw(u, () => {
+          M.out.push(`Cambiando la información de usuario para ${u}`, 'Introduzca el nuevo valor, o presione INTRO para el predeterminado');
+          ask('\tNombre completo []: ', 0, nm => {
+            M.users[u].gec = (nm || '') + ',,,';
+            M.out.push('\tNúmero de habitación []: ', '\tTeléfono del trabajo []: ', '\tTeléfono de casa []: ', '\tOtro []: ', '<span class="tt">💡 Estos datos son opcionales: en la práctica los dejamos vacíos.</span>');
+            ask('¿Es correcta la información? [S/n] ', 0, () => { M.out.push(`info: Añadiendo el nuevo usuario «${u}» a los grupos adicionales ...`, `info: Añadiendo el usuario «${u}» al grupo «users» ...`); M.groups.users.mem.push(u); });
+          });
+        });
+        break;
+      }
+      case 'passwd': {
+        const u = pos[0] || M.user;
+        if (!M.users[u]) { err(`passwd: el usuario «${u}» no existe`); break; }
+        if (u !== M.user && !root) { err(`passwd: Debe ser root para cambiar la contraseña de ${u}.`); tip('Pon sudo delante: sudo passwd ' + u); break; }
+        if (u === 'alumno' || u === 'root') { err('passwd: bloqueado en las prácticas para ' + u + '.'); tip('Practica con los usuarios que tú crees, por ejemplo: sudo passwd alumno2'); break; }
+        o.push(`<span class="tt">💡 Escribe la nueva contraseña de ${esc(u)} dos veces (no se ve al escribir).</span>`);
+        newPw(u); info.passwd = u; break;
+      }
+      case 'su': {
+        const u = pos.find(x => x !== '-') || 'root';
+        if (u === 'root') { err('su: bloqueado en las prácticas.'); tip('Entrar como root es peligroso. Usa sudo delante de cada orden que lo necesite.'); break; }
+        if (!M.users[u]) { err(`su: el usuario ${u} no existe o la entrada del usuario no contiene todos los campos requeridos`); break; }
+        const go = () => { M.stack.push({ user: M.user, cwd: M.cwd }); M.user = u; if (args.includes('-') || args.includes('-l')) M.cwd = home(u); else if (reach(M.cwd) === 'den' || !can(M.fs[M.cwd], 1)) M.cwd = home(u); };
+        if (root) { go(); info.su = u; break; }
+        if (!M.users[u].pw) { err('su: Fallo de autenticación'); tip(`${u} no tiene contraseña todavía. Pónsela con sudo passwd ${u}.`); break; }
+        ask('Contraseña: ', 1, a => { if (a === M.users[u].pw) { go(); M.flags.su = u; } else M.out.push('<span class="te">su: Fallo de autenticación</span>', '<span class="tt">💡 Es la contraseña que le pusiste a ' + esc(u) + ' al crearlo.</span>'); });
+        break;
+      }
+      case 'exit': case 'logout':
+        if (!M.stack.length) { note('Aquí no se cierra la terminal: ya estás en tu usuario, alumno.'); break; }
+        { const s = M.stack.pop(); M.user = s.user; M.cwd = s.cwd; o.push('cerrar sesión'); info.exit = 1; } break;
+      case 'groupadd': {
+        const g = pos[0];
+        if (!root) { err('groupadd: Permiso denegado.'); tip('Crear grupos es tarea del administrador: sudo groupadd ' + (g || 'nombre')); break; }
+        if (!g) { err('groupadd: falta el nombre del grupo'); break; }
+        if (M.groups[g]) { err(`groupadd: el grupo «${g}» ya existe`); break; }
+        if (!/^[a-z][a-z0-9_-]*$/.test(g)) { err(`groupadd: «${g}» no es un nombre de grupo válido`); break; }
+        M.groups[g] = { gid: Math.max(1000, ...Object.values(M.groups).map(x => x.gid).filter(x => x < 60000), ...Object.values(M.users).map(x => x.uid)) + 1, mem: [] }; break;
+      }
+      case 'usermod': case 'gpasswd': {
+        if (cmd === 'gpasswd') { err('gpasswd: en la práctica usamos usermod -aG.'); break; }
+        const hasA = opts.includes('a'), hasG = opts.includes('G'), u = pos[pos.length - 1], gl = pos.length >= 2 ? pos[0] : null;
+        if (!hasG || !gl || !u) { err('usermod: escribe usermod -aG grupo usuario'); break; }
+        if (!root) { err('usermod: Permiso denegado.'); tip('Pon sudo delante: sudo usermod -aG ' + gl + ' ' + u); break; }
+        if (!M.users[u]) { err(`usermod: el usuario «${u}» no existe`); break; }
+        const gs = gl.split(','), bad = gs.find(g => !M.groups[g]); if (bad) { err(`usermod: el grupo «${bad}» no existe`); break; }
+        if (!hasA) { const lost = ugroups(u).slice(1).filter(g => !gs.includes(g)); Object.values(M.groups).forEach(g => { g.mem = g.mem.filter(x => x !== u); }); if (lost.length) tip(`Sin la -a, -G ha QUITADO a ${u} de: ${lost.join(', ')}. Usa siempre -aG para añadir sin quitar.${lost.includes('sudo') ? ' Ha perdido sudo: pulsa «Empezar de nuevo» si te pasa con alumno.' : ''}`); }
+        gs.forEach(g => { if (!M.groups[g].mem.includes(u)) M.groups[g].mem.push(u); }); info.usermod = u; break;
+      }
+      case 'apt': case 'apt-get':
+        if (!root) { err('E: No se pudo abrir el fichero de bloqueo /var/lib/apt/lists/lock - open (13: Permiso denegado)'); tip('Actualizar el sistema es cosa del administrador: sudo apt update'); break; }
+        if (pos[0] === 'update') o.push('Obj:1 http://archive.ubuntu.com/ubuntu noble InRelease', 'Obj:2 http://security.ubuntu.com/ubuntu noble-security InRelease', 'Leyendo lista de paquetes... Hecho', 'Creando árbol de dependencias... Hecho', 'Se pueden actualizar 3 paquetes. Ejecute «apt list --upgradable» para verlos.');
+        else { err('apt: en la práctica solo se usa apt update.'); tip('Instalar o actualizar programas de verdad lo harás en tu Ubuntu real.'); }
+        break;
+      case 'help': case 'ayuda': o.push('Comandos de esta práctica: ls -l, ls -ld, cd, pwd, mkdir, touch, echo, cat, grep, chmod, chown, chgrp, whoami, id, groups, sudo, adduser, passwd, su, exit, groupadd, usermod -aG, getent, apt update, history, clear'); break;
+      default: err(`${cmd}: orden no encontrada`); if (/^[A-Z]/.test(cmd)) tip('Linux distingue mayúsculas y minúsculas: escríbelo en minúsculas.'); else tip('Revisa cómo está escrito. Escribe ayuda para ver los comandos de la práctica.');
+    }
+    return o;
+  };
+  /* misiones */
+  const H = '/home/alumno', P = H + '/PracticaPermisos', fsN = k => M.fs[k], md = k => M.fs[k] ? M.fs[k].m : -1, isd = k => M.fs[k] && M.fs[k].t === 'd';
+  const c0 = (i, n, ...ops) => i.argv && i.argv[0] === n && !i.bad && ops.every(x => i.argv.slice(1).some(y => y.startsWith('-') && y.includes(x)));
+  const has = (i, w) => i.argv && i.argv.slice(1).includes(w);
+  const og = (k, o, g) => M.fs[k] && M.fs[k].o === o && M.fs[k].g === g;
+  const GUIA = [
+    ['Crea la carpeta de la práctica', 'mkdir PracticaPermisos', 'Carpeta creada en tu carpeta personal.', () => isd(P)],
+    ['Entra en ella', 'cd PracticaPermisos', 'Fíjate en el prompt: ahora pone ~/PracticaPermisos.', () => M.cwd === P],
+    ['Crea un archivo', 'touch documento.txt', 'Archivo creado. Ahora vamos a mirar sus permisos.', () => !!fsN(P + '/documento.txt')],
+    ['Mira los permisos', 'ls -l', 'Mira el principio de la línea: -rw-r--r--. El dueño (tú) puede leer y escribir; el grupo y los demás, solo leer.', i => c0(i, 'ls', 'l') && M.cwd === P],
+    ['Dale ejecución al propietario', 'chmod u+x documento.txt', 'u = propietario, + = añadir, x = ejecutar. Compruébalo con ls -l: ahora empieza por -rwx.', () => (md(P + '/documento.txt') & 0o100) !== 0],
+    ['Quita todo a los demás', 'chmod o= documento.txt', 'o = otros, y el = sin nada detrás deja sus permisos vacíos: ---.', () => (md(P + '/documento.txt') & 7) === 0],
+    ['Lectura para todos', 'chmod a+r documento.txt', 'a = todos (all). Ahora todo el mundo puede leerlo.', () => (md(P + '/documento.txt') & 0o444) === 0o444],
+    ['Ahora con números: 755', 'chmod 755 documento.txt', '7 = rwx para ti, 5 = r-x para el grupo y 5 = r-x para los demás.', () => md(P + '/documento.txt') === 0o755],
+    ['Hazlo privado: 600', 'chmod 600 documento.txt', '6 = rw- para ti y 0 para los demás: nadie más puede ni mirarlo.', () => md(P + '/documento.txt') === 0o600],
+    ['Comprueba el cambio', 'ls -l documento.txt', 'Debe poner -rw-------.', i => c0(i, 'ls', 'l') && (i.ls || []).includes(P + '/documento.txt')],
+    ['Crea una carpeta privada', 'mkdir privado', 'Otra carpeta dentro de la práctica.', () => isd(P + '/privado')],
+    ['Ciérrala con 700', 'chmod 700 privado', 'Solo tú puedes ver, crear y entrar en ella.', () => md(P + '/privado') === 0o700],
+    ['Mira la carpeta, no su contenido', 'ls -ld privado', 'La d de -ld enseña los permisos de la carpeta misma: drwx------.', i => c0(i, 'ls', 'l', 'd')],
+    ['¿Quién eres?', 'id', 'Tu número de usuario (uid), tu grupo principal y todos tus grupos. Fíjate: estás en sudo.', i => c0(i, 'id') && !i.argv[1]],
+    ['La lista de usuarios', 'cat /etc/passwd', 'Cada línea es un usuario. La x significa que la contraseña está guardada en otro sitio (/etc/shadow). Las primeras son cuentas del sistema.', i => i.cat === '/etc/passwd'],
+    ['Crea un usuario nuevo', 'sudo adduser alumno2', 'Necesitas sudo porque es tarea de administrador. Escribe una contraseña inventada dos veces y pulsa Intro en lo demás.', () => M.users.alumno2 && M.users.alumno2.pw && !M.pend],
+    ['Compruébalo', 'id alumno2', 'alumno2 existe y tiene su propio grupo, también llamado alumno2.', i => c0(i, 'id') && i.who === 'alumno2'],
+    ['Cámbiate a alumno2', 'su - alumno2', 'Escribe la contraseña de alumno2. Mira el prompt: ahora eres alumno2.', () => M.user === 'alumno2'],
+    ['Confírmalo', 'whoami', 'Responde alumno2.', i => c0(i, 'whoami') && i.as === 'alumno2'],
+    ['Vuelve a tu usuario', 'exit', 'Has vuelto a ser alumno.', () => M.user === 'alumno' && M.stack.length === 0],
+    ['Crea un grupo', 'sudo groupadd departamento', 'Grupo creado, de momento vacío.', () => !!M.groups.departamento],
+    ['Mete a alumno2 en el grupo', 'sudo usermod -aG departamento alumno2', 'La a es importante: añade sin quitar los grupos que ya tenía.', () => M.groups.departamento && M.groups.departamento.mem.includes('alumno2')],
+    ['Compruébalo', 'groups alumno2', 'Ahora alumno2 está en sus grupos y en departamento.', i => c0(i, 'groups') && i.who === 'alumno2'],
+    ['Crea un informe', 'touch informe.txt', 'Ahora es tuyo: propietario alumno, grupo alumno.', () => !!fsN(P + '/informe.txt')],
+    ['Dáselo a alumno2 y al departamento', 'sudo chown alumno2:departamento informe.txt', 'Cambiar de dueño necesita sudo. Míralo con ls -l.', () => og(P + '/informe.txt', 'alumno2', 'departamento')],
+    ['Crea la carpeta de la empresa', 'sudo mkdir /opt/empresa', '/opt es del sistema, por eso hace falta sudo.', () => isd('/opt/empresa')],
+    ['Que sea del departamento', 'sudo chown root:departamento /opt/empresa', 'Dueño root, grupo departamento.', () => og('/opt/empresa', 'root', 'departamento')],
+    ['Permisos 770', 'sudo chmod 770 /opt/empresa', 'Todo para el dueño y el grupo; nada para los demás.', () => md('/opt/empresa') === 0o770],
+    ['Comprueba la carpeta', 'ls -ld /opt/empresa', 'Debe poner drwxrwx--- root departamento.', i => c0(i, 'ls', 'l', 'd') && (i.ls || []).includes('/opt/empresa')],
+    ['Crea un documento dentro', 'sudo touch /opt/empresa/documento.txt', 'Con sudo, porque tú (alumno) no eres del grupo departamento.', () => !!fsN('/opt/empresa/documento.txt')],
+    ['Del departamento también', 'sudo chown root:departamento /opt/empresa/documento.txt', 'Así los del grupo podrán usarlo.', () => og('/opt/empresa/documento.txt', 'root', 'departamento')],
+    ['Permisos 660', 'sudo chmod 660 /opt/empresa/documento.txt', 'Leer y escribir para dueño y grupo; nada para los demás.', () => md('/opt/empresa/documento.txt') === 0o660],
+    ['Intenta mirar dentro', 'ls -l /opt/empresa', 'Sin sudo sale «Permiso denegado»: tú no eres del grupo departamento y los demás tienen ---. ¡Los permisos funcionan! Con sudo ls -l /opt/empresa sí verías el documento.', i => i.argv && i.argv[0] === 'ls' && (i.ls || []).includes('/opt/empresa')],
+  ];
+  const T = '/opt/oficina', TI = T + '/informe.txt', ok2 = (u) => M.users[u] && M.users[u].pw;
+  const RETO = [
+    ['Usuario trabajador1 con contraseña', () => !!ok2('trabajador1'), 'sudo adduser trabajador1'],
+    ['Usuario trabajador2 con contraseña', () => !!ok2('trabajador2'), 'sudo adduser trabajador2'],
+    ['Grupo oficina', () => !!M.groups.oficina, 'sudo groupadd oficina'],
+    ['trabajador1 en el grupo oficina', () => !!(M.groups.oficina && M.groups.oficina.mem.includes('trabajador1')), 'sudo usermod -aG oficina trabajador1'],
+    ['trabajador2 en el grupo oficina', () => !!(M.groups.oficina && M.groups.oficina.mem.includes('trabajador2')), 'sudo usermod -aG oficina trabajador2'],
+    ['Comprobar que están en el grupo', () => !!M.flags.chkG, 'groups trabajador1 (o getent group oficina)'],
+    ['Carpeta /opt/oficina', () => !!isd(T), 'sudo mkdir /opt/oficina'],
+    ['Que sea de root y del grupo oficina', () => og(T, 'root', 'oficina'), 'sudo chown root:oficina /opt/oficina'],
+    ['Carpeta con permisos 770', () => md(T) === 0o770, 'sudo chmod 770 /opt/oficina'],
+    ['Archivo /opt/oficina/informe.txt', () => !!fsN(TI), 'sudo touch /opt/oficina/informe.txt'],
+    ['El archivo pertenece al grupo oficina', () => !!(fsN(TI) && fsN(TI).g === 'oficina'), 'sudo chgrp oficina /opt/oficina/informe.txt'],
+    ['Archivo con permisos 660', () => md(TI) === 0o660, 'sudo chmod 660 /opt/oficina/informe.txt'],
+    ['Mostrar los permisos', () => !!M.flags.showP, 'sudo ls -l /opt/oficina (y ls -ld /opt/oficina)']
+  ];
+  const QS = [
+    { q: '/opt/oficina tiene drwxrwx--- root oficina. ¿Qué puede hacer trabajador1, que es del grupo oficina?', o: ['Entrar, ver los archivos, crear y modificar, porque el grupo tiene rwx', 'Solo mirar la lista de archivos', 'Nada, porque la carpeta es de root'], a: 0, x: 'El segundo bloque (rwx) es el del grupo. Como trabajador1 es de oficina, tiene esos permisos.' },
+    { q: '¿Y un usuario que NO es del grupo oficina, como alumno2?', o: ['Nada: ni entrar, ni ver, ni leer el informe, porque los demás tienen ---', 'Puede leer el informe pero no cambiarlo', 'Puede hacer lo mismo que los del grupo'], a: 0, x: 'El tercer bloque es «los demás», y está vacío. Ese es el objetivo: solo entra quien tiene que entrar.' }
+  ];
+  el.innerHTML = `<p class="kick">Práctica · Terminal simulada</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p>
+  <div class="rwrap bvw tw"><div><div class="term" id="tm"><div class="tbar"><i></i><i></i><i></i><span id="tt"></span></div><div class="tout" id="to" aria-live="polite"></div><label class="tin"><span class="tp" id="tp"></span><input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Escribe un comando y pulsa Intro" enterkeyhint="go"></label></div>
+  <div class="tkeys" aria-label="Teclas de ayuda">${['sudo ', '/opt/', ':', '-l', '-ld', '-aG', '~'].map(k => `<button class="chip" data-k="${esc(k)}">${esc(k.trim())}</button>`).join('')}<button class="btn sm pri" id="tgo">Intro ⏎</button></div>
+  <div class="fb" aria-live="polite" id="tfb"></div><div class="tree" id="tree"></div><div id="tqx"></div></div>
+  <aside class="rside" id="tside"></aside></div>`;
+  const $$ = s => el.querySelector(s), TO = $$('#to'), TIN = $$('#ti');
+  const who = () => `${M.user}@equipo:${short(M.cwd)}`;
+  const prompt = () => M.pend ? esc(M.pend.label) : `<span class="tu${M.user === 'root' ? ' te' : ''}">${M.user}@equipo</span>:<span class="tpth">${esc(short(M.cwd))}</span>${M.user === 'root' ? '#' : '$'} `;
+  const paint = () => { TO.innerHTML = M.out.join('\n'); $$('#tp').innerHTML = prompt(); $$('#tt').textContent = who(); TIN.type = M.pend && M.pend.mask ? 'password' : 'text'; TO.scrollTop = TO.scrollHeight; panel(); side(); };
+  const panel = () => {
+    const us = Object.keys(M.users).filter(u => u !== 'root'), extra = Object.keys(M.groups).filter(g => gid(g) >= 1000 && !M.users[g]);
+    const show = Object.keys(M.fs).filter(k => k.startsWith(P + '/') || k.startsWith('/opt/') || (k.startsWith('/home/') && dir(k) === '/home')).sort();
+    $$('#tree').innerHTML = `<p class="kick">Así está tu sistema ahora</p><pre>${us.map(u => `👤 ${esc(u)}${u === M.user ? ' <em>← eres tú</em>' : ''}   grupos: ${ugroups(u).map(esc).join(', ')}`).join('\n')}${extra.length ? '\n' + extra.map(g => `👥 ${esc(g)}   miembros: ${M.groups[g].mem.map(esc).join(', ') || '(ninguno)'}`).join('\n') : ''}\n\n${show.map(k => { const n = M.fs[k]; return `${n.t === 'd' ? 'd' : '-'}${perms(n.m)} ${esc(n.o)}:${esc(n.g)}  ${n.t === 'd' ? `<b class="td">${esc(short(k))}/</b>` : esc(short(k))}`; }).join('\n')}</pre>`;
+  };
+  const side = () => {
+    const S2 = $$('#tside');
+    if (modo === 'permisos') {
+      const g = GUIA[M.step], lo = Math.max(0, M.step - 2), hi2 = Math.min(GUIA.length, lo + 6);
+      S2.innerHTML = `<p class="kick">Práctica guiada · Paso ${Math.min(M.step + 1, GUIA.length)} de ${GUIA.length}</p><div class="pbar"><i style="width:${Math.round(M.step / GUIA.length * 100)}%"></i></div>${g ? `<h3>${esc(g[0])}</h3><p>Escribe:</p><p><code class="tcode">${esc(g[1])}</code></p><button class="btn sm" id="tput">Ponerlo en la terminal</button><p><small>Después pulsa Intro.${M.pend ? ' Antes, contesta lo que te pregunta la terminal.' : ''}</small></p>` : '<h3>¡Terminada!</h3><p>Has hecho toda la práctica guiada. Ahora prueba el reto de la oficina, sin ayuda.</p>'}
+        <ol class="todo tsteps" start="${lo + 1}">${GUIA.slice(lo, hi2).map((s, j) => { const i = lo + j; return `<li class="${i < M.step ? 'ok' : ''}${i === M.step ? ' now' : ''}"><b>${i < M.step ? '✓' : i + 1 + '.'} ${esc(s[0])}</b></li>`; }).join('')}</ol><button class="btn sm ghost" id="trs">Empezar de nuevo</button>`;
+      const b = S2.querySelector('#tput'); if (b) b.onclick = () => { if (M.pend) { TIN.focus(); return; } TIN.value = g[1]; TIN.focus(); };
+    } else {
+      const R = RETO.map(r => [r[0], r[1](), r[2]]), n = R.filter(r => r[1]).length + (M.flags.q || 0), tot = R.length + 2, nx = R.find(r => !r[1]);
+      S2.innerHTML = `<p class="kick">El reto de la oficina</p><p class="bvn"><b>${n} de ${tot}</b> conseguidos</p><ul class="todo">${R.map(r => `<li class="${r[1] ? 'ok' : ''}"><b>${r[1] ? '✓' : '○'} ${esc(r[0])}</b></li>`).join('')}<li class="${M.flags.q >= 2 ? 'ok' : ''}"><b>${M.flags.q >= 2 ? '✓' : '○'} Explicar quién puede entrar (2 preguntas)</b></li></ul>${nx ? `<button class="btn sm" id="thint">Pista</button><p id="thx" hidden><small>Prueba: <code>${esc(nx[2])}</code></small></p>` : ''}<button class="btn sm ghost" id="trs" style="margin-top:10px">Empezar de nuevo</button>`;
+      const h = S2.querySelector('#thint'); if (h) h.onclick = () => { S2.querySelector('#thx').hidden = false; };
+      const x = $$('#tqx');
+      if (!nx && (M.flags.q || 0) < 2 && !x.dataset.on) { x.dataset.on = 1; explica(); }
+      if (!nx && M.flags.q >= 2 && !M.flags.done) { M.flags.done = 1; x.innerHTML = `<div class="spanel okp"><p class="kick">Reto superado</p><h3>¡Enhorabuena! La carpeta de la oficina está bien protegida</h3><p>trabajador1 y trabajador2 pueden trabajar en /opt/oficina y en el informe. Nadie más puede entrar. Eso es el mínimo privilegio.</p></div>`; }
+    }
+    let rs = false; S2.querySelector('#trs').onclick = e => { if (!rs) { rs = true; e.target.textContent = '¿Seguro? Pulsa otra vez'; return; } TPM[modo] = null; PR.permisos(el, p); };
+  };
+  const explica = () => {
+    const x = $$('#tqx'), j = M.flags.q || 0;
+    x.innerHTML = '<div class="spanel" id="bq" style="margin-top:12px"></div>';
+    askQ(x.querySelector('#bq'), QS[j], `Último paso del reto · Pregunta ${j + 1} de 2`, (ok, box) => {
+      if (ok) { M.flags.q = j + 1; box.innerHTML = `<button class="btn pri">${j === 0 ? 'Siguiente pregunta' : 'Ver mi resultado'}</button>`; box.firstChild.onclick = () => { if (j === 0) explica(); else { x.innerHTML = ''; side(); } }; }
+      else { box.innerHTML = '<button class="btn">Intentarlo otra vez</button>'; box.firstChild.onclick = explica; }
+    });
+  };
+  const exec = () => {
+    const line = TIN.value; TIN.value = ''; hi = -1;
+    const f = $$('#tfb');
+    if (M.pend) {
+      const pd = M.pend; M.pend = null;
+      M.out.push(esc(pd.label) + (pd.mask ? '' : esc(line)));
+      pd.cb(line.trim());
+      if (modo === 'permisos') { const g = GUIA[M.step]; if (g && !M.pend && g[3]({})) { M.step++; fb(f, 'ok', `<b>✓ ${esc(g[0])}.</b> ${esc(g[2])}`); } }
+      else if (!M.pend) { f.className = 'fb'; f.innerHTML = ''; }
+      return paint();
+    }
+    const echoLine = prompt() + esc(line), info = {};
+    const o = run(line, info);
+    if (!info.clear) M.out.push(echoLine, ...o);
+    if (line.trim()) M.hist.push(line.trim());
+    if (M.out.length > 400) M.out = M.out.slice(-400);
+    const bad = o.some(x => x.includes('class="te"'));
+    if (modo === 'permisos') {
+      const g = GUIA[M.step];
+      if (g && line.trim() && g[3](info)) { M.step++; fb(f, M.step === GUIA.length ? 'ok' : bad ? 'ok' : 'ok', `<b>✓ ${esc(g[0])}.</b> ${esc(g[2])}${M.step === GUIA.length ? ' <b>¡Práctica guiada terminada!</b> Ahora prueba el reto de la oficina.' : ''}`); }
+      else if (M.pend) fb(f, 'ok', 'La terminal te está preguntando algo: escribe la respuesta y pulsa Intro.');
+      else if (bad) fb(f, 'bad', '<b>Linux no lo ha permitido o no lo ha entendido.</b> Lee el mensaje rojo y el consejo amarillo.');
+      else { f.className = 'fb'; f.innerHTML = ''; }
+    } else {
+      const a = info.argv || [];
+      if (!bad && ((a[0] === 'groups' || a[0] === 'id') && /^trabajador[12]$/.test(info.who || '') || info.getent === 'group' && (info.who === 'oficina' || !info.who)) && RETO[3][1]() && RETO[4][1]()) M.flags.chkG = 1;
+      if (!bad && a[0] === 'ls' && info.lsl && (info.ls || []).some(k => k === T || k === TI) && RETO.slice(6, 12).every(r => r[1]())) M.flags.showP = 1;
+      if (M.pend) fb(f, 'ok', 'La terminal te está preguntando algo: escribe la respuesta y pulsa Intro.');
+      else if (bad) fb(f, 'bad', '<b>Linux no lo ha permitido o no lo ha entendido.</b> Lee el mensaje rojo: suele decir qué falta.'); else { f.className = 'fb'; f.innerHTML = ''; }
+    }
+    paint();
+  };
+  let hi = -1;
+  TIN.onkeydown = e => {
+    if (e.key === 'Enter') { e.preventDefault(); exec(); }
+    else if (M.pend) return;
+    else if (e.key === 'ArrowUp' && M.hist.length) { e.preventDefault(); hi = hi < 0 ? M.hist.length - 1 : Math.max(0, hi - 1); TIN.value = M.hist[hi]; }
+    else if (e.key === 'ArrowDown' && hi >= 0) { e.preventDefault(); hi++; if (hi >= M.hist.length) { hi = -1; TIN.value = ''; } else TIN.value = M.hist[hi]; }
+  };
+  $$('#tgo').onclick = () => { exec(); TIN.focus(); };
+  el.querySelectorAll('.tkeys .chip').forEach(b => b.onclick = () => { const k = b.dataset.k; TIN.value += (k === ':' || k === '~' || k === '/opt/' || !TIN.value || /\s$/.test(TIN.value)) ? k : ' ' + k; TIN.focus(); });
+  $$('#tm').onclick = e => { if (e.target.tagName !== 'INPUT') TIN.focus(); };
+  if (!M.out.length) M.out.push('<span class="tt">Terminal de prácticas de permisos. Es de mentira: aquí sudo funciona, pero no se puede romper nada.</span>', '<span class="tt">Los usuarios y contraseñas que crees son inventados y solo existen en esta página.</span>', '');
+  paint();
+};
+
+/* ---------- calculadora de permisos ---------- */
+const permCalc = (el, targets) => {
+  let bits = 0o644, i = 0, good = 0;
+  const lbl = ['Propietario (u)', 'Grupo (g)', 'Los demás (o)'], L = ['r', 'w', 'x'], V = [4, 2, 1];
+  const draw = () => {
+    const t = targets && targets[i], num = [6, 3, 0].map(s => (bits >> s) & 7).join('');
+    el.innerHTML = `${t ? `<p class="kick">Reto ${i + 1} de ${targets.length}</p><h3>${esc(t[1])}</h3>` : '<p class="kick">Pruébalo tú: marca y mira el número</p>'}
+    <div class="pcalc">${lbl.map((n, k) => `<div class="pcol"><b>${n}</b><div class="pbits">${L.map((l, j) => { const b = V[j] << (6 - 3 * k), on = (bits & b) !== 0; return `<button class="pbit${on ? ' on' : ''}" data-b="${b}" aria-pressed="${on}" aria-label="${n}: ${['leer', 'escribir', 'ejecutar'][j]}">${l}<small>${V[j]}</small></button>`; }).join('')}</div><span class="psum">${['4', '2', '1'].filter((_, j) => bits & (V[j] << (6 - 3 * k))).join(' + ') || '0'} = <b>${(bits >> (6 - 3 * k)) & 7}</b></span></div>`).join('')}</div>
+    <p class="pres" aria-live="polite"><code>${perms(bits)}</code> = <b>${num}</b> · <code>chmod ${num} archivo</code></p>
+    ${t ? `<div class="acts"><button class="btn pri" id="pck">Comprobar</button></div><div class="fb" aria-live="polite"></div>` : ''}`;
+    el.querySelectorAll('.pbit').forEach(b => b.onclick = () => { bits ^= +b.dataset.b; draw(); });
+    if (!t) return;
+    el.querySelector('#pck').onclick = () => {
+      const ok = num === t[0], box = el.querySelector('.fb');
+      if (ok) { good++; fb(box, 'ok', okTxt(true, t[2])); el.querySelector('#pck').textContent = i + 1 < targets.length ? 'Siguiente reto' : 'Ver resultado'; el.querySelector('#pck').onclick = () => { i++; if (i >= targets.length) return fin(); bits = 0; draw(); }; }
+      else fb(box, 'bad', `Ahora tienes <b>${num}</b>. Se busca <b>${t[0]}</b>. Pista: ${esc(t[3] || 'suma 4 para leer, 2 para escribir y 1 para ejecutar en cada columna.')}`);
+    };
+  };
+  const fin = () => { el.innerHTML = `<p class="kick">Práctica terminada</p><h2>Calculadora de permisos</h2><div class="score"><b>${targets.length} de ${targets.length}</b><span>¡Ya sabes traducir permisos a números!</span></div><button class="btn" id="rep">Repetir</button>`; el.querySelector('#rep').onclick = () => { i = 0; bits = 0; draw(); }; };
+  const perms = m => [6, 3, 0].map(s => ((m >> s) & 4 ? 'r' : '-') + ((m >> s) & 2 ? 'w' : '-') + ((m >> s) & 1 ? 'x' : '-')).join('');
+  if (targets) bits = 0;
+  draw();
+};
+WID.permcalc = (el) => permCalc(el, null);
+PR.chmodcalc = (el, p) => { el.innerHTML = `<p class="kick">Práctica</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p><div id="pcx"></div>`; permCalc(el.querySelector('#pcx'), p.retos); };
 
 /* ---------- taller de prompts ---------- */
 PR.prompt = (el, p) => {

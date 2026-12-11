@@ -5776,5 +5776,717 @@ window.TEMAS = [
       'Prompts con ingredientes, comprobar, no pegar datos, decides tú, desconfiar de prisas y dinero.'
     ]
   ]
+},
+
+/* ---------------- 22 ---------------- */
+{
+  id: 22,
+  ud: 3,
+  ses: 'S02 · Permisos',
+  ic: 'usuarios',
+  t: 'Permisos y usuarios en Linux',
+  caso: 'La carpeta compartida de la gestoría',
+  ruta: [
+    'Leer los permisos',
+    'Cambiarlos con letras',
+    'Cambiarlos con números',
+    'Conocer los usuarios',
+    'Crear usuarios',
+    'Crear grupos',
+    'Carpeta compartida'
+  ],
+  res: 'En Linux cada archivo tiene un propietario (u), un grupo (g) y los demás (o), y para cada uno tres permisos: leer (r, vale 4), escribir (w, vale 2) y ejecutar o entrar (x, vale 1). Se ven con ls -l y se cambian con chmod, con letras (u+x, o=) o con números (755, 644, 600). Los usuarios se crean con sudo adduser, los grupos con sudo groupadd y se añade a alguien a un grupo con sudo usermod -aG (sin olvidar la a). El dueño se cambia con sudo chown usuario:grupo. Regla de oro: dar solo los permisos necesarios y no usar nunca 777.',
+  scr: [
+    {
+      h: 'Por qué importan los permisos',
+      paso: 1,
+      p: [
+        'En la sesión anterior aprendiste a moverte por las carpetas. Hoy vamos un paso más allá: quién puede entrar en cada sitio y qué puede hacer allí.',
+        'Linux es un sistema para muchos usuarios a la vez. Cada archivo y cada carpeta dice quién puede leerlo, quién puede cambiarlo y quién puede usarlo.',
+        'Así se protege la información: lo de cada persona solo lo toca esa persona, y lo de un departamento, solo ese departamento.'
+      ],
+      caso: 'En la gestoría de Rosa han entrado dos compañeros nuevos. Hay una carpeta con las nóminas que solo debe ver el departamento de administración. Rosa va a organizar los usuarios y los permisos en Ubuntu.',
+      an: {
+        ic: '🏢',
+        t: 'Los permisos son las tarjetas de acceso de un edificio de oficinas',
+        x: 'Todos trabajan en el mismo edificio, pero cada tarjeta abre unas puertas y otras no. La recepcionista no entra en el despacho del director, y el de informática no abre los archivadores de nóminas.',
+        map: [
+          ['Sistema Linux', 'El edificio'],
+          ['Usuario', 'Una persona con su tarjeta'],
+          ['Permisos', 'Las puertas que abre cada tarjeta']
+        ]
+      },
+      chk: {
+        q: '¿Para qué sirven los permisos en Linux?',
+        o: [
+          'Para decidir quién puede leer, cambiar o usar cada archivo y carpeta',
+          'Para que el ordenador vaya más rápido',
+          'Para cambiar el nombre de los archivos'
+        ],
+        a: 0,
+        x: 'Los permisos protegen la información: cada cual accede solo a lo que le corresponde.'
+      }
+    },
+    {
+      h: 'Las tres personas: propietario, grupo y los demás',
+      paso: 1,
+      p: [
+        'Linux mira tres tipos de personas para cada archivo.',
+        'El propietario, con la letra u, es el usuario dueño del archivo; normalmente, quien lo creó. El grupo, con la letra g, es un conjunto de usuarios que comparten acceso. Los demás, con la letra o, son todos los otros usuarios del sistema.',
+        'Y hay una cuarta letra, a, que significa todos a la vez: propietario, grupo y demás.'
+      ],
+      tabla: {
+        head: ['Letra', 'Quién es', 'Viene del inglés'],
+        rows: [
+          ['u', 'El propietario (dueño)', 'user'],
+          ['g', 'El grupo del archivo', 'group'],
+          ['o', 'Los demás usuarios', 'others'],
+          ['a', 'Todos a la vez', 'all']
+        ]
+      },
+      an: {
+        ic: '🏠',
+        t: 'El dueño, la familia y las visitas',
+        x: 'En una casa, el dueño hace lo que quiere. La familia puede usar la cocina y el salón. Las visitas solo pueden sentarse en el sofá. Linux reparte los permisos igual: dueño, grupo y los demás.',
+        map: [['u, propietario', 'El dueño de la casa'], ['g, grupo', 'La familia'], ['o, los demás', 'Las visitas']]
+      },
+      chk: {
+        q: '¿Qué letra representa al grupo del archivo?',
+        o: ['g', 'u', 'o'],
+        a: 0,
+        x: 'g viene de group. u es el propietario y o son los demás.'
+      }
+    },
+    {
+      h: 'Los tres permisos: leer, escribir y ejecutar',
+      paso: 1,
+      p: [
+        'Cada una de esas tres personas puede tener tres permisos.',
+        'r, de read, es leer. w, de write, es escribir o modificar. x, de execute, es ejecutar.',
+        'Ojo, porque en las carpetas significan algo un poco distinto: r deja ver la lista de archivos, w deja crear y borrar archivos dentro, y x deja entrar en la carpeta.'
+      ],
+      tabla: {
+        head: ['Permiso', 'En un archivo', 'En una carpeta'],
+        rows: [
+          ['r (leer)', 'Ver su contenido', 'Ver la lista de lo que hay dentro'],
+          ['w (escribir)', 'Cambiar su contenido', 'Crear, borrar o renombrar archivos dentro'],
+          ['x (ejecutar)', 'Ejecutarlo, si es un programa', 'Entrar en ella (con cd)']
+        ]
+      },
+      an: {
+        ic: '📋',
+        t: 'El tablón de anuncios de la oficina',
+        x: 'Leer es mirar lo que pone el tablón. Escribir es poder colgar o quitar papeles. Y en una carpeta, la x es la puerta de la sala donde está el tablón: sin ella, ni siquiera puedes entrar a mirarlo.',
+        map: [['r', 'Mirar el tablón'], ['w', 'Colgar o quitar papeles'], ['x en carpeta', 'Poder entrar en la sala']]
+      },
+      chk: {
+        q: 'En una carpeta, ¿qué permite el permiso x?',
+        o: ['Entrar en ella', 'Borrarla', 'Leer los archivos de dentro'],
+        a: 0,
+        x: 'En las carpetas, x es el permiso para entrar (por ejemplo, con cd).'
+      }
+    },
+    {
+      h: 'Cómo se leen los permisos con ls -l',
+      paso: 1,
+      p: [
+        'El comando ls -l enseña los permisos al principio de cada línea. Por ejemplo: guion, r w guion, r guion guion, r guion guion, y luego alumno alumno y el nombre.',
+        'El primer carácter dice qué es: un guion es un archivo normal, una d es una carpeta (directorio) y una l es un acceso directo (enlace).',
+        'Después vienen tres bloques de tres letras: el del propietario, el del grupo y el de los demás. Un guion significa que ese permiso no está.'
+      ],
+      tabla: {
+        head: ['Trozo', 'Ejemplo', 'Qué significa'],
+        rows: [
+          ['Tipo', '-', 'Archivo normal (d = carpeta, l = enlace)'],
+          ['Propietario', 'rw-', 'El dueño puede leer y escribir'],
+          ['Grupo', 'r--', 'El grupo solo puede leer'],
+          ['Los demás', 'r--', 'El resto solo puede leer'],
+          ['Dueño y grupo', 'alumno alumno', 'Primero el propietario, después el grupo']
+        ]
+      },
+      ej: 'Para ver los permisos de una carpeta, y no de lo que tiene dentro, se añade la d: ls -ld nombre_de_la_carpeta.',
+      an: {
+        ic: '🏷️',
+        t: 'La etiqueta de la puerta',
+        x: 'Es como un cartel en cada puerta con tres casillas: lo que puede hacer el dueño, lo que puede hacer su equipo y lo que puede hacer cualquier otro. Un guion es una casilla vacía.',
+        map: [
+          ['-rw-r--r--', 'El cartel de la puerta'],
+          ['Cada bloque de tres', 'Una casilla del cartel'],
+          ['Guion', 'Eso no está permitido']
+        ]
+      },
+      chk: {
+        q: 'Ves drwxr-x---. ¿Qué es y quién no puede hacer nada?',
+        o: [
+          'Una carpeta; los demás no pueden hacer nada',
+          'Un archivo; el grupo no puede hacer nada',
+          'Una carpeta; el propietario no puede hacer nada'
+        ],
+        a: 0,
+        x: 'La d indica carpeta. El último bloque, ---, es el de los demás: sin permisos.'
+      }
+    },
+    {
+      h: 'Cambiar permisos con letras: chmod',
+      paso: 2,
+      p: [
+        'El comando chmod cambia los permisos. Una forma es con letras: primero quién, después qué haces y después qué permiso.',
+        'El más suma un permiso, el menos lo quita y el igual lo deja exactamente como digas.',
+        'Solo el propietario del archivo, o el administrador, puede cambiar sus permisos.'
+      ],
+      tabla: {
+        head: ['Comando', 'Qué hace'],
+        rows: [
+          ['chmod u+x documento.txt', 'Da ejecución al propietario'],
+          ['chmod g-w documento.txt', 'Quita la escritura al grupo'],
+          ['chmod o= documento.txt', 'Deja a los demás sin ningún permiso'],
+          ['chmod a+r documento.txt', 'Da lectura a todos']
+        ]
+      },
+      caso: 'Rosa crea un documento y quiere que los demás usuarios del equipo no puedan ni mirarlo. Escribe chmod o= documento.txt y lo comprueba con ls -l.',
+      an: {
+        ic: '🔑',
+        t: 'Dar y quitar llaves',
+        x: 'chmod es el cerrajero. Le dices a quién (u, g, o o a), si das o quitas (más o menos) y qué llave (r, w o x). chmod o= es como cambiar la cerradura para que las visitas no tengan ninguna llave.',
+        map: [['u, g, o, a', 'A quién'], ['+, -, =', 'Dar, quitar o dejar exactamente'], ['r, w, x', 'Qué llave']]
+      },
+      chk: {
+        q: '¿Qué hace chmod u+x programa.sh?',
+        o: ['Da permiso de ejecución al propietario', 'Quita la ejecución a todos', 'Da todos los permisos a los demás'],
+        a: 0,
+        x: 'u es el propietario, + es añadir y x es ejecutar.'
+      }
+    },
+    {
+      h: 'Cambiar permisos con números: 4, 2 y 1',
+      paso: 3,
+      p: [
+        'La otra forma, muy usada, es con números. Cada permiso vale un número: leer vale 4, escribir vale 2 y ejecutar vale 1.',
+        'Para cada persona se suman los permisos que tiene. Leer y escribir es 4 más 2, que es 6. Los tres juntos son 4 más 2 más 1, que es 7. Nada es 0.',
+        'Se escriben tres cifras seguidas: la del propietario, la del grupo y la de los demás. Así, chmod 640 da 6 al dueño, 4 al grupo y 0 a los demás.'
+      ],
+      w: { type: 'permcalc' },
+      an: {
+        ic: '🪙',
+        t: 'Pagar con monedas de 4, 2 y 1',
+        x: 'Imagina que solo hay monedas de 4, 2 y 1 euro, y que cada una compra un permiso. Con 7 euros te llevas los tres. Con 5, leer y ejecutar. Con 6, leer y escribir. Cada número solo se puede pagar de una manera, así que el número dice exactamente qué permisos hay.',
+        map: [['4', 'Leer'], ['2', 'Escribir'], ['1', 'Ejecutar'], ['7 = 4+2+1', 'Los tres permisos']]
+      },
+      chk: {
+        q: '¿Qué número corresponde a rw- (leer y escribir)?',
+        o: ['6', '7', '5'],
+        a: 0,
+        x: 'Leer (4) más escribir (2) son 6.'
+      }
+    },
+    {
+      h: 'Los números que más vas a ver',
+      paso: 3,
+      p: [
+        'No hace falta calcularlo todo cada vez: hay unos pocos números que se repiten siempre.',
+        '644 es lo normal en un documento: tú lo cambias y los demás lo leen. 600 es un archivo privado. 755 es lo normal en una carpeta o un programa. 700 es una carpeta privada.',
+        'Y un aviso importante: 777 da todos los permisos a todo el mundo. Casi nunca es buena idea, porque cualquiera podría cambiar o borrar el archivo.'
+      ],
+      tabla: {
+        head: ['Número', 'Letras', 'Uso típico'],
+        rows: [
+          ['777', 'rwxrwxrwx', 'Todos pueden todo. Evítalo'],
+          ['755', 'rwxr-xr-x', 'Carpetas y programas'],
+          ['750', 'rwxr-x---', 'Carpeta para ti y tu grupo'],
+          ['700', 'rwx------', 'Carpeta privada'],
+          ['644', 'rw-r--r--', 'Documento normal'],
+          ['640', 'rw-r-----', 'Documento para ti y tu grupo'],
+          ['600', 'rw-------', 'Documento privado']
+        ]
+      },
+      an: {
+        ic: '🚪',
+        t: '777 es dejar la puerta de casa abierta de par en par',
+        x: 'Es cómodo, porque nadie necesita llave, pero entra quien quiera y puede llevarse o romper lo que encuentre. Si algo no funciona, la solución nunca es abrir la puerta a todo el mundo.',
+        map: [['777', 'La puerta abierta'], ['600 o 700', 'La puerta con llave que solo tienes tú']]
+      },
+      chk: {
+        q: 'Un compañero dice: «Ponle 777 y así funciona seguro». ¿Qué le contestas?',
+        o: [
+          'Que no: da todos los permisos a cualquiera; hay que dar solo los necesarios',
+          'Que vale, que es lo más seguro',
+          'Que 777 solo deja leer'
+        ],
+        a: 0,
+        x: '777 permite a cualquier usuario leer, cambiar y ejecutar. Es un riesgo de seguridad.'
+      }
+    },
+    {
+      h: 'Paso a paso: una carpeta privada',
+      paso: 3,
+      p: [
+        'Vamos a crear una carpeta que solo puedas abrir tú.',
+        'Primero, mkdir privado. Después, chmod 700 privado: todo para ti y nada para los demás. Por último, ls -ld privado para comprobarlo.',
+        'Tiene que aparecer d r w x y seis guiones. La d dice que es una carpeta, y los guiones, que nadie más puede entrar.'
+      ],
+      tabla: {
+        head: ['Paso', 'Comando'],
+        rows: [
+          ['1. Crear la carpeta', 'mkdir privado'],
+          ['2. Cerrarla', 'chmod 700 privado'],
+          ['3. Comprobar', 'ls -ld privado']
+        ]
+      },
+      caso: 'Rosa guarda los borradores de los contratos en una carpeta privada. Con chmod 700 se asegura de que ni sus compañeros pueden curiosear.',
+      an: {
+        ic: '🗄️',
+        t: 'El cajón con llave de tu mesa',
+        x: 'La oficina es de todos, pero tu cajón con llave solo lo abres tú. chmod 700 convierte una carpeta en ese cajón.',
+        map: [['Carpeta con 700', 'El cajón con llave'], ['ls -ld', 'Comprobar que está cerrado']]
+      },
+      chk: {
+        q: '¿Qué comando muestra los permisos de la carpeta privado (y no de lo que hay dentro)?',
+        o: ['ls -ld privado', 'ls privado', 'cat privado'],
+        a: 0,
+        x: 'La d de -ld hace que ls muestre la carpeta misma.'
+      }
+    },
+    {
+      h: 'Usuarios: quién soy y a qué grupos pertenezco',
+      paso: 4,
+      p: [
+        'Cada persona que usa el sistema tiene su usuario. Además, cada usuario tiene un número, el uid, y pertenece a uno o varios grupos.',
+        'whoami dice tu nombre de usuario. id enseña tu número, tu grupo principal y todos tus grupos. groups enseña solo los grupos.',
+        'Si escribes el nombre de otro usuario detrás, por ejemplo id alumno2, te da los datos de ese usuario.'
+      ],
+      tabla: {
+        head: ['Comando', 'Qué te dice'],
+        rows: [
+          ['whoami', 'Tu nombre de usuario'],
+          ['id', 'Tu uid, tu grupo principal y tus grupos'],
+          ['groups', 'Los grupos a los que perteneces'],
+          ['id alumno2', 'Los datos de otro usuario']
+        ]
+      },
+      ej: 'Al ejecutar id puede salir: uid=1000(alumno) gid=1000(alumno) grupos=1000(alumno),27(sudo). Estar en el grupo sudo significa que puedes hacer tareas de administrador.',
+      an: {
+        ic: '🪪',
+        t: 'El carné de socio del gimnasio',
+        x: 'Tu carné lleva tu nombre, tu número de socio y las actividades a las que estás apuntado. whoami lee el nombre, e id lee el carné entero.',
+        map: [
+          ['Usuario', 'Tu nombre en el carné'],
+          ['uid', 'Tu número de socio'],
+          ['Grupos', 'Las actividades a las que estás apuntado']
+        ]
+      },
+      chk: {
+        q: '¿Qué comando te enseña tu número de usuario y todos tus grupos?',
+        o: ['id', 'whoami', 'pwd'],
+        a: 0,
+        x: 'whoami solo dice el nombre; id da el carné completo.'
+      }
+    },
+    {
+      h: 'La lista de usuarios: /etc/passwd',
+      paso: 4,
+      p: [
+        'Linux guarda la lista de usuarios en el archivo /etc/passwd. Puedes leerlo con cat /etc/passwd.',
+        'Cada línea es un usuario, con datos separados por dos puntos: el nombre, una x, el número de usuario, el número de grupo, una descripción, su carpeta personal y su terminal.',
+        'La x significa que la contraseña no está ahí: se guarda cifrada en otro archivo que solo puede leer el administrador. Verás también muchas cuentas del sistema, que usan los programas, no las personas.'
+      ],
+      tabla: {
+        head: ['Trozo', 'Ejemplo', 'Qué es'],
+        rows: [
+          ['Nombre', 'alumno', 'El usuario'],
+          ['Contraseña', 'x', 'Guardada aparte, cifrada'],
+          ['uid', '1000', 'Número de usuario'],
+          ['gid', '1000', 'Número del grupo principal'],
+          ['Carpeta personal', '/home/alumno', 'Su casa'],
+          ['Terminal', '/bin/bash', 'Lo que se abre al entrar']
+        ]
+      },
+      ej: 'Para buscar solo una línea se usa grep: grep alumno2 /etc/passwd enseña únicamente la del usuario alumno2.',
+      an: {
+        ic: '📒',
+        t: 'El listín de vecinos de la comunidad',
+        x: 'En el portal hay un listín con el nombre de cada vecino, su piso y su número. Las llaves de cada piso no están en el listín: las guarda el administrador de la finca. Igual que la x de /etc/passwd.',
+        map: [
+          ['/etc/passwd', 'El listín de vecinos'],
+          ['La x', 'Las llaves, guardadas en otro sitio'],
+          ['Cuentas del sistema', 'Los cuartos de contadores y del ascensor']
+        ]
+      },
+      chk: {
+        q: '¿Qué significa la x que aparece en cada línea de /etc/passwd?',
+        o: [
+          'Que la contraseña se guarda en otro archivo, cifrada',
+          'Que el usuario está bloqueado',
+          'Que el usuario puede ejecutar programas'
+        ],
+        a: 0,
+        x: 'La contraseña cifrada está en otro archivo que solo lee root.'
+      }
+    },
+    {
+      h: 'sudo: actuar como administrador',
+      paso: 5,
+      p: [
+        'Hay tareas que un usuario normal no puede hacer: crear usuarios, crear grupos, cambiar el dueño de un archivo o tocar carpetas del sistema.',
+        'Para eso existe el administrador, que en Linux se llama root. Con sudo delante de una orden, la ejecutas como root, solo esa vez. Te pedirá tu contraseña, y al escribirla no se ve nada: es normal.',
+        'Solo pueden usar sudo los usuarios del grupo sudo. Úsalo solo cuando haga falta, y lee el comando dos veces antes de pulsar Intro.'
+      ],
+      ej: 'Si el prompt termina en almohadilla en lugar de en dólar, estás como root. En la práctica no vas a quedarte como root: pondrás sudo delante de cada orden que lo necesite.',
+      an: {
+        ic: '🗝️',
+        t: 'sudo es pedirle al conserje la llave maestra',
+        x: 'El conserje tiene una llave que abre todas las puertas. Se la pides para una tarea concreta y se la devuelves en cuanto acabas. No vas por el edificio con la llave maestra en el bolsillo todo el día.',
+        map: [
+          ['root', 'El conserje con la llave maestra'],
+          ['sudo', 'Pedir la llave para una sola tarea'],
+          ['Tu contraseña', 'Demostrar quién eres al pedirla']
+        ]
+      },
+      chk: {
+        q: '¿Qué hace sudo delante de un comando?',
+        o: ['Lo ejecuta con permisos de administrador, solo esa vez', 'Lo ejecuta más rápido', 'Lo deshace'],
+        a: 0,
+        x: 'sudo ejecuta esa orden como root. Por eso hay que usarlo con cuidado.'
+      }
+    },
+    {
+      h: 'Paso a paso: crear un usuario',
+      paso: 5,
+      p: [
+        'Para crear un usuario se escribe sudo adduser y el nombre, por ejemplo sudo adduser alumno2.',
+        'Te pedirá la contraseña del nuevo usuario dos veces; al escribirla no se ve. Después pregunta datos opcionales, como el nombre completo, que puedes dejar en blanco pulsando Intro.',
+        'Para comprobarlo, id alumno2. Para cambiarle la contraseña, sudo passwd alumno2. Para convertirte en ese usuario, su guion alumno2; y para volver, exit.'
+      ],
+      tabla: {
+        head: ['Paso', 'Comando'],
+        rows: [
+          ['1. Crear el usuario', 'sudo adduser alumno2'],
+          ['2. Comprobarlo', 'id alumno2'],
+          ['3. Cambiar su contraseña', 'sudo passwd alumno2'],
+          ['4. Entrar como él', 'su - alumno2'],
+          ['5. Volver a tu usuario', 'exit']
+        ]
+      },
+      caso: 'Rosa crea la cuenta alumno2 para Javier, el compañero nuevo, con una contraseña provisional. Luego entra con su - alumno2 para comprobar que funciona, y vuelve a su usuario con exit.',
+      an: {
+        ic: '👔',
+        t: 'su es ponerte el uniforme de otro',
+        x: 'Con su - alumno2 te pones el uniforme de alumno2: mientras lo llevas, solo puedes abrir lo que abre él. Con exit te lo quitas y vuelves a ser tú. Y para ponértelo necesitas su contraseña.',
+        map: [
+          ['adduser', 'Dar de alta a un empleado nuevo'],
+          ['su - usuario', 'Ponerte su uniforme'],
+          ['exit', 'Quitártelo y volver a ser tú']
+        ]
+      },
+      chk: {
+        q: 'Estás como alumno2 después de usar su. ¿Cómo vuelves a tu usuario?',
+        o: ['Con exit', 'Con sudo', 'Cerrando la ventana y perdiendo el trabajo'],
+        a: 0,
+        x: 'exit cierra la sesión de alumno2 y vuelves a ser tú.'
+      }
+    },
+    {
+      h: 'Grupos: compartir sin dar todo a todos',
+      paso: 6,
+      p: [
+        'Un grupo junta a varios usuarios que necesitan el mismo acceso, como los de un departamento.',
+        'Se crea con sudo groupadd departamento. Para meter a alguien se usa sudo usermod guion a G departamento alumno2. Y se comprueba con groups alumno2 o con getent group departamento.',
+        'Mucho cuidado con la a. Si escribes solo guion G, sin la a, el usuario pierde todos sus otros grupos y se queda solo en ese. La a significa añadir.'
+      ],
+      tabla: {
+        head: ['Comando', 'Qué hace'],
+        rows: [
+          ['sudo groupadd departamento', 'Crea el grupo'],
+          ['sudo usermod -aG departamento alumno2', 'Añade a alumno2 sin quitarle otros grupos'],
+          ['groups alumno2', 'Muestra sus grupos'],
+          ['getent group departamento', 'Muestra el grupo y sus miembros']
+        ]
+      },
+      ej: 'getent group departamento devuelve algo como departamento:x:1002:alumno2. Al final aparecen los miembros, separados por comas.',
+      an: {
+        ic: '🔗',
+        t: 'El llavero del departamento',
+        x: 'Cada grupo es una llave más en tu llavero. usermod -aG engancha una llave nueva al llavero. Sin la a, es como tirar el llavero entero y quedarte solo con la llave nueva.',
+        map: [
+          ['Grupo', 'Una llave compartida por un equipo'],
+          ['-aG', 'Añadir la llave al llavero'],
+          ['-G sin a', 'Tirar el llavero y quedarte con una']
+        ]
+      },
+      chk: {
+        q: '¿Por qué hay que poner la a en usermod -aG?',
+        o: [
+          'Porque sin ella el usuario pierde los grupos que ya tenía',
+          'Porque sin ella no se crea el grupo',
+          'No hace falta, es lo mismo'
+        ],
+        a: 0,
+        x: '-G solo reemplaza la lista de grupos. -aG añade sin quitar.'
+      }
+    },
+    {
+      h: 'Cambiar el dueño: chown y chgrp',
+      paso: 6,
+      p: [
+        'Además de los permisos, se puede cambiar de quién es un archivo.',
+        'chown cambia el propietario: sudo chown alumno2 informe.txt. Con dos puntos cambias a la vez propietario y grupo: sudo chown alumno2:departamento informe.txt.',
+        'chgrp cambia solo el grupo: sudo chgrp departamento informe.txt. Cambiar el dueño de algo es tarea de administrador, por eso lleva sudo.'
+      ],
+      tabla: {
+        head: ['Comando', 'Qué cambia'],
+        rows: [
+          ['sudo chown alumno2 informe.txt', 'El propietario'],
+          ['sudo chown alumno2:departamento informe.txt', 'El propietario y el grupo'],
+          ['sudo chgrp departamento informe.txt', 'Solo el grupo']
+        ]
+      },
+      an: {
+        ic: '📜',
+        t: 'chown es cambiar el nombre en la escritura',
+        x: 'Cuando un piso cambia de dueño, el notario cambia el nombre en la escritura. Tú no puedes hacerlo por tu cuenta: hace falta el notario. En Linux, el notario es sudo.',
+        map: [
+          ['chown', 'Cambiar el nombre en la escritura'],
+          ['chgrp', 'Cambiar la comunidad a la que pertenece'],
+          ['sudo', 'El notario']
+        ]
+      },
+      chk: {
+        q: '¿Qué hace sudo chown alumno2:departamento informe.txt?',
+        o: ['Pone a alumno2 como dueño y a departamento como grupo', 'Copia el informe a alumno2', 'Borra el informe'],
+        a: 0,
+        x: 'Lo que va antes de los dos puntos es el propietario, y lo que va detrás, el grupo.'
+      }
+    },
+    {
+      h: 'Paso a paso: la carpeta del departamento',
+      paso: 7,
+      p: [
+        'Ahora lo juntamos todo para crear una carpeta que solo pueda usar un departamento.',
+        'Primero se crea en /opt, que es del sistema, así que todo lleva sudo. Se le da el grupo departamento con chown y se le ponen permisos 770: todo para el dueño y el grupo, nada para los demás.',
+        'Dentro, cada documento lleva el mismo grupo y permisos 660: leer y escribir para dueño y grupo. Al final se comprueba con ls -ld y ls -l.'
+      ],
+      tabla: {
+        head: ['Paso', 'Comando'],
+        rows: [
+          ['1. Crear la carpeta', 'sudo mkdir /opt/empresa'],
+          ['2. Darle el grupo', 'sudo chown root:departamento /opt/empresa'],
+          ['3. Permisos de la carpeta', 'sudo chmod 770 /opt/empresa'],
+          ['4. Comprobar', 'ls -ld /opt/empresa'],
+          ['5. Crear un documento', 'sudo touch /opt/empresa/documento.txt'],
+          ['6. Darle el grupo', 'sudo chown root:departamento /opt/empresa/documento.txt'],
+          ['7. Permisos del documento', 'sudo chmod 660 /opt/empresa/documento.txt']
+        ]
+      },
+      caso: 'Rosa crea la carpeta de nóminas para el grupo administración, con 770. Javier, que está en el grupo, puede trabajar en ella. Su otra compañera, que no lo está, recibe «Permiso denegado» si intenta entrar.',
+      an: {
+        ic: '🚪',
+        t: 'La sala del departamento con lector de tarjetas',
+        x: 'La puerta solo se abre con las tarjetas del departamento. Dentro, todos los del equipo pueden leer y escribir en los archivadores. Quien no es del departamento ni siquiera ve lo que hay detrás de la puerta.',
+        map: [
+          ['/opt/empresa con 770', 'La sala con lector de tarjetas'],
+          ['Grupo departamento', 'Las tarjetas que abren'],
+          ['Documento con 660', 'Archivadores que el equipo puede usar']
+        ]
+      },
+      chk: {
+        q: 'La carpeta es drwxrwx--- root departamento. Un usuario que NO es del grupo intenta entrar. ¿Qué pasa?',
+        o: ['Recibe «Permiso denegado»', 'Entra pero no puede escribir', 'Entra sin problema'],
+        a: 0,
+        x: 'Los demás tienen ---: ni leer, ni escribir, ni entrar.'
+      }
+    },
+    {
+      h: 'Buenas prácticas de seguridad',
+      paso: 8,
+      p: [
+        'Da a cada usuario solo los permisos que necesita para su trabajo, ni uno más. Se llama principio de mínimo privilegio.',
+        'No uses 777. Usa sudo solo cuando haga falta. Pon contraseñas seguras a los usuarios. Usa grupos para compartir, en lugar de abrir los archivos a todo el mundo.',
+        'Y revisa de vez en cuando los permisos con ls -l. Para mantener el sistema al día, el administrador usa sudo apt update, que consulta las actualizaciones disponibles.'
+      ],
+      ej: 'La idea clave de esta sesión: en Linux no basta con saber dónde está un archivo. También hay que saber quién puede acceder a él y qué puede hacer con él.',
+      an: {
+        ic: '🧹',
+        t: 'Cada empleado con las llaves de su trabajo',
+        x: 'A la persona de la limpieza le das la llave de las salas que limpia, no la del archivo de nóminas. No es desconfianza: si pierde el llavero, el daño es pequeño. Eso es el mínimo privilegio.',
+        map: [
+          ['Mínimo privilegio', 'Solo las llaves necesarias'],
+          ['777', 'Dar la llave maestra a todo el mundo'],
+          ['Grupos', 'Un llavero por departamento']
+        ]
+      },
+      chk: {
+        q: '¿Qué dice el principio de mínimo privilegio?',
+        o: [
+          'Que cada usuario tenga solo los permisos que necesita',
+          'Que todos sean administradores para no tener problemas',
+          'Que nadie tenga permisos'
+        ],
+        a: 0,
+        x: 'Menos permisos significa menos daño si algo sale mal o alguien roba una cuenta.'
+      }
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Qué significa la r en los permisos?',
+      o: ['Leer', 'Borrar', 'Renombrar'],
+      a: 0,
+      x: 'r viene de read: leer.'
+    },
+    {
+      q: 'En -rw-r-----, ¿qué puede hacer el grupo?',
+      o: ['Solo leer', 'Leer y escribir', 'Nada'],
+      a: 0,
+      x: 'El segundo bloque, r--, es el del grupo: solo lectura.'
+    },
+    {
+      q: '¿Qué permisos da chmod 755?',
+      o: ['rwx al dueño y r-x al grupo y a los demás', 'Todo a todos', 'Solo lectura a todos'],
+      a: 0,
+      x: '7 = 4+2+1 (rwx) y 5 = 4+1 (r-x).'
+    },
+    {
+      q: '¿Qué número usarías para un documento privado que solo tú lees y cambias?',
+      o: ['600', '644', '777'],
+      a: 0,
+      x: '6 (rw-) para ti y 0 para el grupo y los demás.'
+    },
+    {
+      q: '¿Qué comando crea un usuario nuevo en Ubuntu?',
+      o: ['sudo adduser nombre', 'mkdir nombre', 'sudo groupadd nombre'],
+      a: 0,
+      x: 'adduser crea el usuario, su grupo, su carpeta personal y le pide contraseña.'
+    },
+    {
+      q: '¿Qué comando añade a alumno2 al grupo departamento sin quitarle sus otros grupos?',
+      o: ['sudo usermod -aG departamento alumno2', 'sudo usermod -G departamento alumno2', 'sudo groupadd alumno2'],
+      a: 0,
+      x: 'La a de -aG significa añadir. Sin ella, se reemplazan los grupos.'
+    },
+    {
+      q: '¿Para qué sirve chown?',
+      o: [
+        'Para cambiar el propietario (y el grupo) de un archivo',
+        'Para cambiar los permisos',
+        'Para cambiar de usuario'
+      ],
+      a: 0,
+      x: 'chown cambia de quién es. chmod cambia los permisos. su cambia de usuario.'
+    },
+    {
+      q: '¿Por qué en /etc/passwd aparece una x en lugar de la contraseña?',
+      o: [
+        'Porque la contraseña se guarda cifrada en otro archivo',
+        'Porque el usuario no tiene contraseña',
+        'Porque la contraseña es la letra x'
+      ],
+      a: 0,
+      x: 'Las contraseñas cifradas están en un archivo que solo puede leer root.'
+    },
+    {
+      q: '¿Qué hace su - alumno2?',
+      o: [
+        'Te convierte en el usuario alumno2, tras pedir su contraseña',
+        'Borra al usuario alumno2',
+        'Da permisos de administrador a alumno2'
+      ],
+      a: 0,
+      x: 'Para volver a tu usuario, escribe exit.'
+    },
+    {
+      q: '¿Por qué no es buena idea usar chmod 777?',
+      o: [
+        'Porque cualquier usuario podría leer, cambiar o borrar el archivo',
+        'Porque el archivo deja de funcionar',
+        'Porque solo funciona como root'
+      ],
+      a: 0,
+      x: '777 abre el archivo a todo el mundo. Va contra el mínimo privilegio.'
+    }
+  ],
+  prac: [
+    {
+      type: 'permisos',
+      modo: 'permisos',
+      t: 'Terminal de prácticas: permisos, usuarios y grupos',
+      ins: 'Una terminal de Ubuntu de mentira, dentro de la web, con sudo simulado. Sigue los pasos de la derecha. Las contraseñas que pongas son inventadas y solo existen aquí. Si te lías, pulsa «Empezar de nuevo».'
+    },
+    {
+      type: 'permisos',
+      modo: 'permreto',
+      t: 'El reto de la oficina',
+      ins: 'La actividad de evaluación de la sesión: crea a trabajador1 y trabajador2, el grupo oficina y la carpeta /opt/oficina con su informe. Hazlo sin copiar; la lista se marca sola. Si te atascas, pulsa «Pista».'
+    },
+    {
+      type: 'chmodcalc',
+      t: 'Calculadora de permisos',
+      ins: 'Pulsa las letras para encender o apagar cada permiso hasta conseguir el número que se pide. Debajo ves cómo se suma.',
+      retos: [
+        [
+          '644',
+          'Un documento normal: tú lo cambias, los demás solo lo leen',
+          '644: rw- para ti, r-- para el grupo y para los demás.',
+          'tú: leer y escribir (4+2); grupo y demás: solo leer (4).'
+        ],
+        [
+          '600',
+          'Un archivo privado: solo tú lo lees y lo cambias',
+          '600: los demás no pueden ni mirarlo.',
+          'solo tu columna: leer y escribir.'
+        ],
+        [
+          '755',
+          'Una carpeta que todos pueden abrir, pero solo tú cambias',
+          '755: rwx para ti y r-x para el resto.',
+          'tú: los tres (4+2+1); los demás: leer y entrar (4+1).'
+        ],
+        ['700', 'Tu carpeta privada', '700: el cajón con llave.', 'solo tu columna, con los tres permisos.'],
+        [
+          '770',
+          'La carpeta del departamento',
+          '770: todo para ti y tu grupo, nada para los demás.',
+          'tu columna y la del grupo, con los tres permisos.'
+        ],
+        [
+          '660',
+          'Un documento compartido del departamento',
+          '660: leer y escribir para ti y el grupo.',
+          'tu columna y la del grupo: leer y escribir.'
+        ]
+      ]
+    },
+    {
+      type: 'clas',
+      t: '¿Qué comando uso?',
+      ins: 'Elige el comando que hace cada cosa.',
+      cats: ['chmod', 'chown', 'adduser', 'usermod -aG', 'su'],
+      items: [
+        ['Quitar todos los permisos a los demás en un archivo', 0, 'chmod o= archivo.'],
+        ['Hacer que informe.txt sea de alumno2', 1, 'sudo chown alumno2 informe.txt.'],
+        ['Dar de alta a una compañera nueva', 2, 'sudo adduser nombre.'],
+        ['Meter a alumno2 en el grupo departamento', 3, 'sudo usermod -aG departamento alumno2.'],
+        ['Convertirte en alumno2 para probar su cuenta', 4, 'su - alumno2, y exit para volver.'],
+        ['Dejar una carpeta en 700', 0, 'chmod 700 carpeta.'],
+        ['Cambiar el grupo y el dueño de una carpeta a la vez', 1, 'sudo chown root:departamento carpeta.'],
+        ['Añadir a un usuario a un segundo grupo sin quitarle el primero', 3, 'La a de -aG es la clave.']
+      ]
+    }
+  ],
+  cards: [
+    ['u, g, o y a', 'Propietario (user), grupo (group), los demás (others) y todos (all).'],
+    ['r, w, x en un archivo', 'Leer el contenido, cambiarlo y ejecutarlo.'],
+    ['r, w, x en una carpeta', 'Ver la lista, crear o borrar dentro, y entrar.'],
+    ['Primer carácter de ls -l', '- archivo normal, d carpeta, l enlace.'],
+    ['chmod con letras', 'Quién (u g o a), + - = y qué permiso. Ej.: chmod o= archivo.'],
+    ['Valores de los permisos', 'r = 4, w = 2, x = 1. Se suman para cada persona.'],
+    ['644, 600, 755, 700', 'Documento normal, documento privado, carpeta normal, carpeta privada.'],
+    ['¿Por qué no 777?', 'Da todos los permisos a cualquier usuario. Va contra el mínimo privilegio.'],
+    ['whoami, id, groups', 'Tu usuario; tu uid y tus grupos; solo tus grupos.'],
+    ['/etc/passwd', 'La lista de usuarios. La x indica que la contraseña está cifrada en otro sitio.'],
+    ['sudo', 'Ejecuta una orden como administrador (root), solo esa vez.'],
+    ['adduser, passwd, su, exit', 'Crear usuario, cambiar contraseña, convertirte en otro usuario y volver.'],
+    ['groupadd y usermod -aG', 'Crear un grupo y añadir un usuario sin quitarle sus otros grupos.'],
+    ['chown y chgrp', 'chown usuario:grupo archivo cambia el dueño y el grupo; chgrp, solo el grupo.'],
+    ['Carpeta de departamento', 'root:departamento con 770; sus documentos con 660.']
+  ]
 }
 ];
