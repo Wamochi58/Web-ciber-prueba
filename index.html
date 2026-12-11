@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguridad fácil</title>
+<meta name="claude:search" content="Web de repaso de seguridad informática para principiantes adultos, en español. Se avanza por 21 temas con pantallas cortas, ejemplos cotidianos, preguntas, prácticas interactivas (detectar un correo falso, probar contraseñas, matriz de riesgos, cortafuegos, cifrado César) , tarjetas de repaso y casos prácticos guiados con empresas ficticias (auditoría, matriz de permisos, plano de oficina). Letra grande, botones amplios y mapa de temas como una línea de metro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for adults new to computing: warm, calm, encouraging, one idea per screen
+   IDEA a friendly metro map: each topic is a station on Line 1 (blue) or Line 2 (green), filled when done
+   PICTURE an illustrated hero: shield, padlock and the two curving metro lines; each theory screen has its own soft blob drawing
+   COLOUR warm ivory ground, white rounded cards with soft shadows, blue #2f5bea and green #0e9460 lines, coral #ff7a59 accent, sunny yellow for everyday examples
+   TYPE Nunito (rounded) 800 for titles, 500/600 for text, 20px base, user can enlarge
+   LAYOUT laptop: hero text left, drawing right; two lines side by side; lesson card with drawing beside the text. Phone: one column, sticky pill buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#141821);--card:light-dark(#ffffff,#1e2331);--ink:light-dark(#1d2433,#f4f1ec);--mut:light-dark(#5a6171,#bac0cc);--soft:light-dark(#fcefe3,#262c3b);--line:light-dark(#eaded1,#353d50);--u1:light-dark(#2f5bea,#8ea9ff);--u2:light-dark(#0e9460,#52d8a0);--u3:light-dark(#7c4ddb,#c3a6ff);--u4:light-dark(#d9482a,#ff9a80);--co:light-dark(#f2643f,#ff9a80);--sun:light-dark(#ffefc2,#3a3119);--sunk:light-dark(#8a5a00,#ffd57a);--ok:light-dark(#0b7a43,#5ee39a);--okb:light-dark(#e2f7ea,#15301f);--bad:light-dark(#c8341f,#ff8f80);--badb:light-dark(#fde9e4,#3a1a16);--fo:#ffb400;--sh:0 1px 2px rgba(70,45,20,.06),0 8px 24px rgba(70,45,20,.08);--blob:light-dark(#ffffff,#1e2331)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html{font-size:20px;scroll-padding-top:20px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--u1)}
+h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem)}
+h2{font-size:clamp(1.35rem,1.15rem + 1vw,1.75rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 .8em;max-width:40em}
+small{font-size:.8rem}
+:focus-visible{outline:4px solid var(--fo);outline-offset:3px;border-radius:12px}
+.band{padding-block:clamp(22px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top{padding-block:14px;background:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:900;font-size:1.15rem;margin-right:auto}
+.brand .bl{width:46px;height:46px;border-radius:16px;background:var(--co);display:grid;place-items:center;transform:rotate(-6deg)}
+.brand .bl svg{width:28px;height:28px;stroke:#fff;transform:rotate(6deg)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border-radius:999px;padding:5px;box-shadow:var(--sh)}
+.nav a{color:var(--ink);text-decoration:none;font-weight:800;padding:8px 18px;border-radius:999px;min-height:46px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current=page]{background:var(--u1);color:light-dark(#fff,#141821)}
+.size{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:999px;padding:5px;box-shadow:var(--sh)}
+.size span{font-size:.75rem;font-weight:700;margin:0 4px 0 10px;color:var(--mut)}
+.size button{min-width:46px;min-height:46px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:800 .9rem Nunito,sans-serif;cursor:pointer}
+.size button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:3rem;padding:.55rem 1.4rem;border-radius:999px;border:2px solid transparent;background:var(--card);color:var(--ink);font:800 1rem/1.25 Nunito,sans-serif;text-decoration:none;cursor:pointer;text-align:center;box-shadow:var(--sh);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:var(--u1);color:light-dark(#fff,#141821)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:var(--soft);box-shadow:none}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:1rem}
+.lead{font-size:1.1rem;color:var(--mut)}
+.hero{position:relative;background:linear-gradient(160deg,light-dark(#ffe6d3,#232838),light-dark(#e9eeff,#1a2140));padding-bottom:clamp(60px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.hero .art{width:100%;height:auto;display:block;max-height:420px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,6vw,90px);display:block}
+.wave path{fill:var(--bg)}
+.prog{background:var(--card);border-radius:22px;padding:16px 20px;box-shadow:var(--sh);margin-top:1.4rem;max-width:30rem}
+.prog .bar{height:16px;border-radius:999px;background:var(--soft);overflow:hidden}
+.prog .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--u2),light-dark(#3cc58b,#7ae6b8));border-radius:999px;transition:width .4s}
+.prog p{margin:.5em 0 0}
+.route .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px}
+.line{--lc:var(--u1)}
+.line.u2{--lc:var(--u2)}
+.line.u3{--lc:var(--u3)}
+.line.u4{--lc:var(--u4)}
+.line h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line h2 .tag{background:var(--lc);color:light-dark(#fff,#141821);border-radius:999px;padding:4px 16px;font-size:1rem}
+.line h2 small{font-weight:700;color:var(--mut);font-size:.85rem;width:100%}
+.line ol{list-style:none;margin:0;padding:0;position:relative}
+.line ol::before{content:"";position:absolute;left:calc(1.7rem - 6px);top:1.7rem;bottom:1.7rem;width:12px;background:color-mix(in srgb,var(--lc) 30%,var(--bg));border-radius:6px}
+.line li{margin:10px 0}
+.line li a{display:grid;grid-template-columns:3.4rem minmax(0,1fr);gap:14px;align-items:center;color:var(--ink);text-decoration:none}
+.dot{position:relative;z-index:1;width:3.4rem;height:3.4rem;border-radius:50%;border:6px solid var(--lc);background:var(--card);display:grid;place-items:center;font-weight:900;font-size:1.05rem;box-shadow:0 0 0 5px var(--bg)}
+.done .dot{background:var(--lc);color:light-dark(#fff,#141821)}
+.st{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:12px 14px 12px 20px;box-shadow:var(--sh);transition:transform .15s}
+.line li a:hover .st{transform:translateX(4px)}
+.st span{flex:1}
+.st b{display:block;line-height:1.25;font-weight:800}
+.st small{color:var(--mut);font-weight:600}
+.ic{width:1.6rem;height:1.6rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st .ib{flex:none;width:2.8rem;height:2.8rem;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--lc) 14%,var(--card));color:var(--lc)}
+.how .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.how h2{grid-column:1/-1;margin:0}
+.how div{background:var(--card);border-radius:26px;padding:24px;box-shadow:var(--sh)}
+.how i{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--sun);color:var(--sunk);font-style:normal;font-weight:900;margin-bottom:.6rem}
+.how b{display:block;font-size:1.1rem;margin-bottom:.3em}
+.lesson .wrap,.cardsv .wrap,.examv .wrap{max-width:940px}
+.back{display:inline-flex;align-items:center;min-height:48px;font-weight:800;text-decoration:none}
+.lh{display:flex;gap:18px;align-items:center;margin:.4rem 0 1rem}
+.lh .badge{flex:none;width:4.4rem;height:4.4rem;border-radius:24px;background:var(--lc);display:grid;place-items:center;transform:rotate(-6deg)}
+.lh .badge .ic{width:2.3rem;height:2.3rem;stroke:light-dark(#fff,#141821);transform:rotate(6deg)}
+.lh h1{margin:0}
+.kick{font-weight:800;color:var(--mut);margin:0 0 .3em;font-size:.9rem}
+.u1x{--lc:var(--u1)}
+.u2x{--lc:var(--u2)}
+.u3x{--lc:var(--u3)}
+.u4x{--lc:var(--u4)}
+.sl{margin:0 0 .3em;font-size:.95rem}
+.seg{display:flex;gap:6px;margin-bottom:1rem}
+.sg{flex:1;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center}
+.sg::before{content:"";display:block;width:100%;height:12px;border-radius:999px;background:var(--line)}
+.sg.kt::before{background:color-mix(in srgb,var(--u1) 25%,var(--bg))}
+.sg.kq::before{background:color-mix(in srgb,#ffb400 40%,var(--bg))}
+.sg.kp::before{background:color-mix(in srgb,var(--u2) 30%,var(--bg))}
+.sg.past.kt::before,.sg.now.kt::before{background:var(--u1)}
+.sg.past.kq::before,.sg.now.kq::before{background:#f0a800}
+.sg.past.kp::before,.sg.now.kp::before{background:var(--u2)}
+.sg.past.kfin::before,.sg.now.kfin::before{background:var(--co)}
+.sg.now::before{height:22px}
+.stage{border-radius:32px;padding:clamp(22px,4vw,44px);background:var(--card);min-height:16rem;box-shadow:var(--sh)}
+.stage:focus{outline:none}
+.stage p{font-size:1.05rem}
+.th{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:12px 32px;align-items:start}
+.th .pic{width:100%;height:auto;display:block}
+.ej{display:flex;gap:14px;align-items:flex-start;background:var(--sun);border-radius:24px;padding:16px 20px;margin-top:1.2rem}
+.ej .ic{flex:none;width:2.2rem;height:2.2rem;color:var(--sunk);margin-top:2px}
+.ej b{display:block;color:var(--sunk);font-size:.9rem;margin-bottom:.1em}
+.ej p{margin:0}
+.pager{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 75%,transparent);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:20px 0 calc(14px + env(safe-area-inset-bottom,0px));margin-top:4px;z-index:5}
+.pager #next{margin-left:auto}
+.pager .btn{white-space:nowrap}
+.opts,.cats,.pool{display:grid;gap:12px;margin:1rem 0}
+.cats{grid-template-columns:repeat(auto-fit,minmax(11em,1fr))}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:3.2rem;padding:.6rem 1rem;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 1rem/1.35 Nunito,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt .lt{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:900;font-size:.9rem}
+.opt:hover:not(:disabled){border-color:var(--u1);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.ok .lt{background:var(--ok);color:var(--card)}
+.opt.ok::after{content:"✓ Correcto";margin-left:auto;font-weight:900;color:var(--ok);white-space:nowrap}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.opt.bad .lt{background:var(--bad);color:var(--card)}
+.opt.bad::after{content:"✗";margin-left:auto;font-weight:900;color:var(--bad)}
+.fb{border-radius:22px;padding:0}
+.fb.ok,.fb.bad,.fb.info{padding:14px 20px;margin:.5rem 0 1rem}
+.fb.ok{background:var(--okb)}
+.fb.bad{background:var(--badb)}
+.fb.info{background:var(--soft)}
+.fb b{font-weight:900}
+.item{font-size:1.2rem;font-weight:800;background:var(--soft);border-radius:24px;padding:22px;margin:.6rem 0}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:1rem 0 1.4rem}
+.score b{font-size:clamp(2.2rem,1.6rem + 3vw,3.4rem);line-height:1;color:var(--u2);font-weight:900}
+.score span{font-size:1.15rem;font-weight:800}
+.got{margin:1rem 0;padding-left:1.6em}
+.got li{font-weight:800;padding:6px 0;color:var(--ok)}
+.got li.hole{color:var(--mut);font-weight:700;border:2px dashed var(--line);border-radius:18px;padding:10px 14px;list-style-position:inside;margin-left:-1.6em}
+.shake{animation:sh .45s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mail{border-radius:24px;overflow:hidden;margin:1rem 0;background:var(--card);border:2px solid var(--line)}
+.mail .mh{background:var(--soft);padding:12px 18px;display:grid;gap:4px}
+.mail .mb{padding:16px 18px;display:grid;gap:10px;justify-items:start}
+.spot{font:inherit;color:var(--ink);background:none;border:0;border-bottom:3px dotted color-mix(in srgb,var(--ink) 30%,transparent);padding:4px 6px;text-align:left;cursor:pointer;min-height:44px;border-radius:10px 10px 0 0}
+.spot:hover{background:var(--soft)}
+.spot.found{background:var(--badb);border-bottom:3px solid var(--bad)}
+.spot.norm{background:var(--okb);border-bottom:3px solid var(--ok)}
+.spot.lnk{color:var(--u1);text-decoration:underline}
+.cnt{font-weight:900;font-size:1.1rem}
+.lbl{display:block;font-weight:800;margin:.6rem 0 .3rem}
+.inp{width:100%;max-width:28rem;min-height:3rem;font:700 1.05rem Nunito,sans-serif;padding:.5rem 1.1rem;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.inp:focus{border-color:var(--u1)}
+.meter{height:18px;border-radius:999px;background:var(--soft);overflow:hidden;margin:1rem 0 .5rem;max-width:28rem}
+.meter span{display:block;height:100%;width:0;border-radius:999px;transition:width .3s,background .3s}
+.big-res{font-size:1.3rem;font-weight:900;margin:.2em 0}
+.checks{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:4px}
+.checks li::before{content:"✗ ";color:var(--bad);font-weight:900}
+.checks li.y::before{content:"✓ ";color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);font:700 .95rem Nunito,sans-serif;cursor:pointer}
+.mx{display:grid;grid-template-columns:2rem repeat(5,minmax(0,1fr));gap:6px;max-width:30rem;margin:1rem 0}
+.mx .ax{font-size:.8rem;font-weight:800;display:grid;place-items:center;color:var(--mut)}
+.cell{aspect-ratio:1;border:3px solid transparent;border-radius:16px;font:900 1rem Nunito,sans-serif;color:#1d2433;cursor:pointer;min-height:44px}
+.cell.l1{background:#7dd8a0}
+.cell.l2{background:#ffdc6b}
+.cell.l3{background:#ffa765}
+.cell.l4{background:#e8513a;color:#fff}
+.cell.pick{border-color:var(--ink)}
+.cell.sug{outline:4px dashed var(--ink);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;font-weight:700}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:6px;vertical-align:-2px;margin-right:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:2px solid var(--line)}
+th{font-size:.85rem;color:var(--mut)}
+tr.hit td{background:var(--sun);font-weight:800}
+tr.hit td:first-child{border-radius:14px 0 0 14px}
+tr.hit td:last-child{border-radius:0 14px 14px 0}
+.pk{background:var(--soft);border-radius:24px;padding:16px 22px;margin:1rem 0;font-size:1.1rem}
+.pk b{display:block}
+.abc{display:grid;grid-template-columns:auto repeat(26,1.7rem);gap:3px;font:800 .9rem ui-monospace,Menlo,Consolas,monospace;margin:1rem 0}
+.abc span{display:grid;place-items:center;height:1.9rem;border-radius:8px;background:var(--soft)}
+.abc span.r2{background:color-mix(in srgb,var(--u2) 25%,var(--card))}
+.abc em{font:700 .8rem Nunito,sans-serif;font-style:normal;padding-right:8px;align-self:center}
+input[type=range]{width:100%;max-width:28rem;height:44px;accent-color:var(--u1)}
+.out{font:800 1.5rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;background:var(--soft);border-radius:18px;padding:12px 18px;overflow-wrap:anywhere;max-width:28rem}
+.card{position:relative;overflow:hidden;border-radius:32px;padding:clamp(24px,5vw,48px);min-height:15rem;display:flex;flex-direction:column;justify-content:center;background:var(--card);box-shadow:var(--sh)}
+.card::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:color-mix(in srgb,var(--lc,var(--u1)) 14%,transparent)}
+.card::after{content:"";position:absolute;right:60px;top:70px;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--co) 22%,transparent)}
+.card>*{position:relative}
+.card .front{font-size:clamp(1.3rem,1.1rem + 1.2vw,1.85rem);font-weight:900;line-height:1.25;margin:0;max-width:30em}
+.card .back{border-top:3px dotted var(--line);margin-top:1.2rem;padding-top:1.2rem;font-size:1.15rem}
+.card .back p{margin:0}
+.cacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:1rem}
+.cacts .btn{flex:1 1 12rem}
+.counts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:.8rem 0 1rem;font-weight:700}
+.fbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.fbar .lbl{margin:0}
+.fbar .inp{width:auto;flex:1 1 16rem}
+.fails{padding-left:1.2em}
+.fails li{margin:.3em 0}
+.vset{margin-top:14px;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:4px 20px}
+.vset summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+.vset .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding:6px 0 16px}
+.vset .row>div{flex:1 1 14rem}
+.vset .inp{max-width:none}
+.vset p{font-size:.9rem;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;background:var(--card);border-radius:32px;padding:24px 28px;box-shadow:var(--sh)}
+.cta>div{flex:1 1 20rem}
+.cta h2{margin:0 0 .2em}
+.cta p{margin:0}
+.cta .badge,.ccard .badge{flex:none;width:4rem;height:4rem;border-radius:22px;background:var(--co);display:grid;place-items:center;transform:rotate(-6deg)}
+.cta .badge .ic,.ccard .badge .ic{width:2.1rem;height:2.1rem;stroke:#fff;transform:rotate(6deg)}
+.clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:1.2rem}
+.ccard{display:flex;gap:18px;align-items:flex-start;background:var(--card);border-radius:28px;padding:20px 22px;box-shadow:var(--sh);color:var(--ink);text-decoration:none;transition:transform .15s}
+.ccard:hover{transform:translateY(-3px)}
+.ccard .badge{background:var(--lc);width:3.4rem;height:3.4rem;border-radius:18px}
+.ccard .badge .ic{stroke:light-dark(#fff,#141821);width:1.8rem;height:1.8rem}
+.ccard.done .badge{background:var(--u2)}
+.cx small{display:block;color:var(--mut);font-weight:700}
+.cx b{display:block;font-size:1.1rem;line-height:1.25;margin:.1em 0 .2em}
+.cx span{color:var(--mut);font-size:.95rem}
+.ctab{margin:.8rem 0;font-size:.92rem}
+.ctab th{background:var(--soft)}
+.ctab th:first-child{border-radius:12px 0 0 0}
+.ctab th:last-child{border-radius:0 12px 0 0}
+.clst{padding-left:1.4em}
+.clst li{margin:.25em 0}
+.chk .box{flex:none;width:1.7rem;height:1.7rem;border-radius:8px;border:2.5px solid var(--mut);display:grid;place-items:center}
+.chk[aria-pressed=true] .box{background:var(--u1);border-color:var(--u1)}
+.chk[aria-pressed=true] .box::after{content:"✓";color:light-dark(#fff,#141821);font-weight:900}
+.chk[aria-pressed=true]{border-color:var(--u1)}
+.chk .tx{flex:1}
+.chk .why{display:block;font-weight:600;color:var(--mut);margin-top:.2em;font-size:.85rem}
+.opt.miss{border-color:#f0a800;border-style:dashed;background:var(--sun)}
+.opt.miss::after{content:"Te faltó";margin-left:auto;font-weight:900;color:var(--sunk);white-space:nowrap}
+.opt.fine{opacity:.85}
+.perm{min-width:58rem;font-size:.85rem}
+.perm th[scope=row]{font-weight:800;white-space:normal;min-width:8rem}
+.perm td{padding:6px;min-width:9.6rem}
+.perm td.ok .ps{border-color:var(--ok);background:var(--okb)}
+.perm td.bad .ps{border-color:var(--bad);background:var(--badb)}
+.ps{min-height:44px;font-size:16px;padding:.3rem .5rem;border-radius:12px;width:100%}
+.errs{margin:.4em 0 0;padding-left:1.2em}
+.planw{border-radius:24px;overflow:hidden;margin:1rem 0}
+.plan{display:block;width:100%;height:auto}
+.plan .lbl2{font:800 15px Nunito,sans-serif;fill:var(--mut)}
+.plan .lbl3{font:800 12px Nunito,sans-serif;fill:var(--bad)}
+.hs{cursor:pointer}
+.hs .ring{fill:none;stroke:transparent;stroke-width:5}
+.hs:hover .ring,.hs:focus .ring{stroke:var(--u1);stroke-dasharray:6 5}
+.hs:focus{outline:none}
+.hs.found .ring{stroke:var(--bad);stroke-dasharray:none;fill:color-mix(in srgb,var(--bad) 18%,transparent)}
+.hs.fine .ring{stroke:var(--ok);stroke-dasharray:none;fill:color-mix(in srgb,var(--ok) 14%,transparent)}
+.foot{border-top:2px solid var(--line);font-size:.85rem;color:var(--mut);margin-top:24px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.foot p{margin:0}
+.foot .btn{font-size:.85rem;min-height:44px}
+@media(max-width:860px){.clist{grid-template-columns:minmax(0,1fr)}.hero .wrap,.route .wrap{grid-template-columns:minmax(0,1fr)}.how .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{max-height:300px;margin:0 auto}.th{grid-template-columns:minmax(0,1fr) 8rem}}
+@media(max-width:600px){.top .wrap{gap:8px}.nav{width:100%;flex-wrap:nowrap;justify-content:space-between}.nav a{padding:8px 10px;font-size:.88rem}.size span{display:none}.lh .badge{width:3.4rem;height:3.4rem;border-radius:18px}.lh .badge .ic{width:1.8rem;height:1.8rem}.pager{gap:8px}.pager .btn{padding-inline:.8rem}.pager #prev,.pager #next{flex:1 1 0}.pager #say{font-size:.8rem}.st .ib{display:none}.th{grid-template-columns:minmax(0,1fr)}.th .pic{order:-1;width:5.5rem;margin:-8px -6px -1.2rem auto}.hero .art{max-height:240px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:.8rem 0}
+.smeter{flex:1 1 16rem;font-weight:800}
+.smeter i{display:block;height:14px;border-radius:9px;background:var(--soft);margin-top:6px;overflow:hidden}
+.smeter em{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--co),#f2b600,var(--u2));transition:width .6s}
+.sacts{display:flex;flex-wrap:wrap;gap:8px}
+.btn.sm{min-height:44px;padding:.35rem 1rem;font-size:.92rem}
+.scnw{overflow-x:auto;border-radius:24px;background:var(--card);box-shadow:var(--sh);-webkit-overflow-scrolling:touch}
+.scn{display:block;width:100%;min-width:680px;height:auto;user-select:none}
+.scn .rt{font:900 17px Nunito,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.scn .tiny{font:900 10px Nunito,sans-serif}
+.scn .lab rect{fill:#1f2533;opacity:.86}
+.scn .lab text{fill:#fff;font:800 13px Nunito,sans-serif;text-anchor:middle}
+.scn.nolab .lab{display:none}
+.scn .nm{font:800 14px Nunito,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:5px}
+.scn .pill text{font:800 12.5px Nunito,sans-serif;text-anchor:middle}
+.scn .pill.b rect{fill:var(--badb);stroke:var(--bad);stroke-width:1.5}.scn .pill.b text{fill:var(--bad)}
+.scn .pill.g rect{fill:var(--okb);stroke:var(--ok);stroke-width:1.5}.scn .pill.g text{fill:var(--ok)}
+.scn .zt{font:900 16px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.scn .zs{font:700 13px Nunito,sans-serif;fill:var(--mut);text-anchor:middle}
+.scn .fn{font:900 17px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.scn .mt{font:600 16px Nunito,sans-serif;fill:var(--ink)}
+.scn .ms{font:600 14px Nunito,sans-serif;fill:var(--mut)}
+.scn .sg{display:none}
+.scn .sg.on{display:inline;animation:sgin .6s ease-out}
+.scn .sb.off{display:none}
+@keyframes sgin{from{opacity:0}to{opacity:1}}
+.hs2{cursor:pointer;outline:none}
+.hs2 .ring{fill:transparent;stroke:transparent;stroke-width:4}
+.hs2:hover .ring,.hs2:focus-visible .ring{stroke:var(--u1);stroke-dasharray:7 5;fill:color-mix(in srgb,var(--u1) 6%,transparent)}
+.hs2.sel .ring{stroke:var(--u1);stroke-width:5;stroke-dasharray:none;fill:color-mix(in srgb,var(--u1) 10%,transparent)}
+.hs2.done .ring{stroke:transparent;fill:transparent}
+.find .hs2:not(.done) .bdg{display:none}
+.hs2.fine.seen .ring{stroke:var(--ok);stroke-dasharray:3 6}
+.hs2.hint .ring{stroke:#f2b600;stroke-width:7;stroke-dasharray:none;animation:hpulse .8s 4}
+@keyframes hpulse{50%{stroke-opacity:.2}}
+.bdg circle{fill:var(--bad);stroke:var(--card);stroke-width:3}
+.bdg text{fill:#fff;font:900 16px Nunito,sans-serif;text-anchor:middle}
+.bdg .t2,.done .bdg .t1{display:none}
+.done .bdg .t2{display:inline}
+.done .bdg circle{fill:var(--ok)}
+.hs2:not(.done) .bdg{animation:bpulse 1.6s infinite}
+@keyframes bpulse{50%{opacity:.55}}
+.shint{font-size:.9rem;color:var(--mut);margin:.6rem 0 0}
+.spanel{margin-top:14px;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px 22px;border:3px solid var(--u1)}
+.spanel.okp{border-color:var(--ok)}
+.spanel h3{margin:.1em 0 .3em;font-size:1.2rem}
+.spanel .kick{margin:0}
+.rwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:1rem}
+.rpanel{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:0 20px 14px;overflow:hidden}
+.rhead{margin:0 -20px 4px;padding:12px 20px;background:#1f2533;color:#fff;font-weight:800;display:flex;gap:10px;align-items:center}
+.rhead small{opacity:.7;font-weight:600}
+.rhead .dot{width:12px;height:12px;border-radius:50%;background:#52d8a0}
+.rpanel h3{font-size:1rem;color:var(--u1);margin:1rem 0 .2rem;text-transform:uppercase;letter-spacing:.04em}
+.rrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:2px solid var(--line)}
+.rrow.col{flex-direction:column;align-items:stretch}
+.rrow b{display:block}.rrow small{display:block;color:var(--mut);font-weight:600}
+.rrow .inp{max-width:none;width:100%}
+.sw{flex:none;width:64px;height:36px;border-radius:999px;border:0;background:#c3c8d2;position:relative;cursor:pointer;transition:background .2s}
+.sw span{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.sw[aria-checked=true]{background:var(--u1)}
+.sw[aria-checked=true] span{left:32px}
+.pbar{height:10px;border-radius:6px;background:var(--soft);overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;width:0;background:var(--u1);transition:width .25s}
+.rside{position:sticky;top:90px;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px}
+.gauge{text-align:center}.gauge svg{width:100%;max-width:200px}
+.gauge #ga{transition:stroke-dasharray .5s}
+.gauge b{display:block;font-size:2rem;line-height:1;margin-top:-.3rem}
+.gauge span{font-weight:700;color:var(--mut)}
+.todo{list-style:none;padding:0;margin:1rem 0 0}
+.todo li{padding:8px 0;border-bottom:2px dotted var(--line)}
+.todo li.ok b{color:var(--ok)}
+.todo small{display:block;color:var(--mut);font-weight:600}
+.bpool{display:flex;flex-wrap:wrap;gap:10px;min-height:3.4rem;margin:1rem 0;padding:12px;border-radius:22px;background:var(--soft)}
+.bcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bcol{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:10px;display:flex;flex-direction:column;gap:8px;min-height:7rem}
+.bhead{min-height:48px;border:2px dashed var(--line);border-radius:16px;background:transparent;color:var(--ink);font:900 1rem Nunito,sans-serif;cursor:pointer;padding:8px 12px;text-align:left}
+.bhead:not([disabled]){border-color:var(--u1);background:color-mix(in srgb,var(--u1) 8%,transparent)}
+.bhead span{color:var(--u1);white-space:nowrap}
+.bhead[disabled]{cursor:default}
+.bcard{border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:700 .95rem/1.3 Nunito,sans-serif;padding:10px 14px;text-align:left;cursor:pointer;box-shadow:var(--sh)}
+.bcard.sel{border-color:var(--u1);background:color-mix(in srgb,var(--u1) 12%,var(--card));transform:translateY(-2px)}
+.bcard.ok{border-color:var(--ok);background:var(--okb)}
+.bcard.bad{border-color:var(--bad);background:var(--badb)}
+.bcard small{display:block;font-weight:600;color:var(--mut);margin-top:4px}
+.bld{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:14px 18px;margin:12px 0;border:3px solid transparent}
+.bld.ok{border-color:var(--ok)}.bld.bad{border-color:var(--bad)}
+.bld .cons{font-weight:900;font-size:1.1rem;margin:.1em 0 .5em}
+.bsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bsel label span{display:block;font-weight:800;font-size:.85rem;color:var(--mut)}
+.bsel .inp{max-width:none;width:100%}
+.inp.okc{border-color:var(--ok);background:var(--okb)}.inp.badc{border-color:var(--bad);background:var(--badb)}
+.sent{background:var(--sun);border-radius:14px;padding:8px 14px;margin:.7em 0 0}
+.bld .why{color:var(--mut);font-weight:700;margin:.5em 0 0}
+@media(max-width:760px){.rwrap{grid-template-columns:minmax(0,1fr)}.rside{position:static;order:-1}.bcols{grid-template-columns:minmax(0,1fr)}.bsel{grid-template-columns:minmax(0,1fr)}}
+.muted{color:var(--mut);margin:0}
+.ruta{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0 0 1.2rem}
+.ruta li{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px;background:var(--soft);font-weight:700;font-size:.85rem;color:var(--mut)}
+.ruta li span{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--card);font-weight:900;color:var(--ink)}
+.ruta li.pd{color:var(--ok)}.ruta li.pd span{background:var(--ok);color:var(--card)}
+.ruta li.pn{background:var(--u1);color:light-dark(#fff,#141821)}.ruta li.pn span{color:var(--u1)}
+.ruta.sm{margin:.8rem 0}
+.cbox{display:flex;gap:14px;align-items:flex-start;background:color-mix(in srgb,var(--u1) 10%,var(--card));border:2px solid color-mix(in srgb,var(--u1) 35%,var(--card));border-radius:24px;padding:16px 20px;margin-top:1.2rem}
+.cbox .ic{flex:none;width:2.2rem;height:2.2rem;stroke:var(--u1);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.cbox b{display:block;color:var(--u1);font-size:.9rem;margin-bottom:.1em}.cbox p{margin:0}
+.wid{margin-top:1.2rem;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:16px 20px}
+.chkq{margin-top:1.4rem;border-top:3px dotted var(--line);padding-top:1rem}
+.chkq h2{font-size:1.15rem}
+.calc{display:flex;flex-wrap:wrap;gap:12px 28px}
+.calc b{display:block;margin-bottom:6px}
+.nb{display:flex;gap:8px}
+.nb .n{width:3rem;height:3rem;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:900 1.15rem Nunito,sans-serif;cursor:pointer}
+.nb .n.on{background:var(--u1);border-color:var(--u1);color:light-dark(#fff,#141821)}
+.res{font-size:1.3rem;font-weight:800;border-radius:18px;padding:10px 16px;margin:14px 0}
+.res b{font-size:1.6rem}
+.res.l1,.chip.l1,.opt.l1 .lt{background:#c9f0d8;color:#0b4d2b}.res.l2,.chip.l2,.opt.l2 .lt{background:#fff0a8;color:#5a4300}.res.l3,.chip.l3,.opt.l3 .lt{background:#ffd2a8;color:#6b3300}.res.l4,.chip.l4,.opt.l4 .lt{background:#ffb4a8;color:#6b1208}
+.chip{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;white-space:nowrap}
+.opts.lvl .lt{width:auto;padding:0 8px;border-radius:10px}
+.mx.mini{max-width:24rem}
+.mx.mini .cell{cursor:default;font-size:.85rem}
+.mx.mini .cell em{font-style:normal;font-weight:900;background:#1f2533;color:#fff;border-radius:999px;padding:0 6px;margin:1px}
+.esc{background:var(--sun);border-radius:20px;padding:12px 18px;margin:.6rem 0}
+.esc b{display:block}.esc p{margin:.2em 0 0}
+.calcin{display:flex;gap:10px;flex-wrap:wrap;margin:.6rem 0}
+.calcin .inp{width:6rem;font-size:1.6rem;text-align:center;font-weight:900}
+.reg td{vertical-align:middle}
+.mx.mini .cell{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;aspect-ratio:auto;min-height:2.6rem}
+.bvapp{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;min-height:22rem;border:3px solid #1f2533}
+.bvbar{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#1f2533;color:#fff;font-weight:800}
+.bvbar .sp{margin-right:auto}.bvbar small{opacity:.7;font-weight:600}
+.bvbar .btn{background:#39425a;color:#fff;min-height:40px}
+.bvbody{padding:16px 20px 20px}
+.bvlock{text-align:center;max-width:30rem;margin:0 auto}.bvlock .bvrow{justify-content:center}
+.bvbig{font-size:3rem;line-height:1.2}
+.bvtool{display:flex;gap:10px;flex-wrap:wrap}.bvtool .inp{flex:1 1 12rem;max-width:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fchip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:800 .85rem Nunito,sans-serif;cursor:pointer;min-height:44px}
+.fchip small{opacity:.7}
+.fchip[aria-pressed=true]{background:var(--u1);border-color:var(--u1);color:light-dark(#fff,#141821)}
+.bvlist{list-style:none;margin:0;padding:0}
+.bvlist button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:transparent;border:0;border-bottom:2px solid var(--line);padding:10px 6px;color:var(--ink);font:inherit;cursor:pointer;min-height:58px;border-radius:12px}
+.bvlist button:hover{background:var(--soft)}
+.bvlist small{display:block;color:var(--mut);font-weight:600;font-size:.82rem}
+.bvempty{padding:18px;border-radius:18px;background:var(--soft);color:var(--mut);font-weight:700}
+.bvav{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--u1)}
+.tagf{margin-left:auto;font-size:.75rem;font-weight:800;background:var(--soft);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pwbox{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:1rem;background:var(--soft);border-radius:14px;padding:9px 14px;word-break:break-all;flex:1 1 12rem}
+.inp.mono{font-family:ui-monospace,Consolas,monospace}
+.bvf{display:grid;gap:4px;margin-bottom:14px}.bvf .lbl{margin:0}
+.bvrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bvrow .inp{flex:1 1 14rem;max-width:none}
+.bvck{display:flex;gap:10px;align-items:flex-start;font-weight:700;margin:6px 0;cursor:pointer}
+.bvck input{width:24px;height:24px;flex:none;margin-top:3px;accent-color:var(--u1)}
+.gen{border:3px dashed var(--u1);border-radius:20px;padding:14px 16px;margin:4px 0 14px}
+.gen .pwbox{display:block;font-size:1.1rem;margin-bottom:10px}
+.gen input[type=range]{width:100%}
+.tg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0}
+.mfa{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin-bottom:12px}
+.mfa button{text-align:left;border:3px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;cursor:pointer;display:grid;gap:4px;justify-items:start}
+.mfa button.on{border-color:var(--u1);background:color-mix(in srgb,var(--u1) 8%,var(--card))}
+.mfa small{color:var(--mut);font-weight:600;line-height:1.35}
+.lvl{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:800}
+.lvl.l1{background:var(--badb);color:var(--bad)}.lvl.l2{background:var(--sun);color:var(--sunk)}.lvl.l3{background:var(--okb);color:var(--ok)}
+.bvm{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.phone{width:190px;flex:none;margin:0 auto;border:7px solid #1f2533;border-radius:28px;padding:14px 10px;text-align:center;background:var(--soft)}
+.phone p{margin:.3em 0;font-size:.85rem}
+.phone .code{font:900 1.7rem ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--u1)}
+.qr{width:130px;height:130px;display:block;margin:6px 0;background:#fff;padding:6px;border-radius:8px;fill:#1f2533}
+.bvkey{display:block;margin:8px auto;width:160px;height:64px;border-radius:14px 32px 32px 14px;border:0;background:#1f2533;cursor:pointer;position:relative}
+.bvkey span{position:absolute;right:18px;top:16px;width:32px;height:32px;border-radius:50%;background:#f2b600;box-shadow:0 0 0 6px rgba(242,182,0,.3)}
+.bvkey:hover span{box-shadow:0 0 0 10px rgba(242,182,0,.4)}
+.bvn{font-size:1.05rem;margin:.2rem 0 0}
+@media(max-width:760px){.bvw .rside{order:1}}
+@media(max-width:520px){.bvbar small,.tagf{display:none}.bvbody{padding:14px}.bvlist button>span:nth-child(2){flex:1}}
+.an{display:flex;gap:16px;align-items:flex-start;margin-top:1rem;padding:18px 20px;border-radius:24px;background:light-dark(#efe9ff,#2a2540);border:3px dashed light-dark(#8a6cf0,#b9a6ff)}
+.an .anic{flex:none;font-size:2.6rem;line-height:1;width:4.2rem;height:4.2rem;display:grid;place-items:center;border-radius:20px;background:var(--card);box-shadow:var(--sh)}
+.an .kick{margin:0;color:light-dark(#5b3fd0,#c9b8ff)}.an h3{margin:.15em 0 .35em}.an p{margin:0 0 .5em}
+.anmap{list-style:none;padding:0;margin:.4rem 0 0;display:grid;gap:6px}
+.anmap li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:6px 12px;font-weight:700;font-size:.92rem}
+.anmap i{font-style:normal;color:light-dark(#5b3fd0,#c9b8ff);font-weight:900}
+@media(max-width:600px){.an{flex-direction:column}.an .anic{width:3.4rem;height:3.4rem;font-size:2rem}}
+.term{background:#161a23;color:#e6e8ee;border-radius:18px;overflow:hidden;box-shadow:var(--sh);font:600 .92rem/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;cursor:text}
+.tbar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#2b2f3a;color:#c9ccd6;font-size:.8rem}
+.tbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:8px}
+.tout{white-space:pre-wrap;word-break:break-word;padding:12px 14px 0;height:19rem;overflow:auto}
+.tin{display:flex;align-items:center;padding:2px 14px 14px;cursor:text}
+.tin input{flex:1;min-width:4rem;background:transparent;border:0;color:#fff;font:inherit;outline:none;caret-color:#52d8a0;padding:4px 0}
+.tin:focus-within{box-shadow:inset 0 -3px 0 #52d8a0}
+.tp{white-space:pre}
+.tu{color:#52d8a0;font-weight:800}.tpth{color:#8ea9ff;font-weight:800}
+.td{color:#8ea9ff}.te{color:#ff8f80}.tt{color:#ffd57a;font-weight:600}
+.tkeys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tkeys .chip{font:800 .95rem ui-monospace,Consolas,monospace;min-height:44px;min-width:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer}
+.tree{background:var(--soft);border-radius:18px;padding:12px 16px;margin-top:12px}
+.tree pre{margin:0;font:600 .9rem/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+.tree em{font-style:normal;color:var(--co);font-family:Nunito,sans-serif;font-weight:800}
+.tcode{display:block;font:700 .95rem ui-monospace,Consolas,monospace;background:#161a23;color:#52d8a0;border-radius:12px;padding:10px 12px;word-break:break-word}
+.tsteps{max-height:18rem;overflow:auto}.tsteps li.now{background:color-mix(in srgb,var(--u3) 12%,transparent);border-radius:10px;padding-left:6px}
+.tw .rside h3{margin:.2em 0 .3em}
+@media(max-width:760px){.tout{height:15rem}.tw .rside{order:-1}.tsteps{display:none}}
+.pmt{display:flex;gap:12px;background:var(--soft);border-radius:20px;padding:12px 16px;margin:.8rem 0}
+.pmt.good{background:light-dark(#e9f8ef,#15301f);border:3px dashed var(--u2)}
+.pbad,.pgood{display:inline-block;font-weight:800;font-size:.78rem;border-radius:999px;padding:2px 10px;background:var(--badb);color:var(--bad)}
+.pgood{background:var(--okb);color:var(--ok)}
+.pq{margin:.3rem 0 0;font-weight:700;font-size:1.02rem}
+.ing{list-style:none;padding:0;margin:.6rem 0 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:8px}
+.ing li{border:2px solid var(--line);border-radius:16px;padding:8px 12px;background:var(--card)}
+.ing li b{display:block;font-size:.88rem}.ing li span{display:block;font-size:.8rem;color:var(--mut);font-weight:600;line-height:1.35}
+.ing li.ok{border-color:var(--u2)}.ing li.ok b{color:var(--ok)}.ing li.now{border-color:var(--u4);background:color-mix(in srgb,var(--u4) 8%,var(--card))}
+.pta{max-width:none;min-height:8rem;resize:vertical;line-height:1.5}
+</style>
+
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="bl"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Seguridad fácil</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-v="inicio">Temas</a>
+      <a href="#tarjetas" data-v="tarjetas">Tarjetas</a>
+      <a href="#casos" data-v="casos">Casos</a>
+      <a href="#examen" data-v="examen">Examen</a>
+    </nav>
+    <div class="size" role="group" aria-label="Tamaño de letra"><span>Letra</span><button data-s="0" aria-label="Letra normal">A</button><button data-s="1" aria-label="Letra grande">A+</button><button data-s="2" aria-label="Letra muy grande">A++</button></div>
+  </div>
+</header>
+<main id="app"><section class="band"><div class="wrap"><p>Cargando los temas…</p></div></section></main>
+<footer class="foot band">
+  <div class="wrap">
+    <p>Material de repaso basado en el curso MF0486_3, Seguridad en equipos informáticos. Tu progreso se guarda solo en este navegador.</p>
+    <button class="btn" id="wipe">Borrar mi progreso</button>
+  </div>
+</footer>
+<script src="datos.js"></script>
+<script src="casos.js"></script>
+<script src="escenas.js"></script>
+<script src="audios.js"></script>
+<script>
+{
+const KEY = 'seg-facil-v1';
+let S = { done: {}, box: {}, best: null, size: 0, pos: {}, cpos: {}, cdone: {} };
+try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); if (r) S = Object.assign(S, r); } catch (e) {}
+/* v2: se añadió el tema 7 (gestores); los temas 7-18 pasan a 8-19 */
+if (S.v !== 2) { const sh = o => { const n = {}; for (const k in o || {}) { const m = /^(\d+)(.*)$/.exec(k); n[m && +m[1] >= 7 ? (+m[1] + 1) + m[2] : k] = o[k]; } return n; }; S.done = sh(S.done); S.pos = sh(S.pos); S.box = sh(S.box); S.v = 2; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const T = window.TEMAS || [], U = window.UNIDADES || [];
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const IC = {
+  escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  caja: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  bicho: '<circle cx="12" cy="13" r="5"/><path d="M12 8V5M9 4l1.5 2M15 4l-1.5 2M7 11H3M7 15H3M17 11h4M17 15h4M8 18l-2 2M16 18l2 2"/>',
+  medidor: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.2"/>',
+  documento: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+  llave: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/>',
+  terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+  chispa: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
+  boveda: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M12 17v-1.5M15.5 12H17M7 12h1.5M6 20v1M18 20v1"/>',
+  candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/>',
+  edificio: '<path d="M5 21V4h10v17M15 9h4v12M3 21h18M8 8h4M8 12h4M8 16h4"/>',
+  persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  enchufe: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+  llaveinglesa: '<path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/>',
+  muro: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 5v5M6 10v5M12 10v5M18 10v5M9 15v4M15 15v4"/>',
+  ojo: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  tunel: '<path d="M3 20v-8a9 9 0 0 1 18 0v8M7 20v-8a5 5 0 0 1 10 0v8M3 20h18"/>',
+  sirena: '<path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14v3H5zM12 3v2M4 7l1.5 1.5M20 7l-1.5 1.5"/>',
+  disco: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+  virus: '<circle cx="12" cy="12" r="5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/>'
+};
+const ico = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || IC.escudo}</svg>`;
+
+/* ---------- tamaño de letra ---------- */
+const SIZES = [20, 23, 26];
+const applySize = () => {
+  document.documentElement.style.fontSize = SIZES[S.size || 0] + 'px';
+  document.querySelectorAll('.size button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.s === (S.size || 0))));
+};
+document.querySelectorAll('.size button').forEach(b => b.onclick = () => { S.size = +b.dataset.s; save(); applySize(); });
+applySize();
+
+/* ---------- voz: grabaciones propias o voz del dispositivo ---------- */
+const AUD = window.AUDIOS || {};
+let speaking = false, player = null, curText = '', curKey = '', curAn = '';
+const sayBtn = () => $('#say');
+const RANK = [/natural/i, /neural/i, /online/i, /premium|enhanced|mejorad/i, /google/i, /siri/i, /m[oó]nica|paulina|elvira|[aá]lvaro|helena|laura|luc[ií]a|dalia|jorge/i];
+function voices() {
+  let vs = []; try { vs = speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)); } catch (e) {}
+  const sc = v => RANK.reduce((s, r, i) => s + (r.test(v.name) ? 10 - i : 0), 0) + (/^es[-_]ES/i.test(v.lang) ? 3 : 0);
+  return vs.sort((a, b) => sc(b) - sc(a));
+}
+const pickVoice = () => { const vs = voices(); return vs.find(v => v.name === S.voice) || vs[0]; };
+const setSay = on => { const b = sayBtn(); if (b) b.textContent = on ? 'Parar' : 'Escuchar'; };
+function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.pause(); player = null; } speaking = false; setSay(false); }
+function tts(text) {
+  try {
+    const parts = text.split(/(?<=[.!?:])\s+/).filter(Boolean), v = pickVoice();
+    parts.forEach((s, i) => { const u = new SpeechSynthesisUtterance(s); u.lang = v ? v.lang : 'es-ES'; if (v) u.voice = v; u.rate = 0.95 * (S.rate || 1); if (i === parts.length - 1) u.onend = () => { speaking = false; setSay(false); }; speechSynthesis.speak(u); });
+    speaking = true; setSay(true);
+  } catch (e) {}
+}
+function speak(text, key) {
+  stopSpeak();
+  if (key && AUD[key]) {
+    player = new Audio(AUD[key]); player.playbackRate = S.rate || 1;
+    const an = curAn, ak = key + 'a';
+    player.onended = () => { if (!an || !speaking || (ak in AUD && !AUD[ak])) { speaking = false; setSay(false); return; } if (AUD[ak]) { player = new Audio(AUD[ak]); player.playbackRate = S.rate || 1; player.onended = () => { speaking = false; setSay(false); }; player.play().catch(() => { player = null; tts(an); }); } else { player = null; tts(an); } };
+    player.play().catch(() => { player = null; tts(text); });
+    speaking = true; setSay(true); return;
+  }
+  tts(text);
+}
+const toggleSpeak = () => { if (speaking) stopSpeak(); else speak(curText || ($('#stage') ? $('#stage').innerText.replace(/✓ Correcto|✗/g, '') : ''), curKey); };
+function voicePanel() {
+  const sel = $('#vv'), r = $('#vr'); if (!sel) return;
+  const fill = () => { const vs = voices(); sel.innerHTML = vs.length ? vs.map(v => `<option value="${esc(v.name)}">${esc(v.name.replace(/Microsoft |Google /, ''))} (${esc(v.lang)})</option>`).join('') : '<option value="">Voz del dispositivo</option>'; const v = pickVoice(); if (v) sel.value = v.name; };
+  fill(); try { speechSynthesis.onvoiceschanged = fill; } catch (e) {}
+  sel.onchange = () => { S.voice = sel.value; save(); };
+  const lab = () => { const x = +r.value; $('#vrv').textContent = x < .9 ? 'más despacio' : x > 1.1 ? 'más rápido' : 'normal'; };
+  r.value = S.rate || 1; lab();
+  r.oninput = () => { S.rate = +r.value; save(); lab(); };
+  $('#vt').onclick = () => speak('Hola. Así sonará la voz al leer las explicaciones.', '');
+}
+
+/* ---------- utilidades ---------- */
+function fb(box, kind, html) { box.className = 'fb ' + kind; box.innerHTML = html; }
+const okTxt = (ok, x) => `<b>${ok ? '¡Correcto!' : 'No exactamente.'}</b> ${esc(x || '')}`;
+const allCards = () => T.flatMap(t => t.cards.map((c, i) => ({ id: t.id + '-' + i, t, f: c[0], b: c[1] })));
+
+/* ---------- inicio ---------- */
+const HERO = `<svg class="art" viewBox="0 0 520 400" role="img" aria-label="Dibujo de un escudo, un candado y las dos líneas de temas">
+<defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8fff"/><stop offset="1" stop-color="#2f5bea"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a76"/><stop offset="1" stop-color="#f2643f"/></linearGradient></defs>
+<path d="M70 200C60 100 170 30 290 40c130 12 210 90 196 190-14 104-140 150-250 136C120 352 78 290 70 200z" style="fill:var(--blob)" opacity=".75"/>
+<circle cx="452" cy="70" r="26" fill="#ffd36e" opacity=".9"/>
+<path d="M24 318C120 318 150 250 250 250S400 170 500 170" fill="none" style="stroke:var(--u1)" stroke-width="16" stroke-linecap="round"/>
+<path d="M250 250C320 250 360 330 500 330" fill="none" style="stroke:var(--u2)" stroke-width="16" stroke-linecap="round"/>
+${[[60,316,1],[136,284,1],[250,250,1],[375,210,0],[470,172,0]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="13" style="fill:${c[2]?'var(--u1)':'var(--card)'};stroke:var(--u1)" stroke-width="7"/>`).join('')}
+${[[349,290],[412,318]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="13" style="fill:var(--card);stroke:var(--u2)" stroke-width="7"/>`).join('')}
+<ellipse cx="318" cy="214" rx="62" ry="9" fill="#000" opacity=".08"/>
+<g transform="translate(256 52)"><path d="M62 0l62 22v50c0 44-27 70-62 82C27 142 0 116 0 72V22z" fill="url(#gS)"/><path d="M62 0L0 22v50c0 44 27 70 62 82z" fill="#fff" opacity=".13"/><path d="M34 76l20 20 38-40" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<ellipse cx="130" cy="196" rx="40" ry="6" fill="#000" opacity=".07"/>
+<path d="M110 128v-16a20 20 0 0 1 40 0v16" fill="none" stroke="#f2643f" stroke-width="10" stroke-linecap="round"/>
+<rect x="96" y="126" width="68" height="60" rx="16" fill="url(#gC)"/><rect x="96" y="126" width="34" height="60" rx="16" fill="#fff" opacity=".12"/>
+<circle cx="130" cy="150" r="7" fill="#fff"/><rect x="127" y="152" width="6" height="16" rx="3" fill="#fff"/>
+${[[200,96,9],[420,250,7],[60,120,6],[220,190,5]].map(s=>`<path d="M${s[0]} ${s[1]-s[2]}q${s[2]*.2} ${s[2]*.8} ${s[2]} ${s[2]}q-${s[2]*.8} ${s[2]*.2}-${s[2]} ${s[2]}q-${s[2]*.2}-${s[2]*.8}-${s[2]}-${s[2]}q${s[2]*.8}-${s[2]*.2} ${s[2]}-${s[2]}z" fill="#ffb400"/>`).join('')}
+</svg>`;
+const WAVE = '<svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 110 480 10 720 40s480 70 720 10V100H0z"/></svg>';
+
+function home() {
+  const n = T.filter(t => S.done[t.id]).length;
+  const next = T.find(t => !S.done[t.id]) || T[0];
+  const pend = allCards().filter(c => (S.box[c.id] || 0) < 3).length;
+  app.innerHTML = `
+  <section class="band hero"><div class="wrap">
+    <div>
+      <h1>Repasa seguridad informática, paso a paso</h1>
+      <p class="lead">Explicaciones cortas con ejemplos de la vida diaria, prácticas para tocar y tarjetas para memorizar. Unidades 1 y 2 del curso MF0486.</p>
+      <div class="acts"><a class="btn pri" href="#tema-${next.id}">${n ? 'Continuar con el tema ' + next.id : 'Empezar por el tema 1'}</a><a class="btn" href="#tarjetas">Repasar tarjetas (${pend})</a></div>
+      <div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${T.length}" aria-valuenow="${n}"><span style="width:${(n / T.length * 100).toFixed(1)}%"></span></div><p><b>${n} de ${T.length}</b> temas terminados${S.best != null ? ` · Mejor examen: <b>${S.best} de 10</b>` : ''}</p></div>
+    </div>
+    ${HERO}
+  </div>${WAVE}</section>
+  <section class="band route"><div class="wrap">
+    ${U.map(u => `<div class="line ${u.c}">
+      <h2><span class="tag">Línea ${u.id}</span>${esc(u.t)}<small>${esc(u.sub)}</small></h2>
+      <ol>${T.filter(t => t.ud === u.id).map(t => `<li class="${S.done[t.id] ? 'done' : ''}"><a href="#tema-${t.id}"><span class="dot" aria-hidden="true">${S.done[t.id] ? '✓' : t.id}</span><span class="st"><span><b>${esc(t.t)}</b><small>Tema ${t.id} · ${S.done[t.id] ? 'Terminado' : t.scr.length + ' pantallas cortas'}</small></span><span class="ib">${ico(t.ic)}</span></span></a></li>`).join('')}</ol>
+    </div>`).join('')}
+  </div></section>
+  <section class="band"><div class="wrap cta"><span class="badge">${ico('caja')}</span><div><h2>Casos prácticos</h2><p>Las ${C.length} prácticas del profesor convertidas en casos guiados con empresas ficticias: auditorías, matriz de riesgos, permisos, Wi-Fi, cortafuegos y un plano de oficina. ${Object.keys(S.cdone).length ? `Llevas ${Object.keys(S.cdone).length} de ${C.length}.` : ''}</p></div><a class="btn pri" href="#casos">Ver los casos</a></div></section>
+  <section class="band how"><div class="wrap">
+    <h2>Cómo usar esta web</h2>
+    <div><i>1</i><b>Lee sin prisa</b>Cada pantalla explica una sola idea, con un ejemplo de la vida diaria. Si quieres, pulsa «Escuchar» para oírla en voz alta.</div>
+    <div><i>2</i><b>Practica</b>Al final de cada tema hay preguntas y ejercicios. Equivocarse es parte de aprender: siempre verás la explicación.</div>
+    <div><i>3</i><b>Repasa con tarjetas</b>Las tarjetas que no sepas volverán a salir hasta que las domines. Cuando te sientas seguro, haz el examen.</div>
+  </div></section>`;
+}
+
+/* ---------- lección ---------- */
+const BLOBS = ['M100 12c46 0 86 30 88 80s-30 96-86 96S10 156 12 100 54 12 100 12z', 'M104 14c50 4 84 44 82 92s-44 84-90 82-84-36-82-86S54 10 104 14z', 'M96 10c52-4 92 36 92 86s-38 94-92 92-84-44-84-94S44 14 96 10z'];
+const pic = (k, i) => `<svg class="pic" viewBox="0 0 200 200" aria-hidden="true"><path d="${BLOBS[i % 3]}" style="fill:color-mix(in srgb,var(--lc) 15%,var(--card))"/><circle cx="${i % 2 ? 40 : 162}" cy="${i % 2 ? 160 : 40}" r="18" style="fill:color-mix(in srgb,var(--co) 25%,var(--card))"/><circle cx="${i % 2 ? 168 : 34}" cy="${i % 2 ? 46 : 150}" r="9" fill="#ffd36e"/><svg x="46" y="46" width="108" height="108" viewBox="0 0 24 24" fill="none" style="stroke:var(--lc)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k] || IC.escudo}</svg></svg>`;
+let L = null;
+const LAB = { t: 'Teoría', q: 'Comprueba lo aprendido', p: 'Practica', fin: 'Final' };
+function lesson(t) {
+  const steps = [...t.scr.map(s => ({ k: 't', s })), ...t.quiz.map((q, j) => ({ k: 'q', q, j })), ...t.prac.map(p => ({ k: 'p', p })), { k: 'fin' }];
+  let i = S.pos[t.id] || 0;
+  if (i >= steps.length - 1) i = 0;
+  L = { t, steps, i };
+  const nx = T.find(x => x.id === t.id + 1);
+  app.innerHTML = `<section class="band lesson u${t.ud}x"><div class="wrap">
+    <a class="back" href="#inicio">← Todos los temas</a>
+    <header class="lh"><span class="badge">${ico(t.ic)}</span><div><p class="kick">Tema ${t.id} · Línea ${t.ud} · Sesiones ${esc(t.ses)}</p><h1>${esc(t.t)}</h1></div></header>
+    <div id="steps"></div>
+    <article class="stage" id="stage" tabindex="-1" aria-live="polite"></article>
+    <nav class="pager" aria-label="Pasos"><button class="btn" id="prev">← Anterior</button><button class="btn ghost" id="say" hidden>Escuchar</button><button class="btn pri" id="next">Siguiente →</button></nav>
+    <details class="vset" id="vs" hidden><summary>Ajustes de la voz</summary><div class="row"><div><label class="lbl" for="vv">Voz</label><select id="vv" class="inp"></select></div><div><label class="lbl" for="vr">Velocidad: <span id="vrv">normal</span></label><input id="vr" type="range" min="0.7" max="1.3" step="0.05"></div><button class="btn" id="vt">Probar</button></div><p>Elegimos la voz más natural de tu aparato. En Microsoft Edge, las voces llamadas «Natural» suenan casi humanas. En iPhone puedes descargar voces mejoradas en Ajustes, Accesibilidad, Contenido leído, Voces.</p></details>
+  </div></section>`;
+  $('#prev').onclick = () => go(-1);
+  $('#next').onclick = () => go(1);
+  if ('speechSynthesis' in window || Object.keys(AUD).length) { const b = $('#say'); b.hidden = false; b.onclick = toggleSpeak; }
+  if ('speechSynthesis' in window) { $('#vs').hidden = false; voicePanel(); }
+  draw();
+}
+function go(d) {
+  const n = L.i + d;
+  if (n < 0 || n >= L.steps.length) return;
+  L.i = n; S.pos[L.t.id] = n; save(); stopSpeak(); draw();
+  const st = $('#steps'); if (st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start' });
+  $('#stage').focus({ preventScroll: true });
+}
+function draw() {
+  const { t, steps, i } = L, st = steps[i];
+  $('#steps').innerHTML = `<p class="sl">Paso ${i + 1} de ${steps.length} · <b>${LAB[st.k]}</b></p><div class="seg">${steps.map((s, j) => `<button class="sg k${s.k}${j < i ? ' past' : ''}${j === i ? ' now' : ''}" data-j="${j}" aria-label="Ir al paso ${j + 1}: ${LAB[s.k]}"${j === i ? ' aria-current="step"' : ''}></button>`).join('')}</div>`;
+  $('#steps').querySelectorAll('.sg').forEach(b => b.onclick = () => { L.i = +b.dataset.j; S.pos[t.id] = L.i; save(); stopSpeak(); draw(); });
+  const el = $('#stage');
+  curText = ''; curKey = ''; curAn = '';
+  if (st.k === 't') {
+    const s = st.s;
+    el.innerHTML = `${s.paso != null && t.ruta ? ruta(t, s.paso) : ''}<div class="th"><div><p class="kick">Teoría · ${i + 1} de ${t.scr.length}</p><h2>${esc(s.h)}</h2>${s.p.map(x => `<p>${esc(x)}</p>`).join('')}</div>${pic(t.ic, i)}</div>${s.caso ? casoBox(t, s.caso) : ''}${st.s.ej ? `<div class="ej"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><div><b>En la vida diaria</b><p>${esc(st.s.ej)}</p></div></div>` : ''}${s.an ? anBox(s.an) : ''}${s.tabla ? tbl(s.tabla) : ''}${s.w ? '<div class="wid" id="wid"></div>' : ''}${s.chk ? '<div class="chkq" id="chkq"></div>' : ''}`;
+    if (s.w && WID[s.w.type]) WID[s.w.type](el.querySelector('#wid'), s.w);
+    if (s.chk) askQ(el.querySelector('#chkq'), s.chk, '¿Lo has entendido?');
+    curAn = s.an ? 'Imagínatelo así. ' + s.an.t + '. ' + s.an.x : ''; curText = s.h + '. ' + s.p.join(' ') + (s.caso ? ' ' + (t.caso || 'El ejemplo') + '. ' + s.caso : '') + (s.ej ? ' En la vida diaria. ' + s.ej : '') + (curAn && !AUD[t.id + '-' + (i + 1)] ? ' ' + curAn : ''); curKey = t.id + '-' + (i + 1);
+  } else if (st.k === 'q') {
+    askQ(el, st.q, `Comprueba lo aprendido · Pregunta ${st.j + 1} de ${t.quiz.length}`);
+  } else if (st.k === 'p') {
+    (PR[st.p.type] || PR.clas)(el, st.p, t);
+  } else {
+    S.done[t.id] = 1; save();
+    const nx = T.find(x => x.id === t.id + 1);
+    el.innerHTML = `<p class="kick">Tema ${t.id} terminado</p><h2>¡Muy bien! Has completado el tema</h2><div class="ej"><b>Lo más importante</b><p>${esc(t.res)}</p></div><p style="margin-top:1rem">Ahora repasa las tarjetas de este tema: es la mejor forma de que no se olvide.</p><div class="acts"><a class="btn pri" href="#tarjetas" id="gocards">Tarjetas del tema ${t.id}</a>${nx ? `<a class="btn" href="#tema-${nx.id}">Siguiente: ${esc(nx.t)}</a>` : `<a class="btn" href="#examen">Hacer el examen</a>`}<a class="btn" href="#inicio">Ver todos los temas</a></div>`;
+    $('#gocards').onclick = () => { CF = String(t.id); };
+  }
+  $('#prev').disabled = i === 0;
+  $('#next').hidden = i === steps.length - 1;
+  $('#next').textContent = i === steps.length - 2 ? 'Terminar tema →' : 'Siguiente →';
+}
+
+/* ---------- pregunta tipo test ---------- */
+function askQ(el, q0, kick, onDone) {
+  const ord = shuffle(q0.o.map((_, k) => k)), q = { q: q0.q, o: ord.map(k => q0.o[k]), a: ord.indexOf(q0.a), x: q0.x };
+  el.innerHTML = `<p class="kick">${kick}</p><h2>${esc(q.q)}</h2><div class="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="lt">${'ABCDE'[k]}</span>${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="acts" id="qa"></div>`;
+  el.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, ok = k === q.a;
+    el.querySelectorAll('.opt').forEach((x, m) => { x.disabled = true; if (m === q.a) x.classList.add('ok'); else if (m === k) x.classList.add('bad'); });
+    fb(el.querySelector('.fb'), ok ? 'ok' : 'bad', okTxt(ok, (ok ? '' : 'La respuesta correcta está marcada en verde. ') + q.x));
+    if (onDone) onDone(ok, el.querySelector('#qa'));
+  });
+}
+
+/* ---------- piezas extra de las lecciones ---------- */
+const RL = r => r <= 4 ? 1 : r <= 9 ? 2 : r <= 16 ? 3 : 4;
+const RLN = ['', 'Bajo', 'Moderado', 'Alto', 'Crítico'];
+const ruta = (t, n) => `<ol class="ruta" aria-label="Pasos del método">${t.ruta.map((r, k) => `<li class="${k + 1 < n ? 'pd' : k + 1 === n ? 'pn' : ''}"><span>${k + 1 < n ? '✓' : k + 1}</span>${esc(r)}</li>`).join('')}</ol>`;
+const casoBox = (t, x) => `<div class="cbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><div><b>${esc(t.caso || 'El ejemplo')}</b><p>${esc(x)}</p></div></div>`;
+const miniMx = (pts, hl) => {
+  let g = '<span class="ax"></span>' + [1, 2, 3, 4, 5].map(c => `<span class="ax">${c}</span>`).join('');
+  for (let p = 5; p >= 1; p--) { g += `<span class="ax">${p}</span>`; for (let m = 1; m <= 5; m++) { const here = (pts || []).filter(q => q[1] === p && q[2] === m).map(q => `<em>${esc(q[0])}</em>`).join(''); g += `<span class="cell l${RL(p * m)}${hl && hl[0] === p && hl[1] === m ? ' pick' : ''}">${here || p * m}</span>`; } }
+  return `<p class="kick">Probabilidad ↑ · Impacto →</p><div class="mx mini">${g}</div><div class="legend"><span><i style="background:#5cc887"></i>Bajo 1-4</span><span><i style="background:#ffd84a"></i>Moderado 5-9</span><span><i style="background:#ff9a3c"></i>Alto 10-16</span><span><i style="background:#e0301e"></i>Crítico 17-25</span></div>`;
+};
+const anBox = a => `<div class="an"><span class="anic" aria-hidden="true">${a.ic}</span><div><p class="kick">Imagínatelo así</p><h3>${esc(a.t)}</h3><p>${esc(a.x)}</p>${a.map && a.map.length ? `<ul class="anmap">${a.map.map(m => `<li><span>${esc(m[0])}</span><i aria-hidden="true">→</i><span>${esc(m[1])}</span></li>`).join('')}</ul>` : ''}</div></div>`;
+const WID = {};
+WID.calc = (el, w) => {
+  let p = w.p || 3, m = w.i || 3;
+  const draw = () => {
+    const r = p * m, l = RL(r);
+    el.innerHTML = `<p class="kick">Pruébalo tú</p><div class="calc"><div><b>Probabilidad</b><div class="nb">${[1, 2, 3, 4, 5].map(v => `<button class="n${v === p ? ' on' : ''}" data-a="p" data-v="${v}" aria-pressed="${v === p}">${v}</button>`).join('')}</div></div><div><b>Impacto</b><div class="nb">${[1, 2, 3, 4, 5].map(v => `<button class="n${v === m ? ' on' : ''}" data-a="i" data-v="${v}" aria-pressed="${v === m}">${v}</button>`).join('')}</div></div></div>
+    <p class="res l${l}" aria-live="polite">${p} × ${m} = <b>${r}</b> · Riesgo ${RLN[l].toLowerCase()}</p>${miniMx(null, [p, m])}`;
+    el.querySelectorAll('.nb .n').forEach(b => b.onclick = () => { if (b.dataset.a === 'p') p = +b.dataset.v; else m = +b.dataset.v; draw(); });
+  };
+  draw();
+};
+WID.mapa = (el, w) => { el.innerHTML = miniMx(w.pts); };
+
+/* ---------- prácticas ---------- */
+const PR = {};
+PR.clas = (el, p) => {
+  let i = 0, good = 0; const items = shuffle(p.items.slice());
+  const show = () => {
+    if (i >= items.length) {
+      el.innerHTML = `<p class="kick">Práctica terminada</p><h2>${esc(p.t)}</h2><div class="score"><b>${good} de ${items.length}</b><span>${good === items.length ? '¡Perfecto!' : good >= items.length / 2 ? '¡Bien hecho!' : 'Vuelve a intentarlo cuando quieras.'}</span></div><button class="btn" id="rep">Repetir esta práctica</button>`;
+      el.querySelector('#rep').onclick = () => { i = 0; good = 0; shuffle(items); show(); };
+      return;
+    }
+    const it = items[i];
+    el.innerHTML = `<p class="kick">Práctica · ${i + 1} de ${items.length}</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p><div class="item">${esc(it[0])}</div><div class="cats">${p.cats.map((c, k) => `<button class="opt" data-k="${k}"><span class="lt">${'ABCDE'[k]}</span>${esc(c)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><button class="btn pri" id="cont" hidden></button>`;
+    el.querySelectorAll('.cats .opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, ok = k === it[1]; if (ok) good++;
+      el.querySelectorAll('.cats .opt').forEach((x, m) => { x.disabled = true; if (m === it[1]) x.classList.add('ok'); else if (m === k) x.classList.add('bad'); });
+      fb(el.querySelector('.fb'), ok ? 'ok' : 'bad', okTxt(ok, (ok ? '' : 'Es «' + p.cats[it[1]] + '». ') + (it[2] || '')));
+      const c = el.querySelector('#cont'); c.hidden = false; c.textContent = i + 1 < items.length ? 'Siguiente elemento' : 'Ver mi resultado';
+      c.onclick = () => { i++; show(); }; c.focus();
+    });
+  };
+  show();
+};
+PR.ord = (el, p) => {
+  let pool, got;
+  const reset = () => { pool = shuffle(p.items.map((x, k) => ({ x, k }))); got = []; show(); };
+  const show = () => {
+    const end = got.length === p.items.length;
+    el.innerHTML = `<p class="kick">Práctica</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p><ol class="got">${got.map(g => `<li>${esc(g)}</li>`).join('')}${end ? '' : `<li class="hole">¿Cuál es el paso ${got.length + 1}?</li>`}</ol><div class="pool">${pool.map(o => `<button class="opt" data-k="${o.k}">${esc(o.x)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>${end ? '<button class="btn" id="rep">Repetir esta práctica</button>' : ''}`;
+    if (end) { fb(el.querySelector('.fb'), 'ok', '<b>¡Perfecto!</b> Has puesto todos los pasos en orden.'); el.querySelector('#rep').onclick = reset; return; }
+    el.querySelectorAll('.pool .opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k;
+      if (k === got.length) { got.push(p.items[k]); pool = pool.filter(o => o.k !== k); show(); }
+      else {
+        b.classList.add('shake', 'bad'); setTimeout(() => b.classList.remove('shake', 'bad'), 700);
+        fb(el.querySelector('.fb'), 'bad', got.length ? `<b>Ese va más adelante.</b> Piensa qué ocurre justo después de «${esc(got[got.length - 1])}».` : '<b>Ese no es el primero.</b> Piensa qué hay que hacer antes de todo lo demás.');
+      }
+    });
+  };
+  reset();
+};
+PR.phish = (el) => {
+  const P = [
+    ['De: Banco Ribera &lt;avisos@bancoribera-seguridad.info&gt;', 1, 'El remitente no es la dirección oficial del banco: tiene palabras añadidas y acaba en «.info».'],
+    ['Asunto: URGENTE!! Su cuenta sera bloqueada', 1, 'Mayúsculas, exclamaciones y prisa para que actúes sin pensar. Además, «será» va sin tilde.'],
+    ['Fecha: martes, 10:42', 0, 'La fecha no tiene nada raro.'],
+    ['Estimado cliente:', 1, 'Saludo genérico. Tu banco te llamaría por tu nombre.'],
+    ['Hemos detectado un acceso inusual en su cuenta.', 0, 'Esta frase sola es habitual. Lo sospechoso es lo que te piden después.'],
+    ['Si no verifica sus datos en 24 horas, su cuenta será cancelada.', 1, 'Te amenaza con un plazo corto. Es presión para que no lo compruebes.'],
+    ['http://bancoribera.verificar-acceso.xyz/login', 1, 'El enlace lleva a otra web: el dominio real es «verificar-acceso.xyz». Antes de pinchar, mira bien a dónde lleva.'],
+    ['Introduzca su usuario, su contraseña y las cifras de su tarjeta de coordenadas.', 1, 'Ningún banco te pide contraseñas ni claves por correo. Nunca.'],
+    ['Atentamente, Departamento de Seguridad', 0, 'Una firma así es normal. No basta para saber si es falso.']
+  ];
+  const total = P.filter(x => x[1]).length; let found = new Set();
+  const sp = (k, cls) => `<button class="spot ${cls || ''}" data-k="${k}">${P[k][0]}</button>`;
+  el.innerHTML = `<p class="kick">Práctica</p><h2>Detecta el correo falso</h2><p>Este correo es un phishing. Toca cada parte que te parezca sospechosa. Hay ${total} pistas.</p>
+  <div class="mail"><div class="mh">${sp(0)}${sp(1)}${sp(2)}</div><div class="mb">${sp(3)}${sp(4)}${sp(5)}<span>Pulse aquí para verificar:</span>${sp(6, 'lnk')}${sp(7)}${sp(8)}</div></div>
+  <p class="cnt" id="cnt">Pistas encontradas: 0 de ${total}</p><div class="fb" aria-live="polite"></div><p><small>Banco y correo inventados para el ejercicio.</small></p>`;
+  el.querySelectorAll('.spot').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, s = P[k];
+    if (s[1]) { found.add(k); b.classList.add('found'); } else b.classList.add('norm');
+    const done = found.size === total;
+    $('#cnt').textContent = `Pistas encontradas: ${found.size} de ${total}`;
+    fb(el.querySelector('.fb'), done ? 'ok' : s[1] ? 'bad' : 'info', done ? `<b>¡Las has encontrado todas!</b> ${esc(s[2])} Qué hacer con un correo así: no pinches, no contestes y bórralo. Si dudas, llama a tu banco al teléfono de siempre, no al del correo.` : `<b>${s[1] ? 'Pista sospechosa.' : 'Esto parece normal.'}</b> ${esc(s[2])}`);
+  });
+};
+PR.pass = (el) => {
+  const COMMON = ['123456', '123456789', '12345678', '12345', '1234', '111111', '000000', 'password', 'qwerty', 'abc123', 'contraseña', 'contrasena', 'admin', 'iloveyou', 'teamo', 'hola123', 'password1', 'qwerty123', '654321'];
+  el.innerHTML = `<p class="kick">Práctica</p><h2>Comprueba lo fuerte que es una contraseña</h2><p>Escribe una contraseña inventada, nunca la tuya real. No se envía a ningún sitio.</p>
+  <label for="pw" class="lbl">Contraseña de prueba</label><input id="pw" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Por ejemplo: MiGato-Come-3-Sardinas!">
+  <div class="meter"><span id="pm"></span></div><p class="big-res" id="pr">Escribe algo para empezar</p><p id="pt"></p><ul class="checks" id="pc"></ul>
+  <div class="chips"><span>Prueba estas:</span>${['123456', 'Maria1965', 'Verano2024!', 'caballo-tarde-azul-lunes'].map(x => `<button class="chip" data-x="${x}">${x}</button>`).join('')}</div>
+  <p style="margin-top:1rem"><small>Estimación orientativa para aprender: supone un atacante que prueba diez mil millones de contraseñas por segundo.</small></p>`;
+  const inp = $('#pw');
+  const rate = () => {
+    const v = inp.value;
+    const has = { lo: /[a-zñ]/.test(v), up: /[A-ZÑ]/.test(v), di: /\d/.test(v), sy: /[^A-Za-zñÑ0-9]/.test(v) };
+    let cs = (has.lo ? 27 : 0) + (has.up ? 27 : 0) + (has.di ? 10 : 0) + (has.sy ? 33 : 0);
+    let bits = v.length * Math.log2(cs || 1);
+    const common = COMMON.includes(v.toLowerCase());
+    const year = /(19|20)\d\d/.test(v);
+    if (/^[A-Za-zñÑ]+\d{1,4}[!.?]?$/.test(v)) bits = Math.min(bits, 30);
+    if (year) bits -= 10;
+    if (/(.)\1\1/.test(v)) bits -= 8;
+    if (common) bits = 0;
+    bits = Math.max(0, bits);
+    const lv = !v ? -1 : bits < 28 ? 0 : bits < 40 ? 1 : bits < 60 ? 2 : bits < 80 ? 3 : 4;
+    const names = ['Muy débil', 'Débil', 'Aceptable', 'Fuerte', 'Muy fuerte'];
+    const cols = ['#e0301e', '#ff9a3c', '#ffd84a', '#5cc887', '#0a7a3e'];
+    const sec = Math.pow(2, bits) / 2 / 1e10;
+    const t = sec < 1 ? 'al instante' : sec < 60 ? 'unos segundos' : sec < 3600 ? 'unos minutos' : sec < 86400 ? 'unas horas' : sec < 3.15e7 ? 'unos días' : sec < 3.15e9 ? 'unos años' : 'más de cien años';
+    const pm = $('#pm'); pm.style.width = v ? ((lv + 1) * 20) + '%' : '0'; pm.style.background = lv >= 0 ? cols[lv] : 'transparent';
+    $('#pr').textContent = v ? names[lv] : 'Escribe algo para empezar';
+    $('#pt').textContent = v ? (common ? 'Es una de las contraseñas más usadas del mundo: es lo primero que se prueba.' : 'Tiempo aproximado para adivinarla: ' + t + '.') : '';
+    const C = [[v.length >= 12, '12 caracteres o más'], [has.lo && has.up, 'Mezcla minúsculas y mayúsculas'], [has.di, 'Incluye números'], [has.sy, 'Incluye símbolos o guiones'], [!common && v.length > 0, 'No es una contraseña típica'], [!year, 'No incluye un año (como tu año de nacimiento)']];
+    $('#pc').innerHTML = v ? C.map(c => `<li class="${c[0] ? 'y' : ''}">${c[1]}</li>`).join('') : '';
+  };
+  inp.oninput = rate;
+  el.querySelectorAll('.chip').forEach(b => b.onclick = () => { inp.value = b.dataset.x; rate(); });
+};
+PR.matriz = (el, p) => {
+  const SC = (p && p.sc) || [
+    ['Un empleado cae en un correo de phishing', 4, 4, 'Es muy habitual (probable) y puede dar acceso a datos importantes (impacto alto).'],
+    ['Se avería la impresora auxiliar', 5, 1, 'Pasa a menudo, pero apenas afecta al trabajo. Ejemplo del propio curso.'],
+    ['Incendio en la sala de servidores', 1, 5, 'Es muy poco probable, pero sería crítico para la empresa.'],
+    ['Ransomware en un servidor sin copias de seguridad', 3, 5, 'Puede ocurrir, y sin copias el daño sería crítico.'],
+    ['Roban un portátil con datos sin cifrar', 3, 4, 'Puede ocurrir en un viaje, y expone datos de clientes.']
+  ];
+  const lvl = r => r <= 4 ? 1 : r <= 9 ? 2 : r <= 16 ? 3 : 4;
+  const LN = ['', 'Bajo', 'Moderado', 'Alto', 'Crítico'];
+  let i = 0, pick = null;
+  const show = () => {
+    if (i >= SC.length) { el.innerHTML = `<p class="kick">Práctica terminada</p><h2>Ya sabes usar una matriz de riesgos</h2><p>Recuerda: primero se atienden los riesgos rojos y naranjas, aunque sean menos frecuentes que otros.</p><button class="btn" id="rep">Repetir esta práctica</button>`; el.querySelector('#rep').onclick = () => { i = 0; pick = null; show(); }; return; }
+    const s = SC[i];
+    let g = '<span class="ax"></span>' + [1, 2, 3, 4, 5].map(c => `<span class="ax">${c}</span>`).join('');
+    for (let p = 5; p >= 1; p--) { g += `<span class="ax">${p}</span>`; for (let m = 1; m <= 5; m++) { const r = p * m; g += `<button class="cell l${lvl(r)}" data-p="${p}" data-m="${m}" aria-label="Probabilidad ${p}, impacto ${m}: ${r}, ${LN[lvl(r)]}">${r}</button>`; } }
+    el.innerHTML = `<p class="kick">Práctica · Escenario ${i + 1} de ${SC.length}</p><h2>Coloca el riesgo en la matriz</h2><div class="pk"><b>${esc(s[0])}</b></div><p>Toca la casilla según lo probable que sea (filas, de 1 a 5) y el daño que haría (columnas, de 1 a 5).${p && p.nota ? ` <small>${esc(p.nota)}</small>` : ''}</p>
+    <p class="kick">Probabilidad ↑ · Impacto →</p><div class="mx">${g}</div>
+    <div class="legend"><span><i style="background:#5cc887"></i>Bajo 1-4</span><span><i style="background:#ffd84a"></i>Moderado 5-9</span><span><i style="background:#ff9a3c"></i>Alto 10-16</span><span><i style="background:#e0301e"></i>Crítico 17-25</span></div>
+    <div class="fb" aria-live="polite" style="margin-top:1rem"></div><button class="btn pri" id="cont" hidden></button>`;
+    el.querySelectorAll('.cell').forEach(b => b.onclick = () => {
+      const p = +b.dataset.p, m = +b.dataset.m, r = p * m, d = Math.abs(p - s[1]) + Math.abs(m - s[2]);
+      el.querySelectorAll('.cell').forEach(c => c.classList.remove('pick', 'sug'));
+      b.classList.add('pick');
+      el.querySelector(`.cell[data-p="${s[1]}"][data-m="${s[2]}"]`).classList.add('sug');
+      const sr = s[1] * s[2];
+      fb(el.querySelector('.fb'), d === 0 ? 'ok' : d <= 2 ? 'info' : 'bad', `<b>Tu valoración: ${p} × ${m} = ${r}, riesgo ${LN[lvl(r)].toLowerCase()}.</b> ${d === 0 ? '¡Coincide con la valoración orientativa!' : (d <= 2 ? 'Muy cerca. ' : '') + `La valoración orientativa (casilla con borde de rayas) es ${s[1]} × ${s[2]} = ${sr}, riesgo ${LN[lvl(sr)].toLowerCase()}.`} ${esc(s[3])}`);
+      const c = el.querySelector('#cont'); c.hidden = false; c.textContent = i + 1 < SC.length ? 'Siguiente escenario' : 'Terminar'; c.onclick = () => { i++; show(); };
+    });
+  };
+  show();
+};
+PR.fw = (el) => {
+  const R = [['1', 'Permitir', 'TCP 443 (web segura)', 'Cualquiera'], ['2', 'Permitir', 'TCP 80 (web)', 'Cualquiera'], ['3', 'Permitir', 'TCP 22 (SSH)', 'Solo 192.168.1.10 (equipo del administrador)'], ['4', 'Denegar', 'Todo lo demás', 'Cualquiera']];
+  const K = [
+    ['Un cliente desde Internet visita la web segura', 'Internet', 443, 1, 0, 'Coincide con la regla 1, que permite el puerto 443 a cualquiera.'],
+    ['Alguien desde Internet intenta entrar por SSH', 'Internet', 22, 0, 3, 'La regla 3 solo permite SSH desde el equipo del administrador. No coincide, así que llega a la regla 4 y se bloquea.'],
+    ['El administrador entra por SSH desde su equipo', '192.168.1.10', 22, 1, 2, 'Coincide con la regla 3: origen y puerto correctos.'],
+    ['Alguien desde Internet intenta abrir el escritorio remoto', 'Internet', 3389, 0, 3, 'Ninguna regla permite el 3389, así que se aplica «denegar todo lo demás».'],
+    ['Un cliente visita la web sin cifrar', 'Internet', 80, 1, 1, 'Coincide con la regla 2.']
+  ];
+  let i = 0, good = 0;
+  const table = hit => `<div class="scroll"><table><thead><tr><th>Regla</th><th>Acción</th><th>Puerto</th><th>Origen</th></tr></thead><tbody>${R.map((r, k) => `<tr class="${hit === k ? 'hit' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>`;
+  const show = () => {
+    if (i >= K.length) { el.innerHTML = `<p class="kick">Práctica terminada</p><h2>Eres el cortafuegos</h2><div class="score"><b>${good} de ${K.length}</b><span>${good === K.length ? '¡Perfecto!' : 'Repasa el orden de las reglas.'}</span></div><p>Recuerda: se leen de arriba abajo y manda la primera que coincide.</p><button class="btn" id="rep">Repetir esta práctica</button>`; el.querySelector('#rep').onclick = () => { i = 0; good = 0; show(); }; return; }
+    const k = K[i];
+    el.innerHTML = `<p class="kick">Práctica · Paquete ${i + 1} de ${K.length}</p><h2>Tú eres el cortafuegos</h2><p>Lee las reglas de arriba abajo y decide qué haces con cada conexión que llega al servidor web.</p>${table(-1)}
+    <div class="pk"><b>${esc(k[0])}</b>Origen: ${esc(k[1])} · Puerto: ${k[2]}</div>
+    <div class="cats"><button class="opt" data-a="1">Permitir</button><button class="opt" data-a="0">Bloquear</button></div><div class="fb" aria-live="polite"></div><button class="btn pri" id="cont" hidden></button>`;
+    el.querySelectorAll('.cats .opt').forEach(b => b.onclick = () => {
+      const a = +b.dataset.a, ok = a === k[3]; if (ok) good++;
+      el.querySelectorAll('.cats .opt').forEach(x => { x.disabled = true; if (+x.dataset.a === k[3]) x.classList.add('ok'); else x.classList.add('bad'); });
+      el.querySelector('.scroll').outerHTML = table(k[4]);
+      fb(el.querySelector('.fb'), ok ? 'ok' : 'bad', okTxt(ok, k[5] + ' (La regla aplicada está resaltada en la tabla.)'));
+      const c = el.querySelector('#cont'); c.hidden = false; c.textContent = i + 1 < K.length ? 'Siguiente paquete' : 'Ver mi resultado'; c.onclick = () => { i++; show(); };
+    });
+  };
+  show();
+};
+PR.cesar = (el) => {
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const enc = (s, n) => s.toUpperCase().replace(/[A-Z]/g, c => A[(A.indexOf(c) + n + 26) % 26]);
+  el.innerHTML = `<p class="kick">Práctica</p><h2>Cifra un mensaje como Julio César</h2><p>Cada letra se cambia por la que está unas posiciones más adelante. El número de posiciones es la clave. Es cifrado simétrico: la misma clave sirve para cifrar y descifrar.</p>
+  <label for="cm" class="lbl">Tu mensaje</label><input id="cm" class="inp" value="HOLA" autocomplete="off" maxlength="60">
+  <label for="ck" class="lbl">Clave: <span id="ckv">3</span> posiciones</label><input id="ck" type="range" min="1" max="25" value="3">
+  <div class="scroll"><div class="abc" id="abc"></div></div>
+  <p class="lbl">Mensaje cifrado</p><div class="out" id="co"></div>
+  <h3 style="margin-top:1.6rem">Reto: descifra este mensaje</h3><p>Está cifrado con la clave 3: <b>KROD DPLJR</b></p>
+  <label for="cr" class="lbl">¿Qué dice?</label><input id="cr" class="inp" autocomplete="off"><div class="acts"><button class="btn pri" id="cb">Comprobar</button></div><div class="fb" aria-live="polite"></div>
+  <p><small>La ñ y los acentos se quedan igual. Hoy este cifrado se rompe en segundos, pero explica muy bien la idea de clave.</small></p>`;
+  const upd = () => {
+    const n = +$('#ck').value; $('#ckv').textContent = n;
+    $('#co').textContent = enc($('#cm').value, n) || ' ';
+    $('#abc').innerHTML = '<em>Original</em>' + [...A].map(c => `<span>${c}</span>`).join('') + '<em>Cifrada</em>' + [...A].map(c => `<span class="r2">${enc(c, n)}</span>`).join('');
+  };
+  $('#cm').oninput = upd; $('#ck').oninput = upd; upd();
+  $('#cb').onclick = () => {
+    const v = $('#cr').value.trim().toUpperCase().replace(/\s+/g, ' ');
+    const ok = v === 'HOLA AMIGO';
+    fb(el.querySelector('.fb:last-of-type'), ok ? 'ok' : 'bad', ok ? '<b>¡Correcto!</b> Dice «HOLA AMIGO». Has descifrado moviendo cada letra 3 posiciones hacia atrás.' : '<b>Todavía no.</b> Mueve cada letra 3 posiciones hacia atrás: la K se convierte en H, la R en O…');
+  };
+};
+
+/* ---------- tarjetas ---------- */
+let CF = 'all', Q = [], sess = null;
+function cardsView() {
+  app.innerHTML = `<section class="band cardsv"><div class="wrap">
+    <h1>Tarjetas de repaso</h1>
+    <p class="lead">Lee la pregunta, piensa la respuesta y después dale la vuelta. Sé sincero contigo: las que no sepas volverán a salir. Una tarjeta queda dominada cuando la aciertas tres veces.</p>
+    <div class="fbar"><label for="cf" class="lbl">Tema</label><select id="cf" class="inp"><option value="all">Todos los temas (ronda de 20)</option>${T.map(t => `<option value="${t.id}">${t.id}. ${esc(t.t)}</option>`).join('')}</select></div>
+    <div class="counts" id="cc"></div><div id="deck"></div>
+  </div></section>`;
+  const s = $('#cf'); s.value = String(CF); s.onchange = () => { CF = s.value; startDeck(); };
+  startDeck();
+}
+function deckList() { return allCards().filter(c => CF === 'all' || String(c.t.id) === String(CF)); }
+function startDeck() {
+  const list = deckList();
+  Q = shuffle(list.filter(c => (S.box[c.id] || 0) < 3)).sort((a, b) => (S.box[a.id] || 0) - (S.box[b.id] || 0));
+  if (CF === 'all') Q = Q.slice(0, 20);
+  sess = { ok: 0, rep: 0 };
+  nextCard();
+}
+function counts() {
+  const list = deckList(), dom = list.filter(c => (S.box[c.id] || 0) >= 3).length;
+  $('#cc').innerHTML = `<span>Dominadas: <b>${dom} de ${list.length}</b></span><span>Quedan en esta ronda: <b>${Q.length}</b></span>`;
+}
+function nextCard() {
+  counts();
+  const d = $('#deck');
+  if (!Q.length) {
+    const list = deckList(), all = list.every(c => (S.box[c.id] || 0) >= 3);
+    d.innerHTML = `<div class="card"><p class="front">${all ? '¡Dominas todas las tarjetas de esta selección!' : '¡Ronda terminada!'}</p><div class="back"><p>${sess.ok} acertadas y ${sess.rep} para repasar en esta ronda.</p></div></div><div class="cacts">${all ? '<button class="btn pri" id="rs">Volver a empezar desde cero</button>' : '<button class="btn pri" id="again">Hacer otra ronda</button>'}<a class="btn" href="#examen">Hacer el examen</a></div>`;
+    if (all) $('#rs').onclick = () => { list.forEach(c => delete S.box[c.id]); save(); startDeck(); };
+    else $('#again').onclick = startDeck;
+    return;
+  }
+  const c = Q[0];
+  d.innerHTML = `<div class="card u${c.t.ud}x" style="--lc:var(--u${c.t.ud})"><p class="kick">Tema ${c.t.id} · ${esc(c.t.t)}</p><p class="front">${esc(c.f)}</p><div class="back" hidden><p>${esc(c.b)}</p></div></div><div class="cacts" id="ca"><button class="btn pri" id="flip">Ver la respuesta</button></div>`;
+  $('#flip').onclick = () => {
+    d.querySelector('.back').hidden = false;
+    $('#ca').innerHTML = '<button class="btn" id="no">No la sabía: repasar</button><button class="btn pri" id="yes">La sabía</button>';
+    $('#yes').onclick = () => { S.box[c.id] = Math.min(3, (S.box[c.id] || 0) + 1); save(); sess.ok++; Q.shift(); nextCard(); };
+    $('#no').onclick = () => { S.box[c.id] = 0; save(); sess.rep++; Q.shift(); Q.splice(Math.min(3, Q.length), 0, c); nextCard(); };
+    $('#yes').focus();
+  };
+}
+
+/* ---------- examen ---------- */
+function exam() {
+  const pool = shuffle(T.flatMap(t => t.quiz.map(q => Object.assign({ t }, q)))).slice(0, 10);
+  let i = 0, good = 0; const fails = [];
+  app.innerHTML = `<section class="band examv"><div class="wrap"><h1>Examen de práctica</h1><p class="lead">10 preguntas al azar de todos los temas. Sin prisa y sin nota oficial.${S.best != null ? ` Tu mejor resultado: <b>${S.best} de 10</b>.` : ''}</p><article class="stage" id="ex" tabindex="-1"></article></div></section>`;
+  const el = $('#ex');
+  const show = () => {
+    if (i >= pool.length) {
+      S.best = Math.max(S.best || 0, good); save();
+      const uniq = [...new Map(fails.map(t => [t.id, t])).values()].sort((a, b) => a.id - b.id);
+      el.innerHTML = `<h2>Tu resultado</h2><div class="score"><b>${good} de ${pool.length}</b><span>${good >= 9 ? '¡Excelente!' : good >= 7 ? '¡Muy bien!' : good >= 5 ? 'Aprobado. Sigue repasando.' : 'Repasa los temas y vuelve a intentarlo.'}</span></div>${uniq.length ? `<h3>Te conviene repasar</h3><ul class="fails">${uniq.map(t => `<li><a href="#tema-${t.id}">Tema ${t.id}: ${esc(t.t)}</a></li>`).join('')}</ul>` : ''}<div class="acts"><button class="btn pri" id="again">Hacer otro examen</button><a class="btn" href="#tarjetas">Repasar tarjetas</a></div>`;
+      $('#again').onclick = exam; return;
+    }
+    const q = pool[i];
+    askQ(el, q, `Pregunta ${i + 1} de ${pool.length} · Tema ${q.t.id}`, (ok, box) => {
+      if (ok) good++; else fails.push(q.t);
+      box.innerHTML = `<button class="btn pri" id="cont">${i + 1 < pool.length ? 'Siguiente pregunta' : 'Ver mi resultado'}</button>`;
+      $('#cont').onclick = () => { i++; show(); el.focus({ preventScroll: true }); }; $('#cont').focus();
+    });
+  };
+  show();
+}
+
+/* ---------- prácticas extra para los casos ---------- */
+const optBtn = (k, pos, txt) => `<button class="opt" data-k="${k}"><span class="lt">${'ABCDEF'[pos]}</span>${esc(txt)}</button>`;
+PR.match = (el, p) => {
+  let i = 0, good = 0; const items = p.items;
+  const show = () => {
+    if (i >= items.length) {
+      el.innerHTML = `<p class="kick">Paso terminado</p><h2>${esc(p.t)}</h2><div class="score"><b>${good} de ${items.length}</b><span>${good === items.length ? '¡Perfecto!' : good >= items.length / 2 ? '¡Bien hecho!' : 'Repásalo cuando quieras.'}</span></div><button class="btn" id="rep">Repetir este paso</button>`;
+      el.querySelector('#rep').onclick = () => { i = 0; good = 0; show(); }; return;
+    }
+    const it = items[i], ord = shuffle(it[1].map((o, k) => k));
+    el.innerHTML = `<p class="kick">${i + 1} de ${items.length}</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p><div class="item">${esc(it[0])}</div><div class="opts">${ord.map((k, pos) => optBtn(k, pos, it[1][k])).join('')}</div><div class="fb" aria-live="polite"></div><button class="btn pri" id="cont" hidden></button>`;
+    el.querySelectorAll('.opts .opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, ok = k === it[2]; if (ok) good++;
+      el.querySelectorAll('.opts .opt').forEach(x => { x.disabled = true; const m = +x.dataset.k; if (m === it[2]) x.classList.add('ok'); else if (m === k) x.classList.add('bad'); });
+      fb(el.querySelector('.fb'), ok ? 'ok' : 'bad', okTxt(ok, it[3] || ''));
+      const c = el.querySelector('#cont'); c.hidden = false; c.textContent = i + 1 < items.length ? 'Siguiente' : 'Ver mi resultado'; c.onclick = () => { i++; show(); }; c.focus();
+    });
+  };
+  show();
+};
+PR.multi = (el, p) => {
+  const opts = shuffle(p.opts.map(o => o)); let sel = new Set();
+  const draw = checked => {
+    let good = 0;
+    const rows = opts.map((o, j) => {
+      const s = sel.has(j), g = !!o[1]; let cls = '';
+      if (checked) { if (s === g) good++; cls = s && g ? 'ok' : s && !g ? 'bad' : g ? 'miss' : 'fine'; }
+      return `<button class="opt chk ${cls}" data-j="${j}" aria-pressed="${s}"${checked ? ' disabled' : ''}><span class="box" aria-hidden="true"></span><span class="tx">${esc(o[0])}${checked ? `<small class="why">${cls === 'miss' ? 'Te faltó marcarlo. ' : ''}${esc(o[2])}</small>` : ''}</span></button>`;
+    }).join('');
+    el.innerHTML = `<p class="kick">Marca todas las que correspondan</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p><div class="opts">${rows}</div><div class="fb" aria-live="polite"></div><div class="acts">${checked ? '<button class="btn" id="rep">Volver a intentarlo</button>' : '<button class="btn pri" id="chk">Comprobar</button>'}</div>`;
+    if (checked) {
+      fb(el.querySelector('.fb'), good === opts.length ? 'ok' : 'info', `<b>${good} de ${opts.length} bien.</b> ${good === opts.length ? '¡Perfecto!' : 'Lee la explicación de cada una.'}`);
+      el.querySelector('#rep').onclick = () => { sel = new Set(); draw(false); };
+    } else {
+      el.querySelectorAll('.chk').forEach(b => b.onclick = () => { const j = +b.dataset.j; if (sel.has(j)) sel.delete(j); else sel.add(j); b.setAttribute('aria-pressed', String(sel.has(j))); });
+      el.querySelector('#chk').onclick = () => draw(true);
+    }
+  };
+  draw(false);
+};
+PR.perm = (el) => {
+  const R = ['Administración', 'Recursos humanos', 'Soporte técnico', 'Responsable de departamento', 'Empleado'];
+  const X = ['Nóminas', 'Expedientes del personal', 'Sistema de incidencias', 'Inventario de equipos', 'Documentación común'];
+  const LV = ['Sin acceso', 'Ver', 'Ver y editar', 'Aprobar'];
+  const REF = [
+    [[2, 2], [0, 0], [2, 2], [1, 2], [1, 2]],
+    [[1, 3], [2, 2], [2, 2], [0, 1], [1, 2]],
+    [[0, 0], [0, 0], [2, 3], [2, 2], [1, 2]],
+    [[0, 0], [0, 1], [2, 3], [1, 1], [1, 2]],
+    [[0, 0], [0, 0], [2, 2], [0, 1], [1, 2]]
+  ];
+  const SUG = [[2, 0, 2, 1, 2], [3, 2, 2, 0, 2], [0, 0, 3, 2, 2], [0, 1, 3, 1, 2], [0, 0, 2, 0, 1]];
+  let M = R.map(() => X.map(() => 2)), checked = false;
+  const msg = (r, c, v) => {
+    const [mn, mx] = REF[r][c];
+    if (r === 0 && c === 0 && v === 3) return 'Quien prepara las nóminas no debe aprobarlas: separación de funciones.';
+    if (v > mx) return `${R[r]} no necesita «${LV[v]}» en ${X[c].toLowerCase()}. ${mx ? 'Le basta con «' + LV[mx] + '».' : 'No debería tener acceso.'}`;
+    if (v < mn) return `${R[r]} necesita al menos «${LV[mn]}» en ${X[c].toLowerCase()} para hacer su trabajo.`;
+    return '';
+  };
+  const draw = () => {
+    const errs = [];
+    const body = R.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${X.map((x, j) => { const m = checked ? msg(i, j, M[i][j]) : ''; if (m) errs.push(m); return `<td class="${checked ? (m ? 'bad' : 'ok') : ''}"><select class="inp ps" data-r="${i}" data-c="${j}" aria-label="${esc(r)}, ${esc(x)}">${LV.map((l, v) => `<option value="${v}"${M[i][j] === v ? ' selected' : ''}>${l}</option>`).join('')}</select></td>`; }).join('')}</tr>`).join('');
+    el.innerHTML = `<p class="kick">Práctica P34</p><h2>Corrige la matriz de permisos</h2><p>Cambia los permisos para que cada rol tenga solo lo que necesita. Después pulsa «Comprobar». A partir de ahí, cada cambio se corrige al momento.</p><div class="scroll"><table class="perm"><thead><tr><th>Rol</th>${X.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><div class="fb" aria-live="polite"></div><div class="acts"><button class="btn pri" id="chk">Comprobar</button><button class="btn" id="sug">Ver una propuesta</button><button class="btn ghost" id="rst">Empezar de nuevo</button></div>`;
+    el.querySelectorAll('.ps').forEach(s => s.onchange = () => { M[+s.dataset.r][+s.dataset.c] = +s.value; if (checked) draw(); });
+    el.querySelector('#chk').onclick = () => { checked = true; draw(); };
+    el.querySelector('#sug').onclick = () => { M = SUG.map(r => r.slice()); checked = true; draw(); };
+    el.querySelector('#rst').onclick = () => { M = R.map(() => X.map(() => 2)); checked = false; draw(); };
+    if (checked) fb(el.querySelector('.fb'), errs.length ? 'bad' : 'ok', errs.length ? `<b>Quedan ${errs.length} permisos por ajustar.</b><ul class="errs">${errs.slice(0, 6).map(e => `<li>${esc(e)}</li>`).join('')}</ul>${errs.length > 6 ? '<p>Las casillas en rojo son las que hay que revisar.</p>' : ''}` : '<b>¡Matriz correcta!</b> Has aplicado el mínimo privilegio y la separación de funciones: quien prepara las nóminas no las aprueba.');
+  };
+  draw();
+};
+PR.plano = (el) => {
+  const H = [
+    ['Puerta de la sala del servidor abierta y sujeta con una cuña', 1, 150, 196, 'Cualquiera que pase por recepción puede entrar y llevarse o desconectar el servidor.'],
+    ['Servidor en el suelo, justo debajo de la ventana', 1, 190, 70, 'Si entra agua por la ventana o alguien rompe el cristal, el servidor queda expuesto.'],
+    ['Extintor de agua junto al armario de equipos', 1, 106, 150, 'El agua conduce la electricidad y daña los equipos. Debe ser de CO2.'],
+    ['Visitante paseando solo hacia la zona de trabajo', 1, 200, 330, 'No hay registro de visitas ni nadie le acompaña.'],
+    ['Monitor con un pósit amarillo con la contraseña', 1, 372, 96, 'Cualquiera que pase puede leerla.'],
+    ['Regletas enchufadas en cadena y sin SAI', 1, 330, 352, 'Riesgo de sobrecarga e incendio, y los equipos se apagan de golpe si se va la luz.'],
+    ['Discos duros viejos tirados en la papelera', 1, 660, 404, 'Los datos se pueden recuperar. Hay que destruirlos o borrarlos de forma segura.'],
+    ['Cámara en la entrada', 0, 232, 238, 'Esto está bien: permite saber quién entra.'],
+    ['Detector de humo', 0, 470, 34, 'Esto está bien: avisa de un incendio.'],
+    ['Impresora', 0, 660, 200, 'Nada raro aquí.'],
+    ['Planta', 0, 680, 46, 'Nada raro aquí.']
+  ];
+  const total = H.filter(h => h[1]).length; const found = new Set();
+  const desk = (x, y) => `<rect x="${x}" y="${y}" width="140" height="58" rx="12" fill="#e2b07a"/><rect x="${x}" y="${y}" width="140" height="10" rx="5" fill="#fff" opacity=".25"/>`;
+  const mon = (x, y) => `<rect x="${x}" y="${y}" width="46" height="30" rx="5" fill="#2b3242"/><rect x="${x + 4}" y="${y + 4}" width="38" height="20" rx="3" fill="#7fb0ff" opacity=".6"/>`;
+  const svg = `<svg viewBox="0 0 720 460" class="plan" role="img" aria-label="Plano de la oficina con objetos que se pueden tocar">
+  <rect x="10" y="10" width="700" height="440" rx="20" style="fill:var(--card);stroke:var(--ink)" stroke-width="6"/>
+  <rect x="13" y="13" width="237" height="207" rx="16" style="fill:color-mix(in srgb,var(--u1) 10%,var(--card))"/>
+  <rect x="13" y="220" width="237" height="227" rx="16" style="fill:color-mix(in srgb,var(--co) 10%,var(--card))"/>
+  <rect x="250" y="13" width="457" height="434" rx="16" style="fill:color-mix(in srgb,var(--u2) 8%,var(--card))"/>
+  <path d="M250 10V220M10 220H120M180 220H250M250 220V300M250 370V450" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <rect x="60" y="444" width="90" height="14" style="fill:var(--card)"/><text x="74" y="438" class="lbl2">Entrada</text>
+  <text x="26" y="40" class="lbl2">Sala del servidor</text><text x="26" y="248" class="lbl2">Recepción</text><text x="268" y="40" class="lbl2">Zona de trabajo</text>
+  <rect x="150" y="4" width="80" height="12" rx="4" fill="#9fd3ff"/>
+  <rect x="30" y="60" width="58" height="124" rx="8" fill="#2b3242"/>${[0, 1, 2, 3, 4].map(k => `<rect x="38" y="${70 + k * 22}" width="42" height="12" rx="3" fill="#4b556b"/><circle cx="74" cy="${76 + k * 22}" r="2.5" fill="#52d8a0"/>`).join('')}
+  <rect x="164" y="50" width="54" height="42" rx="6" fill="#3b4458"/><circle cx="208" cy="60" r="3" fill="#52d8a0"/><path d="M180 26q3 6 0 9q-3-3 0-9zM200 30q3 6 0 9q-3-3 0-9z" fill="#5aa9ff"/>
+  <rect x="96" y="128" width="20" height="44" rx="8" fill="#e8513a"/><rect x="100" y="122" width="12" height="8" rx="2" fill="#2b3242"/><text x="88" y="188" class="lbl3">agua</text>
+  <path d="M120 220L122 160" style="stroke:var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M122 160A60 60 0 0 1 180 220" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-dasharray="6 6"/><path d="M128 214l14 6h-14z" fill="#e2b07a"/>
+  <rect x="30" y="290" width="120" height="46" rx="12" fill="#e2b07a"/>${mon(60, 296)}
+  <circle cx="200" cy="304" r="13" fill="#f2c9a0"/><rect x="186" y="318" width="28" height="42" rx="12" fill="#f2643f"/>
+  <path d="M226 230h14l-4 10h-10z" fill="#2b3242"/><circle cx="238" cy="236" r="3" fill="#e8513a"/>
+  ${desk(290, 70)}${desk(480, 70)}${desk(290, 250)}${desk(480, 250)}
+  ${mon(330, 76)}<rect x="368" y="72" width="16" height="16" rx="2" fill="#ffd84a" transform="rotate(8 376 80)"/>${mon(520, 76)}${mon(330, 256)}${mon(520, 256)}
+  <rect x="300" y="340" width="40" height="12" rx="4" fill="#f4f1ec" stroke="#8b93a3"/><rect x="330" y="356" width="40" height="12" rx="4" fill="#f4f1ec" stroke="#8b93a3"/><path d="M310 340q-10-30 20-30M350 356q0-20 10-40M340 346q10 2 0 10" fill="none" stroke="#2b3242" stroke-width="3"/>
+  <path d="M640 390h40l-6 34h-28z" fill="#8b93a3"/><circle cx="652" cy="388" r="9" fill="#c9ced8" stroke="#6b7385"/><circle cx="668" cy="386" r="9" fill="#c9ced8" stroke="#6b7385"/>
+  <circle cx="470" cy="34" r="12" fill="#f4f1ec" stroke="#8b93a3" stroke-width="2"/><circle cx="470" cy="34" r="3" fill="#e8513a"/>
+  <rect x="636" y="186" width="50" height="32" rx="6" fill="#c9ced8"/><rect x="644" y="178" width="34" height="10" rx="2" fill="#fff"/>
+  <circle cx="680" cy="46" r="16" fill="#3cc58b"/><circle cx="668" cy="38" r="10" fill="#0e9460"/><rect x="672" y="58" width="16" height="16" rx="4" fill="#b86b3b"/>
+  ${H.map((h, k) => `<g class="hs" data-k="${k}" tabindex="0" role="button" aria-label="${esc(h[0])}"><circle cx="${h[2]}" cy="${h[3]}" r="30" class="ring"/><circle cx="${h[2]}" cy="${h[3]}" r="30" fill="transparent"/></g>`).join('')}
+  </svg>`;
+  el.innerHTML = `<p class="kick">Práctica P35</p><h2>Encuentra los riesgos en el plano</h2><p>Toca los objetos del plano que te parezcan un riesgo. Hay ${total} riesgos escondidos y algunas cosas que están bien.</p><div class="planw">${svg}</div><p class="cnt" id="cnt">Riesgos encontrados: 0 de ${total}</p><div class="fb" aria-live="polite"></div>`;
+  const hit = g => {
+    const k = +g.dataset.k, h = H[k];
+    g.classList.add(h[1] ? 'found' : 'fine'); if (h[1]) found.add(k);
+    $('#cnt').textContent = `Riesgos encontrados: ${found.size} de ${total}`;
+    const done = found.size === total;
+    fb(el.querySelector('.fb'), done ? 'ok' : h[1] ? 'bad' : 'info', `<b>${esc(h[0])}.</b> ${esc(h[4])}${done ? ' <b>¡Has encontrado todos los riesgos!</b>' : ''}`);
+  };
+  el.querySelectorAll('.hs').forEach(g => { g.onclick = () => hit(g); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(g); } }; });
+};
+
+/* ---------- escenas interactivas (plano, red, cortafuegos, correo) ---------- */
+PR.scene = (el, p) => {
+  const E = (window.ESCENAS || {})[p.scn]; if (!E) { el.innerHTML = '<p>Esta escena no se ha podido cargar.</p>'; return; }
+  const SP = E.spots, N = SP.filter(s => !s.fine).length, find = E.mode === 'find', badge = !find && E.badge !== false;
+  const fixed = new Set(), stage = {}; let errs = 0;
+  const spot = (s, i) => {
+    const r = s.r || 30, bx = s.cx + r * .72, by = s.cy - r * .72;
+    return `<g class="hs2${s.fine ? ' fine' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.n)}"><circle class="ring" cx="${s.cx}" cy="${s.cy}" r="${r}"/>${!s.fine && E.badge !== false ? `<g class="bdg"><circle cx="${bx}" cy="${by}" r="13"/><text class="t1" x="${bx}" y="${by + 6}">!</text><text class="t2" x="${bx}" y="${by + 6}">✓</text></g>` : ''}</g>`;
+  };
+  el.innerHTML = `<p class="kick">${esc(E.kick || 'Práctica')}</p><h2>${esc(E.t)}</h2><p>${esc(E.ins)}</p>
+  <div class="sbar"><div class="smeter"><span>${esc(E.meter || 'Arreglados')}: <b id="mc">0 de ${N}</b></span><i><em id="mf"></em></i></div><div class="sacts">${E.labs !== false ? '<button class="btn sm" id="tlab" aria-pressed="true">Ocultar nombres</button>' : ''}${find ? '<button class="btn sm" id="hint">Dame una pista</button>' : ''}</div></div>
+  <div class="scnw"><svg viewBox="${E.vb}" class="scn${find ? ' find' : ''}" role="group" aria-label="${esc(E.t)}">${E.svg}${SP.map(spot).join('')}</svg></div>
+  <p class="shint">${window.innerWidth < 700 ? 'Desliza el dibujo hacia los lados para verlo entero. ' : ''}${find ? 'Toca lo que te parezca un riesgo.' : 'Toca cada símbolo para empezar.'}</p>
+  <div class="spanel" id="sp" aria-live="polite" hidden></div>`;
+  const svg = el.querySelector('.scn'), sp = el.querySelector('#sp');
+  const upd = () => { el.querySelector('#mc').textContent = `${fixed.size} de ${N}`; el.querySelector('#mf').style.width = (fixed.size / N * 100) + '%'; };
+  const nextOpen = () => SP.findIndex((s, j) => !s.fine && !fixed.has(j));
+  const show = () => { sp.hidden = false; if (sp.getBoundingClientRect().bottom > innerHeight) sp.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  const fin = () => `<div class="score"><b>${N} de ${N}</b><span>${errs ? `Con ${errs} ${errs === 1 ? 'fallo' : 'fallos'} por el camino. ¡Muy bien!` : '¡Sin ningún fallo!'}</span></div><button class="btn" id="rep">Repetir esta práctica</button>`;
+  const open = i => {
+    const s = SP[i], g = svg.querySelector(`.hs2[data-i="${i}"]`);
+    svg.querySelectorAll('.hs2.sel').forEach(x => x.classList.remove('sel')); g.classList.add('sel');
+    if (s.fine) { g.classList.add('seen'); sp.className = 'spanel okp'; sp.innerHTML = `<h3>${esc(s.n)}</h3><p>${esc(s.x)}</p>`; show(); return; }
+    if (fixed.has(i)) { sp.className = 'spanel okp'; sp.innerHTML = `<h3>${esc(s.n)} · Arreglado</h3>${(s.qs || [s]).map(q => `<p>${esc(q.x)}</p>`).join('')}`; show(); return; }
+    const qs = s.qs || [s], st = stage[i] || 0, q = qs[st], a = q.a || 0;
+    const ord = s.fix ? q.o.map((_, k) => k) : shuffle(q.o.map((_, k) => k));
+    sp.className = 'spanel';
+    sp.innerHTML = `${qs.length > 1 ? `<p class="kick">Pregunta ${st + 1} de ${qs.length}</p>` : ''}<h3>${esc(s.n)}</h3><p>${esc(q.q)}</p><div class="opts">${ord.map((k, pos) => optBtn(k, pos, q.o[k])).join('')}</div><div class="fb" aria-live="polite"></div><div class="acts" id="sa"></div>`;
+    show();
+    sp.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, f = sp.querySelector('.fb');
+      if (k !== a) { errs++; b.disabled = true; b.classList.add('bad', 'shake'); fb(f, 'bad', '<b>No es eso.</b> Prueba con otra opción.'); return; }
+      sp.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x === b) x.classList.add('ok'); });
+      const sa = sp.querySelector('#sa');
+      if (st + 1 < qs.length) {
+        stage[i] = st + 1; fb(f, 'ok', okTxt(true, q.x));
+        sa.innerHTML = '<button class="btn pri" id="nq">Siguiente pregunta</button>'; sa.querySelector('#nq').onclick = () => open(i); sa.querySelector('#nq').focus(); return;
+      }
+      fixed.add(i); g.classList.add('done');
+      svg.querySelectorAll(`[data-s="${s.k}"]`).forEach(x => x.classList.add(x.classList.contains('sg') ? 'on' : 'off'));
+      upd();
+      if (fixed.size === N) { fb(f, 'ok', okTxt(true, q.x)); sa.innerHTML = fin(); sa.querySelector('#rep').onclick = () => PR.scene(el, p); return; }
+      fb(f, 'ok', okTxt(true, q.x) + (find ? ' <b>Busca el siguiente riesgo en el dibujo.</b>' : ''));
+      if (!find) { const n = nextOpen(); sa.innerHTML = '<button class="btn pri" id="nx">Siguiente</button>'; sa.querySelector('#nx').onclick = () => { open(n); }; }
+    });
+  };
+  svg.querySelectorAll('.hs2').forEach(g => { g.onclick = () => open(+g.dataset.i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(+g.dataset.i); } }; });
+  const tl = el.querySelector('#tlab');
+  if (tl) tl.onclick = () => { const on = svg.classList.toggle('nolab'); tl.textContent = on ? 'Mostrar nombres' : 'Ocultar nombres'; tl.setAttribute('aria-pressed', String(!on)); };
+  const hb = el.querySelector('#hint');
+  if (hb) hb.onclick = () => { const rest = SP.map((s, j) => j).filter(j => !SP[j].fine && !fixed.has(j)); if (!rest.length) return; const g = svg.querySelector(`.hs2[data-i="${rest[Math.floor(Math.random() * rest.length)]}"]`); g.classList.remove('hint'); void g.getBBox(); g.classList.add('hint'); setTimeout(() => g.classList.remove('hint'), 3200); };
+  upd();
+};
+
+/* ---------- panel del router (P32) ---------- */
+PR.router = (el) => {
+  const st = { sec: 1, pass: 'oficina2020', wps: true, adm: 'admin', remote: true, guest: false, iso: false, fw: 0, hide: false };
+  const weak = /oficina|2020|admin|1234|password|qwerty|contrase/i;
+  const passOk = v => v.length >= 12 && !weak.test(v) && new Set(v.toLowerCase()).size >= 6;
+  const admOk = v => v.length >= 10 && !weak.test(v);
+  const SEC = ['WEP (muy antiguo)', 'WPA/WPA2 mixto con TKIP', 'WPA2 con AES', 'WPA3'];
+  const checks = () => [
+    ['Cifrado moderno', st.sec >= 2, 'En «Seguridad», elige WPA3 o WPA2 con AES.'],
+    ['Contraseña Wi-Fi fuerte', passOk(st.pass), 'Escribe una contraseña de 12 caracteres o más, sin palabras previsibles como «oficina» o «2020».'],
+    ['WPS desactivado', !st.wps, 'Desactiva WPS: tiene fallos conocidos.'],
+    ['Panel con contraseña propia', admOk(st.adm), 'Cambia «admin» por una contraseña de 10 caracteres o más.'],
+    ['Panel cerrado a Internet', !st.remote, 'Desactiva la administración desde Internet.'],
+    ['Visitas en su propia red', st.guest && st.iso, st.guest ? 'Activa también «Aislar a los invitados de la red interna».' : 'Activa la red de invitados.'],
+    ['Firmware al día', st.fw === 3, 'Pulsa «Buscar actualización» y después «Instalar».']
+  ];
+  const sw = (id, on, txt, sub) => `<div class="rrow"><div><b>${txt}</b>${sub ? `<small>${sub}</small>` : ''}</div><button class="sw" id="${id}" role="switch" aria-checked="${on}" aria-label="${esc(txt)}"><span></span></button></div>`;
+  el.innerHTML = `<p class="kick">Práctica P32</p><h2>Configura el router de verdad</h2><p>Este es el panel de un router de laboratorio. Cambia los ajustes y mira cómo sube la seguridad. La lista de la derecha te dice lo que falta.</p>
+  <div class="rwrap"><div class="rpanel"><div class="rhead"><span class="dot"></span>Panel del router · 192.168.1.1 <small>(laboratorio)</small></div>
+    <h3>Red Wi-Fi</h3>
+    <div class="rrow"><div><b>Nombre de la red</b><small>Oficina-Principal</small></div></div>
+    ${sw('hide', false, 'Ocultar el nombre de la red', 'Opcional')}
+    <div class="rrow col"><label for="sec"><b>Seguridad</b></label><select id="sec" class="inp">${SEC.map((s, k) => `<option value="${k}"${k === st.sec ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
+    <div class="rrow col"><label for="pw"><b>Contraseña de la Wi-Fi</b></label><input id="pw" class="inp" value="${st.pass}" autocomplete="off" spellcheck="false"><div class="pbar"><i id="pwb"></i></div><small id="pwt"></small></div>
+    ${sw('wps', true, 'WPS (conectar con un botón)', '')}
+    <h3>Administración</h3>
+    <div class="rrow col"><label for="adm"><b>Contraseña del panel</b><small>Usuario: admin</small></label><input id="adm" class="inp" value="${st.adm}" autocomplete="off" spellcheck="false"></div>
+    ${sw('remote', true, 'Administrar desde Internet', '')}
+    <div class="rrow"><div><b>Firmware</b><small id="fwt">Versión 2019.3</small></div><button class="btn sm" id="fwb">Buscar actualización</button></div>
+    <div class="pbar fwp" hidden><i id="fwi"></i></div>
+    <h3>Red de invitados</h3>
+    ${sw('guest', false, 'Red de invitados', 'Oficina-Visitas')}
+    ${sw('iso', false, 'Aislar a los invitados de la red interna', 'Solo tendrán Internet')}
+  </div>
+  <aside class="rside"><div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64a50 50 0 0 1 100 0" fill="none" style="stroke:var(--soft)" stroke-width="14" stroke-linecap="round"/><path id="ga" d="M10 64a50 50 0 0 1 100 0" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><b id="gn">0 de 7</b><span>ajustes seguros</span></div><ul class="todo" id="todo"></ul></aside></div>
+  <div class="fb" aria-live="polite" id="rfb"></div>`;
+  const $$ = s => el.querySelector(s);
+  const upd = () => {
+    const C = checks(), n = C.filter(c => c[1]).length, ga = $$('#ga');
+    ga.setAttribute('stroke-dasharray', `${n / 7 * 100} 100`); ga.style.stroke = n === 7 ? 'var(--u2)' : n >= 4 ? '#f2b600' : 'var(--co)';
+    $$('#gn').textContent = `${n} de 7`;
+    $$('#todo').innerHTML = C.map(c => `<li class="${c[1] ? 'ok' : ''}"><b>${c[1] ? '✓' : '○'} ${esc(c[0])}</b>${c[1] ? '' : `<small>${esc(c[2])}</small>`}</li>`).join('');
+    const p = st.pass, sc = Math.min(4, (p.length >= 8) + (p.length >= 12) + (p.length >= 16) + (/[^a-z0-9]/i.test(p) || (/[A-Z]/.test(p) && /\d/.test(p)) ? 1 : 0) - (weak.test(p) ? 2 : 0));
+    const s2 = Math.max(0, sc); $$('#pwb').style.width = (s2 / 4 * 100) + '%'; $$('#pwb').style.background = ['#c8341f', '#c8341f', '#f2b600', '#0e9460', '#0e9460'][s2];
+    $$('#pwt').textContent = passOk(p) ? 'Buena contraseña.' : weak.test(p) ? 'Contiene palabras previsibles.' : p.length < 12 ? `Faltan ${12 - p.length} caracteres para llegar a 12.` : 'Usa más caracteres distintos.';
+    const f = $$('#rfb');
+    if (n === 7) fb(f, 'ok', '<b>¡Router protegido!</b> Has aplicado los 7 cambios de la configuración reforzada.' + (st.hide ? ' Ocultar el nombre no hacía falta, pero tampoco molesta.' : ''));
+    else if (st.hide) fb(f, 'info', '<b>Ocultar el nombre de la red no añade seguridad real:</b> se puede descubrir igualmente. Por eso no cuenta en la lista.');
+    else if (st.sec === 0) fb(f, 'bad', '<b>¡Cuidado!</b> WEP es todavía peor: se rompe en minutos.');
+    else { f.className = 'fb'; f.innerHTML = ''; }
+  };
+  ['hide', 'wps', 'remote', 'guest', 'iso'].forEach(id => { const b = $$('#' + id); b.onclick = () => { st[id] = !st[id]; if (id === 'iso' && st.iso && !st.guest) { st.guest = true; $$('#guest').setAttribute('aria-checked', 'true'); } if (id === 'guest' && !st.guest && st.iso) { st.iso = false; $$('#iso').setAttribute('aria-checked', 'false'); } b.setAttribute('aria-checked', String(st[id])); upd(); }; });
+  $$('#sec').onchange = e => { st.sec = +e.target.value; upd(); };
+  $$('#pw').oninput = e => { st.pass = e.target.value; upd(); };
+  $$('#adm').oninput = e => { st.adm = e.target.value; upd(); };
+  $$('#fwb').onclick = () => {
+    const b = $$('#fwb'), t = $$('#fwt');
+    if (st.fw === 0) { st.fw = 1; t.textContent = 'Versión 2019.3 · Hay una nueva: 2026.2'; b.textContent = 'Instalar'; return; }
+    if (st.fw === 1) {
+      st.fw = 2; b.disabled = true; b.textContent = 'Instalando…'; const bar = $$('.fwp'), i = $$('#fwi'); bar.hidden = false; let v = 0;
+      const tick = setInterval(() => { if (!document.body.contains(i)) return clearInterval(tick); v += 10; i.style.width = v + '%'; if (v >= 100) { clearInterval(tick); st.fw = 3; bar.hidden = true; t.textContent = 'Versión 2026.2 · Al día'; b.textContent = 'Actualizado ✓'; upd(); } }, 180);
+    }
+  };
+  upd();
+};
+
+/* ---------- tablero de decisiones (P31) ---------- */
+PR.board = (el, p) => {
+  let place = p.items.map(() => -1), sel = null, checked = false;
+  const card = (it, i) => `<button class="bcard${sel === i ? ' sel' : ''}${checked ? (place[i] === it[1] ? ' ok' : ' bad') : ''}" data-i="${i}" aria-pressed="${sel === i}">${esc(it[0])}${checked && place[i] !== it[1] ? `<small>${esc(it[2])}</small>` : ''}</button>`;
+  const draw = () => {
+    const pool = p.items.map((it, i) => place[i] < 0 ? card(it, i) : '').join('');
+    const all = place.every(x => x >= 0), good = p.items.filter((it, i) => place[i] === it[1]).length;
+    el.innerHTML = `<p class="kick">Práctica</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p>
+    <div class="bpool">${pool || '<p class="muted">Todos los avisos están colocados.</p>'}</div>
+    <div class="bcols">${p.cols.map((c, k) => `<div class="bcol"><button class="bhead" data-k="${k}"${sel === null ? ' disabled' : ''}>${esc(c)}${sel !== null ? ' <span>← Poner aquí</span>' : ''}</button>${p.items.map((it, i) => place[i] === k ? card(it, i) : '').join('')}</div>`).join('')}</div>
+    <div class="fb" aria-live="polite"></div><div class="acts">${checked ? '<button class="btn" id="rep">Empezar de nuevo</button>' : `<button class="btn pri" id="chk"${all ? '' : ' disabled'}>Comprobar</button>`}</div>`;
+    el.querySelectorAll('.bcard').forEach(b => b.onclick = () => { const i = +b.dataset.i; sel = sel === i ? null : i; if (checked) checked = false; draw(); });
+    el.querySelectorAll('.bhead').forEach(b => b.onclick = () => { if (sel === null) return; place[sel] = +b.dataset.k; sel = null; draw(); });
+    const c = el.querySelector('#chk'); if (c) c.onclick = () => { checked = true; sel = null; draw(); };
+    const r = el.querySelector('#rep'); if (r) r.onclick = () => { place = p.items.map(() => -1); checked = false; draw(); };
+    const f = el.querySelector('.fb');
+    if (checked) fb(f, good === p.items.length ? 'ok' : 'info', good === p.items.length ? `<b>¡Perfecto, ${good} de ${good}!</b> Así se reparte el trabajo de parcheo.` : `<b>${good} de ${p.items.length} bien colocados.</b> Lee la pista de los que están en rojo, tócalos y muévelos a otra columna.`);
+    else if (sel !== null) fb(f, 'info', 'Ahora toca la columna donde quieres ponerlo.');
+    else if (!all) fb(f, 'info', 'Toca un aviso para elegirlo.');
+  };
+  draw();
+};
+
+/* ---------- construir escenarios de riesgo (S10) ---------- */
+PR.build = (el, p) => {
+  const ords = p.opts.map(o => shuffle(o.map((_, k) => k)));
+  const val = p.items.map(() => [-1, -1, -1]); let checked = false;
+  const draw = () => {
+    let good = 0;
+    const rows = p.items.map((it, i) => {
+      const v = val[i], ok = v.every((x, c) => x === it.a[c]); if (ok) good++;
+      const sent = v.some(x => x >= 0) ? `<p class="sent">${v[1] >= 0 ? `<b>${esc(p.opts[1][v[1]])}</b>` : '…'} aprovecha que hay <b>${v[2] >= 0 ? esc(p.opts[2][v[2]].toLowerCase()) : '…'}</b> en <b>${v[0] >= 0 ? esc(p.opts[0][v[0]].toLowerCase()) : '…'}</b>.</p>` : '';
+      return `<div class="bld${checked ? (ok ? ' ok' : ' bad') : ''}"><p class="kick">Escenario ${i + 1}</p><p class="cons">${esc(it.c)}</p><div class="bsel">${p.cols.map((c, j) => `<label><span>${esc(c)}</span><select class="inp${checked ? (v[j] === it.a[j] ? ' okc' : ' badc') : ''}" data-i="${i}" data-j="${j}"><option value="-1">Elige…</option>${ords[j].map(k => `<option value="${k}"${v[j] === k ? ' selected' : ''}>${esc(p.opts[j][k])}</option>`).join('')}</select></label>`).join('')}</div>${sent}${checked ? `<p class="why">${ok ? '✓ ' : ''}${esc(it.x)}</p>` : ''}</div>`;
+    }).join('');
+    el.innerHTML = `<p class="kick">Práctica</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p>${rows}<div class="fb" aria-live="polite"></div><div class="acts"><button class="btn pri" id="chk">Comprobar</button></div>`;
+    el.querySelectorAll('.bsel select').forEach(s => s.onchange = () => { val[+s.dataset.i][+s.dataset.j] = +s.value; draw(); });
+    el.querySelector('#chk').onclick = () => { checked = true; draw(); };
+    if (checked) fb(el.querySelector('.fb'), good === p.items.length ? 'ok' : 'info', good === p.items.length ? '<b>¡Los tres escenarios están bien construidos!</b> Activo + amenaza + vulnerabilidad = riesgo.' : `<b>${good} de ${p.items.length} escenarios correctos.</b> Cambia las casillas en rojo: la corrección se actualiza sola.`);
+  };
+  draw();
+};
+
+/* ---------- práctica guiada: medir riesgos de principio a fin ---------- */
+PR.metodo = (el, p) => {
+  const E = p.esc; let e = 0, st = 0; const R = E.map(() => ({}));
+  const PQ = ['Muy baja: casi imposible', 'Baja: poco probable', 'Media: puede ocurrir', 'Alta: es probable', 'Muy alta: pasa a menudo'];
+  const IQ = ['Muy bajo: apenas se nota', 'Bajo: molestia pequeña', 'Medio: afecta a parte del trabajo', 'Alto: pérdidas o parada importantes', 'Crítico: pone en peligro el negocio'];
+  const STEPS = ['Probabilidad', 'Impacto', 'Calcula', 'Decide', 'Vuelve a medir'];
+  const head = () => `<p class="kick">${esc(p.kick || 'Práctica guiada')} · Escenario ${e + 1} de ${E.length}</p><h2>${esc(p.t)}</h2><div class="esc"><b>${esc(E[e].n)}</b><p>${esc(E[e].d)}</p></div><ol class="ruta sm">${STEPS.map((s, k) => `<li class="${k < st ? 'pd' : k === st ? 'pn' : ''}"><span>${k < st ? '✓' : k + 1}</span>${s}</li>`).join('')}</ol>`;
+  const next = () => { st++; if (st > 4 || (st === 4 && !E[e].res)) { R[e].done = 1; e++; st = 0; } draw(); };
+  const contBtn = (txt) => { const a = el.querySelector('.acts'); a.innerHTML = `<button class="btn pri" id="cont">${txt || 'Siguiente paso'}</button>`; const b = a.querySelector('#cont'); b.onclick = next; b.focus(); };
+  const scale = (kind) => {
+    const x = E[e], ref = kind === 'p' ? x.p : x.i, Q = kind === 'p' ? PQ : IQ;
+    el.innerHTML = head() + `<h3>${kind === 'p' ? 'Paso 1. ¿Es probable que pase?' : 'Paso 2. ¿Cuánto daño haría?'}</h3><p>${kind === 'p' ? 'Piensa: ¿ha pasado antes? ¿hay puntos débiles a la vista? ¿está expuesto a Internet o al público?' : 'Piensa: ¿cuánto dinero se pierde? ¿cuánto tiempo sin trabajar? ¿afecta a datos de personas?'}</p><div class="opts">${Q.map((q, k) => `<button class="opt" data-v="${k + 1}"><span class="lt">${k + 1}</span>${esc(q)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="acts"></div>`;
+    el.querySelectorAll('.opts .opt').forEach(b => b.onclick = () => {
+      const v = +b.dataset.v, d = Math.abs(v - ref);
+      el.querySelectorAll('.opts .opt').forEach(o => { o.disabled = true; if (+o.dataset.v === ref) o.classList.add('ok'); else if (o === b) o.classList.add('bad'); });
+      R[e][kind] = v;
+      fb(el.querySelector('.fb'), d === 0 ? 'ok' : d === 1 ? 'info' : 'bad', `<b>${d === 0 ? '¡Igual que la valoración orientativa!' : d === 1 ? 'Muy cerca: se acepta.' : 'Un poco lejos.'}</b> La valoración orientativa es <b>${ref}</b>. ${esc(kind === 'p' ? x.pw : x.iw)} ${d ? 'Seguiremos con ' + ref + ' para que todos lleguemos al mismo resultado.' : ''}`);
+      contBtn();
+    });
+  };
+  const calc = () => {
+    const x = E[e], r = x.p * x.i, l = RL(r);
+    el.innerHTML = head() + `<h3>Paso 3. Calcula el riesgo</h3><p>Probabilidad <b>${x.p}</b> × impacto <b>${x.i}</b>. ¿Cuánto da?</p><div class="calcin"><input class="inp" id="rv" inputmode="numeric" maxlength="2" aria-label="Resultado de la multiplicación" autocomplete="off"><button class="btn pri" id="rk">Comprobar</button></div><div class="fb" aria-live="polite"></div><div id="lv"></div><div class="acts"></div>`;
+    const go = () => {
+      const v = parseInt(el.querySelector('#rv').value, 10);
+      if (v !== r) { fb(el.querySelector('.fb'), 'bad', `<b>No es ${isNaN(v) ? 'eso' : v}.</b> Multiplica ${x.p} por ${x.i}. ${x.p} veces ${x.i} es…`); return; }
+      el.querySelector('#rk').disabled = true; el.querySelector('#rv').disabled = true;
+      fb(el.querySelector('.fb'), 'ok', `<b>¡Bien! ${x.p} × ${x.i} = ${r}.</b> Ahora, ¿en qué franja cae?`);
+      const lv = el.querySelector('#lv');
+      lv.innerHTML = `<div class="opts lvl">${[1, 2, 3, 4].map(k => `<button class="opt l${k}" data-k="${k}"><span class="lt">${['', '1-4', '5-9', '10-16', '17-25'][k]}</span>${RLN[k]}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+      lv.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        const k = +b.dataset.k;
+        if (k !== l) { b.disabled = true; b.classList.add('bad', 'shake'); fb(lv.querySelector('.fb'), 'bad', `<b>No.</b> Busca la franja donde está el ${r}.`); return; }
+        lv.querySelectorAll('.opt').forEach(o => o.disabled = true); b.classList.add('ok');
+        R[e].r = r;
+        fb(lv.querySelector('.fb'), 'ok', `<b>Riesgo ${RLN[l].toLowerCase()} (${r}).</b> Así queda en la matriz:` + miniMx([[String(e + 1), x.p, x.i]]));
+        contBtn();
+      });
+    };
+    el.querySelector('#rk').onclick = go; el.querySelector('#rv').onkeydown = ev => { if (ev.key === 'Enter') go(); };
+    el.querySelector('#rv').focus();
+  };
+  const decide = () => {
+    const x = E[e], ord = shuffle(x.t.map((_, k) => k));
+    el.innerHTML = head() + `<h3>Paso 4. ¿Qué hace la empresa con este riesgo?</h3><p>Recuerda: evitar, reducir, transferir o aceptar.</p><div class="opts">${ord.map((k, pos) => optBtn(k, pos, x.t[k])).join('')}</div><div class="fb" aria-live="polite"></div><div class="acts"></div>`;
+    el.querySelectorAll('.opts .opt').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k;
+      if (k !== 0) { b.disabled = true; b.classList.add('bad', 'shake'); fb(el.querySelector('.fb'), 'bad', '<b>No es la mejor opción.</b> Piensa en lo grave que es este riesgo. Prueba otra.'); return; }
+      el.querySelectorAll('.opts .opt').forEach(o => o.disabled = true); b.classList.add('ok');
+      fb(el.querySelector('.fb'), 'ok', okTxt(true, x.tx)); contBtn(x.res ? 'Siguiente paso' : (e + 1 < E.length ? 'Siguiente escenario' : 'Ver el registro de riesgos'));
+    });
+  };
+  const resid = () => {
+    const x = E[e], [rp, ri] = x.res, rr = rp * ri, opts = shuffle([rr, x.p * x.i, 0].map(String));
+    el.innerHTML = head() + `<h3>Paso 5. Vuelve a medir: riesgo residual</h3><p>${esc(x.rw)} Ahora la probabilidad es <b>${rp}</b> y el impacto <b>${ri}</b>. ¿Cuánto riesgo queda?</p><div class="opts">${opts.map((o, pos) => `<button class="opt" data-v="${o}"><span class="lt">${'ABC'[pos]}</span>${o === '0' ? '0: el riesgo ha desaparecido' : o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="acts"></div>`;
+    el.querySelectorAll('.opts .opt').forEach(b => b.onclick = () => {
+      const v = +b.dataset.v;
+      if (v !== rr) { b.disabled = true; b.classList.add('bad', 'shake'); fb(el.querySelector('.fb'), 'bad', v === 0 ? '<b>No.</b> El riesgo nunca llega a cero.' : '<b>No.</b> Ese era el riesgo de antes de las medidas. Multiplica los valores nuevos.'); return; }
+      el.querySelectorAll('.opts .opt').forEach(o => o.disabled = true); b.classList.add('ok');
+      R[e].rr = rr;
+      fb(el.querySelector('.fb'), 'ok', `<b>${rp} × ${ri} = ${rr}, riesgo ${RLN[RL(rr)].toLowerCase()}.</b> Ha bajado desde ${x.p * x.i}, pero no es cero: hay que revisarlo de vez en cuando.`);
+      contBtn(e + 1 < E.length ? 'Siguiente escenario' : 'Ver el registro de riesgos');
+    });
+  };
+  const fin = () => {
+    const rows = E.map((x, k) => ({ k, x, r: x.p * x.i, rr: x.res ? x.res[0] * x.res[1] : x.p * x.i })).sort((a, b) => b.r - a.r);
+    el.innerHTML = `<p class="kick">Práctica terminada</p><h2>Tu registro de riesgos</h2><p>Esto es lo que se entrega al final de un análisis: la lista de riesgos ordenada de más a menos grave, con lo que se ha decidido.</p>
+    <div class="scroll"><table class="ctab reg"><thead><tr><th>Orden</th><th>Escenario</th><th>P × I</th><th>Riesgo</th><th>Después de las medidas</th></tr></thead><tbody>${rows.map((o, n) => `<tr><td>${n + 1}.º</td><td><b>${o.k + 1}.</b> ${esc(o.x.n)}</td><td>${o.x.p} × ${o.x.i}</td><td><span class="chip l${RL(o.r)}">${o.r} · ${RLN[RL(o.r)]}</span></td><td><span class="chip l${RL(o.rr)}">${o.rr} · ${RLN[RL(o.rr)]}</span></td></tr>`).join('')}</tbody></table></div>
+    ${miniMx(E.map((x, k) => [String(k + 1), x.p, x.i]))}<div class="fb ok"><b>Primero se atiende «${esc(rows[0].x.n)}».</b> ${esc(p.fin || '')}</div><button class="btn" id="rep">Repetir esta práctica</button>`;
+    el.querySelector('#rep').onclick = () => { e = 0; st = 0; draw(); };
+  };
+  const draw = () => {
+    if (e >= E.length) return fin();
+    if (st === 0 && e === 0 && !R.intro) { R.intro = 1; el.innerHTML = `<p class="kick">${esc(p.kick || 'Práctica guiada')}</p><h2>${esc(p.t)}</h2>${p.intro.map(x => `<p>${esc(x)}</p>`).join('')}<div class="acts"><button class="btn pri" id="go">Empezar</button></div>`; el.querySelector('#go').onclick = draw; return; }
+    [() => scale('p'), () => scale('i'), calc, decide, resid][st]();
+  };
+  draw();
+};
+/* ---------- bóveda de prácticas (gestor de contraseñas) ---------- */
+let BV = null;
+PR.boveda = (el, p) => {
+  const FOL = ['Correo', 'Compras', 'Estudios', 'Redes sociales', 'Nube'];
+  const FICHA = [['Correo', 'correo01@ejemplo.test', 'https://correo.ejemplo.test', 'Correo'], ['Tienda online', 'cliente01@ejemplo.test', 'https://tienda.ejemplo.test', 'Compras'], ['Plataforma educativa', 'alumno01@ejemplo.test', 'https://aula.ejemplo.test', 'Estudios'], ['Red social', 'usuario01@ejemplo.test', 'https://social.ejemplo.test', 'Redes sociales'], ['Almacenamiento en la nube', 'nube01@ejemplo.test', 'https://nube.ejemplo.test', 'Nube']];
+  const WORDS = ['Tomate', 'Faro', 'Piano', 'Cactus', 'Brújula', 'Limón', 'Pingüino', 'Tren', 'Bufanda', 'Volcán', 'Ancla', 'Girasol', 'Tambor', 'Cometa', 'Mochila', 'Pera', 'Lápiz', 'Isla', 'Búho', 'Canela', 'Trompeta', 'Globo', 'Sartén', 'Zapato', 'Oliva', 'Ciruela', 'Tortuga', 'Acordeón', 'Gaviota', 'Paraguas', 'Molino', 'Castaña', 'Iglú', 'Linterna', 'Bombilla', 'Medusa'];
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const PUB = ['ventana-rio-cobre-planeta', 'montana-cafe-reloj-nube-verde', 'perro123', 'pilar1966', 'pilar66'];
+  const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+  const SETS = { up: 'ABCDEFGHJKLMNPQRSTUVWXYZ', lo: 'abcdefghijkmnopqrstuvwxyz', di: '23456789', sy: '!@#$%&*?+-=' };
+  const genPw = g => { const on = Object.keys(SETS).filter(k => g[k]); if (!on.length) on.push('lo'); const all = on.map(k => SETS[k]).join(''); const a = on.map(k => SETS[k][rnd(SETS[k].length)]); while (a.length < g.len) a.push(all[rnd(all.length)]); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a.join(''); };
+  const mChecks = v => { const n = norm(v); return [[v.length >= 15, 'Larga: 15 caracteres o más' + (v.length ? ` (llevas ${v.length})` : '')], [!!v && !PUB.includes(n), 'No es un ejemplo publicado'], [!!v && !/(19|20)\d\d/.test(v) && !/pilar|alumno|ejemplo|password|contrasena|123456|qwerty|admin/.test(n), 'Sin fechas, nombres ni palabras típicas'], [new Set(n).size >= 8, 'Variada: no repite siempre lo mismo']]; };
+  const fresh = () => ({ stage: 'crear', master: '', items: [], view: 'list', sel: null, q: '', fol: 'Todas', mfa: null, seen: { show: 0, hide: 0, copy: 0, search: 0 }, qs: [0, 0], g: { len: 20, up: 1, lo: 1, di: 1, sy: 1 }, fails: 0, edit: null });
+  if (!BV) BV = fresh();
+  const B = BV, mask = s => '•'.repeat(Math.min(s.length, 20));
+  const reto = () => {
+    const I = B.items, n = I.length, five = n >= 5;
+    const pw = I.map(x => x.pw), us = I.map(x => norm(x.user));
+    const bad = I.filter(x => !x.gen || x.pw.length < 16).map(x => x.name), nof = I.filter(x => !x.fol).map(x => x.name);
+    return [
+      ['Bóveda creada con una contraseña maestra fuerte', B.stage !== 'crear', 'Empieza creando tu bóveda.'],
+      ['Cinco cuentas guardadas', five, `Llevas ${n} de 5. Pulsa «+ Nuevo».`],
+      ['Cinco usuarios distintos', five && new Set(us).size === n, five ? 'Hay usuarios repetidos.' : 'Cuando tengas las cinco.'],
+      ['Contraseñas del generador, de 16 o más', five && !bad.length, bad.length ? 'Revisa: ' + bad.join(', ') + '.' : 'Usa el botón «Generar».'],
+      ['Ninguna contraseña repetida', five && new Set(pw).size === n, five ? 'Hay contraseñas repetidas.' : 'Cuando tengas las cinco.'],
+      ['Cada cuenta en su carpeta', five && !nof.length, nof.length ? 'Sin carpeta: ' + nof.join(', ') + '.' : 'Cuando tengas las cinco.'],
+      ['Tienda online encontrada con el buscador', !!B.seen.search, 'Escribe «tienda» en el buscador y ábrela.'],
+      ['Contraseña mostrada, ocultada y copiada', !!(B.seen.show && B.seen.hide && B.seen.copy), 'Abre una cuenta y usa «Mostrar», «Ocultar» y «Copiar».'],
+      ['MFA activado', !!B.mfa, 'Entra en «Ajustes» y activa el segundo factor.'],
+      ['Explica la maestra y el MFA', !!(B.qs[0] && B.qs[1]), 'Responde las dos preguntas finales.']
+    ];
+  };
+  el.innerHTML = `<p class="kick">Práctica · Simulador</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p>
+  <div class="rwrap bvw"><div><div class="bvapp" id="bva"></div><div class="fb" aria-live="polite" id="bfb"></div><div id="bvx"></div></div>
+  <aside class="rside"><p class="kick">El reto de las cinco cuentas</p><p class="bvn" id="bvn"></p><ul class="todo" id="bvt"></ul><button class="btn sm ghost" id="bvr" style="margin-top:12px">Empezar de nuevo</button></aside></div>`;
+  const $$ = s => el.querySelector(s), A = $$('#bva'), F = $$('#bfb');
+  const say = (k, h) => fb(F, k, h), clr = () => { F.className = 'fb'; F.innerHTML = ''; };
+  const side = () => {
+    const R = reto(), n = R.filter(r => r[1]).length;
+    $$('#bvn').innerHTML = `<b>${n} de ${R.length}</b> conseguidos`;
+    $$('#bvt').innerHTML = R.map(r => `<li class="${r[1] ? 'ok' : ''}"><b>${r[1] ? '✓' : '○'} ${esc(r[0])}</b>${r[1] ? '' : `<small>${esc(r[2])}</small>`}</li>`).join('');
+    const x = $$('#bvx');
+    if (R.slice(0, 9).every(r => r[1]) && !(B.qs[0] && B.qs[1]) && !x.dataset.on) { x.dataset.on = 1; explica(); }
+    if (R.every(r => r[1]) && !x.dataset.fin) { x.dataset.fin = 1; fin(); }
+  };
+  const QS = [
+    { q: 'Explica la contraseña maestra: ¿por qué es tan importante?', o: ['Porque abre la bóveda con todas las demás contraseñas, así que tiene que ser larga, única y secreta', 'Porque es la que usa el gestor para entrar en las webs', 'No es importante: si la olvidas, te mandan otra'], a: 0, x: 'Es la llave de la caja fuerte. Si alguien la consigue, lo consigue todo; si la olvidas, puedes perderlo todo.' },
+    { q: 'Explica el MFA: ¿qué añade a tu bóveda?', o: ['Una segunda prueba de que eres tú, así que la contraseña maestra sola no basta para entrar', 'Hace que la contraseña maestra sea más larga', 'Copia la bóveda en el móvil por si se pierde'], a: 0, x: 'Aunque alguien descubra tu maestra, le falta el segundo factor: el código de tu app, tu llave o tu móvil.' }
+  ];
+  const explica = () => {
+    const x = $$('#bvx'), j = B.qs[0] ? 1 : 0;
+    x.innerHTML = '<div class="spanel" id="bq"></div>';
+    askQ(x.querySelector('#bq'), QS[j], `Último paso del reto · Pregunta ${j + 1} de 2`, (ok, box) => {
+      if (ok) { B.qs[j] = 1; box.innerHTML = `<button class="btn pri">${j === 0 ? 'Siguiente pregunta' : 'Ver mi resultado'}</button>`; box.firstChild.onclick = j === 0 ? explica : side; }
+      else { box.innerHTML = '<button class="btn">Intentarlo otra vez</button>'; box.firstChild.onclick = explica; }
+    });
+  };
+  const fin = () => {
+    $$('#bvx').innerHTML = `<div class="spanel okp"><p class="kick">Reto superado</p><h3>¡Enhorabuena! Has completado el reto de las cinco cuentas</h3><p>Tu bóveda de prácticas tiene ${B.items.length} cuentas con contraseñas largas, distintas y ordenadas, y el segundo factor activado (${esc(B.mfa)}).</p>${tbl({ head: ['Cuenta', 'Usuario', 'Carpeta', 'Longitud'], rows: B.items.map(i => [i.name, i.user, i.fol || 'Sin carpeta', i.pw.length + ' caracteres']) })}<p style="margin-top:.8rem">En la vida real haz lo mismo con un gestor de verdad, a tu ritmo. Y recuerda las tres reglas: protege la maestra, activa el MFA y mira siempre la dirección de la web.</p></div>`;
+  };
+  const bar = (lock) => `<div class="bvbar"><span class="bvic" aria-hidden="true">${lock ? '🔒' : '🔓'}</span><span class="sp">Bóveda de prácticas <small>· alumno01@ejemplo.test</small></span>${!lock ? `<button class="btn sm" data-go="ajustes">Ajustes${B.mfa ? '' : ' · MFA'}</button><button class="btn sm" id="blk">Bloquear</button>` : ''}</div>`;
+  const draw = () => {
+    side();
+    if (B.stage === 'crear') return crear();
+    if (B.stage === 'bloq') return bloq();
+    if (B.view === 'form') return form();
+    if (B.view === 'item') return item();
+    if (B.view === 'ajustes') return ajustes();
+    return lista();
+  };
+  const wire = () => {
+    A.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { B.view = b.dataset.go; clr(); draw(); });
+    const k = A.querySelector('#blk'); if (k) k.onclick = () => { B.stage = 'bloq'; B.view = 'list'; say('info', '<b>Bóveda bloqueada.</b> Las contraseñas vuelven a estar cifradas. Para seguir, desbloquéala con tu contraseña maestra.'); draw(); };
+  };
+  /* 1. crear la bóveda */
+  const crear = () => {
+    A.innerHTML = `${bar(1)}<div class="bvbody"><h3>Crea tu bóveda</h3><p>Vas a elegir la <b>contraseña maestra</b>: la única que tendrás que recordar. Invéntate una frase de cuatro o cinco palabras al azar, unidas con guiones.</p>
+      <div class="bvf"><label class="lbl" for="m1">Contraseña maestra</label><div class="bvrow"><input id="m1" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn sm" id="eye" aria-pressed="false">Mostrar</button></div><div class="pbar"><i id="mb"></i></div><ul class="checks" id="mc"></ul></div>
+      <div class="bvf"><label class="lbl" for="m2">Repite la contraseña maestra</label><input id="m2" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><small id="m2t"></small></div>
+      <label class="bvck"><input type="checkbox" id="ack"> Entiendo que, si olvido la contraseña maestra, puede que no se pueda recuperar.</label>
+      <div class="acts"><button class="btn pri" id="mk" disabled>Crear mi bóveda</button><button class="btn ghost" id="ins">Inventar una frase por mí</button></div>
+      <p><small>Es una práctica: la contraseña no sale de esta página y se borra al cerrarla. No uses nunca una contraseña tuya de verdad.</small></p></div>`;
+    const m1 = A.querySelector('#m1'), m2 = A.querySelector('#m2'), ack = A.querySelector('#ack'), mk = A.querySelector('#mk');
+    const upd = () => {
+      const C = mChecks(m1.value), n = C.filter(c => c[0]).length, same = m1.value && m1.value === m2.value;
+      A.querySelector('#mc').innerHTML = C.map(c => `<li class="${c[0] ? 'y' : ''}">${esc(c[1])}</li>`).join('');
+      const b = A.querySelector('#mb'); b.style.width = (n / 4 * 100) + '%'; b.style.background = n === 4 ? 'var(--u2)' : n >= 2 ? '#f2b600' : 'var(--bad)';
+      A.querySelector('#m2t').textContent = !m2.value ? '' : same ? '✓ Coinciden.' : 'Todavía no coinciden.';
+      mk.disabled = !(n === 4 && same && ack.checked);
+    };
+    m1.oninput = m2.oninput = ack.onchange = upd;
+    A.querySelector('#eye').onclick = e => { const on = m1.type === 'password'; m1.type = m2.type = on ? 'text' : 'password'; e.target.textContent = on ? 'Ocultar' : 'Mostrar'; e.target.setAttribute('aria-pressed', on); };
+    A.querySelector('#ins').onclick = () => { const w = []; while (w.length < 4) { const x = WORDS[rnd(WORDS.length)]; if (!w.includes(x)) w.push(x); } m1.value = w.join('-'); m2.value = ''; m1.type = 'text'; A.querySelector('#eye').textContent = 'Ocultar'; say('info', '<b>Te he inventado una frase.</b> Imagina una escena con esas cuatro cosas para recordarla, y escríbela otra vez en la segunda casilla. En la vida real, invéntate la tuya.'); upd(); m2.focus(); };
+    mk.onclick = () => {
+      if (PUB.includes(norm(m1.value))) return;
+      B.master = m1.value; B.stage = 'vault'; B.view = 'list';
+      say('ok', '<b>¡Bóveda creada!</b> Desde ahora todo lo que guardes aquí estará cifrado con tu contraseña maestra. Ahora guarda tu primera cuenta con «+ Nuevo».'); draw();
+    };
+    upd();
+  };
+  /* 2. desbloquear */
+  const bloq = () => {
+    A.innerHTML = `${bar(1)}<div class="bvbody bvlock"><div class="bvbig" aria-hidden="true">🔒</div><h3>Tu bóveda está bloqueada</h3><p>Esto es <b>desbloquear</b>: la bóveda ya está en este aparato y solo te pide la contraseña maestra.</p>
+      <label class="lbl" for="u1">Contraseña maestra</label><div class="bvrow"><input id="u1" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="ub">Desbloquear</button></div>
+      ${B.fails >= 3 ? '<p style="margin-top:1rem"><small>¿La has olvidado? En una bóveda real podrías perderlo todo. Como esto es una práctica, puedes pulsar «Empezar de nuevo».</small></p>' : ''}</div>`;
+    const u = A.querySelector('#u1'); u.focus();
+    const go = () => {
+      if (u.value === B.master) { B.stage = 'vault'; B.fails = 0; say('ok', '<b>Bóveda desbloqueada.</b>'); draw(); }
+      else { B.fails++; say('bad', '<b>No es correcta.</b> Fíjate en las mayúsculas, las tildes y los guiones.'); if (B.fails === 3) draw(); else { u.value = ''; u.focus(); } }
+    };
+    A.querySelector('#ub').onclick = go; u.onkeydown = e => { if (e.key === 'Enter') go(); };
+  };
+  /* 3. lista */
+  const lista = () => {
+    const cnt = f => f === 'Todas' ? B.items.length : B.items.filter(i => (i.fol || 'Sin carpeta') === f).length;
+    const fols = ['Todas', ...FOL, ...(B.items.some(i => !i.fol) ? ['Sin carpeta'] : [])];
+    A.innerHTML = `${bar(0)}<div class="bvbody"><div class="bvtool"><label class="sr" for="bs">Buscar en la bóveda</label><input id="bs" class="inp" type="search" placeholder="🔍 Buscar…" value="${esc(B.q)}" autocomplete="off"><button class="btn pri" data-go="form" id="nw">+ Nuevo</button></div>
+      <div class="fchips" role="group" aria-label="Carpetas">${fols.map(f => `<button class="fchip" data-f="${esc(f)}" aria-pressed="${B.fol === f}">${esc(f)} <small>${cnt(f)}</small></button>`).join('')}</div><ul class="bvlist" id="bl"></ul></div>`;
+    const L = () => {
+      const q = norm(B.q.trim()), xs = B.items.filter(i => (B.fol === 'Todas' || (i.fol || 'Sin carpeta') === B.fol) && (!q || norm(i.name + ' ' + i.user + ' ' + i.url).includes(q)));
+      A.querySelector('#bl').innerHTML = !B.items.length ? '<li class="bvempty">Tu bóveda está vacía. Pulsa «+ Nuevo» para guardar tu primera cuenta.</li>' : !xs.length ? '<li class="bvempty">No hay nada con ese nombre en esta carpeta.</li>' : xs.map(i => `<li><button data-i="${B.items.indexOf(i)}"><span class="bvav" aria-hidden="true">${esc(i.name[0].toUpperCase())}</span><span><b>${esc(i.name)}</b><small>${esc(i.user)}</small></span><span class="tagf">${esc(i.fol || 'Sin carpeta')}</span></button></li>`).join('');
+      A.querySelectorAll('#bl button').forEach(b => b.onclick = () => { B.sel = +b.dataset.i; const it = B.items[B.sel]; if (B.q.trim() && /tienda/.test(norm(it.name)) && !B.seen.search) { B.seen.search = 1; say('ok', '<b>¡Encontrada con el buscador!</b> Con muchas cuentas, buscar es más rápido que mirar carpeta por carpeta.'); } else clr(); B.view = 'item'; draw(); });
+    };
+    A.querySelector('#bs').oninput = e => { B.q = e.target.value; L(); };
+    A.querySelectorAll('.fchip').forEach(b => b.onclick = () => { B.fol = b.dataset.f; A.querySelectorAll('.fchip').forEach(c => c.setAttribute('aria-pressed', c === b)); L(); });
+    A.querySelector('#nw').onclick = () => { B.edit = null; B.view = 'form'; clr(); draw(); };
+    L(); wire();
+  };
+  /* 4. ver un elemento */
+  const item = () => {
+    const it = B.items[B.sel]; if (!it) { B.view = 'list'; return draw(); }
+    let vis = false, del = false;
+    const same = B.items.filter(x => x !== it && x.pw === it.pw).map(x => x.name);
+    A.innerHTML = `${bar(0)}<div class="bvbody"><button class="btn sm ghost" data-go="list">← Volver a la lista</button><h3 style="margin-top:12px">${esc(it.name)}</h3>
+      <div class="bvf"><span class="lbl">Usuario</span><div class="bvrow"><span class="pwbox">${esc(it.user)}</span></div></div>
+      <div class="bvf"><span class="lbl">Contraseña</span><div class="bvrow"><span class="pwbox" id="pv">${mask(it.pw)}</span><button class="btn sm" id="sh" aria-pressed="false">Mostrar</button><button class="btn sm" id="cp">Copiar</button></div>
+      <small>${it.pw.length} caracteres · ${it.gen ? 'creada con el generador' : 'escrita a mano'}${same.length ? ` · <b style="color:var(--bad)">repetida en ${esc(same.join(', '))}</b>` : ''}</small></div>
+      <div class="bvf"><span class="lbl">Dirección web</span><span>${esc(it.url || '(sin dirección)')}</span></div>
+      <div class="bvf"><span class="lbl">Carpeta</span><span>${esc(it.fol || 'Sin carpeta')}</span></div>
+      <div class="acts"><button class="btn" id="ed">Editar</button><button class="btn ghost" id="dl">Borrar</button></div></div>`;
+    A.querySelector('#sh').onclick = e => { vis = !vis; A.querySelector('#pv').textContent = vis ? it.pw : mask(it.pw); e.target.textContent = vis ? 'Ocultar' : 'Mostrar'; e.target.setAttribute('aria-pressed', vis); if (vis) B.seen.show = 1; else B.seen.hide = 1; if (vis) say('info', '<b>Ahora se ve en la pantalla.</b> Ojo si hay alguien al lado. Cuando acabes, pulsa «Ocultar».'); else clr(); side(); };
+    A.querySelector('#cp').onclick = () => { try { navigator.clipboard && navigator.clipboard.writeText(it.pw).catch(() => {}); } catch (e) {} B.seen.copy = 1; say('ok', '<b>Contraseña copiada</b> sin mostrarla en la pantalla. Se pega con Ctrl + V. Muchos gestores borran el portapapeles solos al rato.'); side(); };
+    A.querySelector('#ed').onclick = () => { B.edit = B.sel; B.view = 'form'; clr(); draw(); };
+    A.querySelector('#dl').onclick = e => { if (!del) { del = true; e.target.textContent = '¿Seguro? Pulsa otra vez para borrar'; return; } B.items.splice(B.sel, 1); B.view = 'list'; say('info', 'Cuenta borrada.'); draw(); };
+    wire();
+  };
+  /* 5. nuevo o editar, con generador */
+  const form = () => {
+    const ed = B.edit != null ? B.items[B.edit] : null;
+    let lastGen = ed && ed.gen ? ed.pw : null, genOpen = false;
+    A.innerHTML = `${bar(0)}<div class="bvbody"><h3>${ed ? 'Editar cuenta' : 'Nueva cuenta'}</h3>
+      ${ed ? '' : `<div class="bvf"><label class="lbl" for="fic">Ficha del reto (datos inventados)</label><select id="fic" class="inp"><option value="">Elige una cuenta para rellenar los datos…</option>${FICHA.map((f, k) => `<option value="${k}"${B.items.some(i => i.name === f[0]) ? ' disabled' : ''}>${esc(f[0])} · ${esc(f[1])}</option>`).join('')}</select></div>`}
+      <div class="bvf"><label class="lbl" for="fn">Nombre</label><input id="fn" class="inp" autocomplete="off" value="${esc(ed ? ed.name : '')}" placeholder="Por ejemplo: Correo de pruebas"></div>
+      <div class="bvf"><label class="lbl" for="fu">Usuario o correo</label><input id="fu" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ed ? ed.user : '')}" placeholder="alumno01@ejemplo.test"></div>
+      <div class="bvf"><label class="lbl" for="fp">Contraseña</label><div class="bvrow"><input id="fp" class="inp mono" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ed ? ed.pw : '')}"><button class="btn sm pri" id="gb" aria-expanded="false">🎲 Generar</button></div><small id="fpt"></small></div>
+      <div class="gen" id="gp" hidden><p class="kick">Generador de contraseñas</p><div class="pwbox" id="gv"></div>
+        <label class="lbl" for="gl">Longitud: <b id="glv">${B.g.len}</b> caracteres</label><input id="gl" type="range" min="8" max="40" value="${B.g.len}">
+        <div class="tg">${[['up', 'Mayúsculas A-Z'], ['lo', 'Minúsculas a-z'], ['di', 'Números 0-9'], ['sy', 'Símbolos !@#']].map(o => `<label class="bvck"><input type="checkbox" data-s="${o[0]}"${B.g[o[0]] ? ' checked' : ''}> ${o[1]}</label>`).join('')}</div>
+        <div class="acts"><button class="btn pri" id="gu">Usar esta contraseña</button><button class="btn" id="gr">Otra</button></div></div>
+      <div class="bvf"><label class="lbl" for="fw">Dirección web</label><input id="fw" class="inp" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ed ? ed.url : '')}" placeholder="https://ejemplo.test"></div>
+      <div class="bvf"><label class="lbl" for="ff">Carpeta</label><select id="ff" class="inp"><option value="">Sin carpeta</option>${FOL.map(f => `<option${ed && ed.fol === f ? ' selected' : ''}>${f}</option>`).join('')}</select></div>
+      <div class="acts"><button class="btn pri" id="fs">Guardar</button><button class="btn ghost" data-go="${ed ? 'item' : 'list'}">Cancelar</button></div></div>`;
+    const q = s => A.querySelector(s), fp = q('#fp');
+    let cur = '';
+    const hint = () => {
+      const v = fp.value, rep = B.items.filter((x, k) => k !== B.edit && x.pw && x.pw === v).map(x => x.name);
+      q('#fpt').innerHTML = !v ? 'Pulsa «Generar» para crear una contraseña al azar.' : rep.length ? `<b style="color:var(--bad)">Ya usas esta contraseña en ${esc(rep.join(', '))}.</b> Cada cuenta necesita la suya.` : v === lastGen && v.length >= 16 ? `✓ ${v.length} caracteres al azar. No hace falta que la recuerdes.` : v === lastGen ? `Generada, pero corta: ${v.length} caracteres. Sube la longitud a 16 o más.` : `Escrita a mano (${v.length} caracteres). Para el reto, mejor usa «Generar».`;
+    };
+    const regen = () => { cur = genPw(B.g); q('#gv').textContent = cur; };
+    fp.oninput = hint;
+    q('#gb').onclick = e => { genOpen = !genOpen; q('#gp').hidden = !genOpen; e.target.setAttribute('aria-expanded', genOpen); if (genOpen) regen(); };
+    q('#gl').oninput = e => { B.g.len = +e.target.value; q('#glv').textContent = B.g.len; regen(); };
+    A.querySelectorAll('[data-s]').forEach(c => c.onchange = () => { B.g[c.dataset.s] = c.checked ? 1 : 0; if (!Object.keys(SETS).some(k => B.g[k])) { B.g.lo = 1; A.querySelector('[data-s=lo]').checked = true; } regen(); });
+    q('#gr').onclick = regen;
+    q('#gu').onclick = () => { fp.value = lastGen = cur; genOpen = false; q('#gp').hidden = true; q('#gb').setAttribute('aria-expanded', 'false'); hint(); };
+    const fic = q('#fic'); if (fic) fic.onchange = () => { const f = FICHA[+fic.value]; if (!f) return; q('#fn').value = f[0]; q('#fu').value = f[1]; q('#fw').value = f[2]; q('#ff').value = f[3]; say('info', `Datos de «${esc(f[0])}» rellenados. Ahora crea su contraseña con <b>🎲 Generar</b>.`); };
+    q('#fs').onclick = () => {
+      const it = { name: q('#fn').value.trim(), user: q('#fu').value.trim(), pw: fp.value, url: q('#fw').value.trim(), fol: q('#ff').value };
+      if (!it.name || !it.user || !it.pw) return say('bad', 'Faltan datos: escribe al menos el <b>nombre</b>, el <b>usuario</b> y la <b>contraseña</b>.');
+      it.gen = !!lastGen && it.pw === lastGen;
+      const rep = B.items.some((x, k) => k !== B.edit && x.pw === it.pw);
+      if (ed) { B.items[B.edit] = it; B.sel = B.edit; B.view = 'item'; } else { B.items.push(it); B.view = 'list'; B.fol = 'Todas'; }
+      B.edit = null;
+      const n = B.items.length;
+      say(rep ? 'bad' : 'ok', rep ? '<b>Guardada, pero con una contraseña repetida.</b> Si roban una, caen las dos. Edítala y genera otra.' : `<b>Guardada en la bóveda.</b> ${n < 5 ? `Llevas ${n} de 5 cuentas.` : 'Ya tienes las cinco cuentas.'}${it.fol ? '' : ' Te falta elegir una carpeta: ábrela y pulsa «Editar».'}`);
+      draw();
+    };
+    hint(); wire();
+  };
+  /* 6. ajustes: MFA */
+  const ajustes = () => {
+    const M = [['SMS', 'Código por SMS', 'Te llega un mensaje al móvil.', 1, 'La más débil'], ['App', 'App de autenticación', 'Un código que cambia cada 30 segundos.', 2, 'Buena · recomendada'], ['Llave', 'Llave de seguridad o passkey', 'Una llave USB o tu móvil confirman que eres tú.', 3, 'La mejor']];
+    if (B.mfa) {
+      A.innerHTML = `${bar(0)}<div class="bvbody"><button class="btn sm ghost" data-go="list">← Volver a la lista</button><h3 style="margin-top:12px">Inicio de sesión en dos pasos (MFA)</h3><p>✓ Activado con: <b>${esc(B.mfa)}</b>.</p><p>Desde ahora, para entrar en tu bóveda desde otro aparato harán falta tu contraseña maestra <b>y</b> este segundo factor.</p><button class="btn ghost" id="off">Desactivar el MFA</button></div>`;
+      A.querySelector('#off').onclick = () => { B.mfa = null; say('bad', '<b>MFA desactivado.</b> Tu bóveda vuelve a depender solo de la contraseña maestra.'); draw(); };
+      return wire();
+    }
+    A.innerHTML = `${bar(0)}<div class="bvbody"><button class="btn sm ghost" data-go="list">← Volver a la lista</button><h3 style="margin-top:12px">Inicio de sesión en dos pasos (MFA)</h3><p>Añade un segundo candado a tu bóveda. Elige un método:</p>
+      <div class="mfa">${M.map(m => `<button data-m="${m[0]}"><span class="lvl l${m[3]}">${m[4]}</span><b>${m[1]}</b><small>${m[2]}</small></button>`).join('')}</div><div id="ms"></div></div>`;
+    A.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+      A.querySelectorAll('[data-m]').forEach(c => c.classList.toggle('on', c === b));
+      const m = b.dataset.m, ms = A.querySelector('#ms');
+      const done = (name, extra) => { B.mfa = name; say('ok', `<b>¡MFA activado con ${esc(name.toLowerCase())}!</b> ${extra}`); draw(); };
+      if (m === 'Llave') {
+        ms.innerHTML = `<div class="gen"><p>Conecta tu llave de seguridad y toca su botón. (Esta es de mentira.)</p><button class="bvkey" id="key" aria-label="Tocar la llave de seguridad"><span></span></button></div>`;
+        ms.querySelector('#key').onclick = () => done('Llave de seguridad', 'Es el método más fuerte: sin la llave física, nadie entra.');
+        return;
+      }
+      let code = '', t = 30;
+      const mk = () => { code = String(100000 + rnd(900000)); t = 30; };
+      mk();
+      ms.innerHTML = `<div class="gen bvm"><div>${m === 'App' ? `<p><b>1.</b> Escanea este código con la app de tu móvil.</p><svg class="qr" viewBox="0 0 21 21" aria-hidden="true">${Array.from({ length: 441 }, (_, k) => { const x = k % 21, y = (k / 21) | 0, f = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); const on = f ? (x % 14 === 0 || x % 14 === 6 || y % 14 === 0 || y % 14 === 6 || (x % 14 >= 2 && x % 14 <= 4 && y % 14 >= 2 && y % 14 <= 4)) : rnd(2); return on ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : ''; }).join('')}</svg><p><b>2.</b> Escribe el código que te muestra la app.</p>` : '<p>Teléfono de prácticas: <b>600 00 00 00</b>. Te hemos mandado un SMS. Escribe el código.</p>'}
+        <div class="bvrow"><input id="mc6" class="inp mono" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 cifras" style="max-width:12rem"><button class="btn pri" id="mok">Activar</button></div></div>
+        <div class="phone" aria-label="Móvil de prácticas"><small>${m === 'App' ? 'App de autenticación' : 'Mensajes'}</small><p>${m === 'App' ? 'Bóveda de prácticas' : 'Tu código de verificación es:'}</p><div class="code" id="cd">${code}</div>${m === 'App' ? '<small>Cambia en <b id="ct">30</b> s</small>' : ''}</div></div>`;
+      if (m === 'App') { const tick = setInterval(() => { const c = ms.querySelector('#ct'); if (!c) return clearInterval(tick); t--; if (t <= 0) { mk(); ms.querySelector('#cd').textContent = code; } c.textContent = t; }, 1000); }
+      const go = () => {
+        const v = ms.querySelector('#mc6').value.replace(/\D/g, '');
+        if (v !== code) return say('bad', '<b>El código no coincide.</b> Cópialo del móvil de prácticas' + (m === 'App' ? ' antes de que cambie.' : '.'));
+        done(m === 'App' ? 'App de autenticación' : 'SMS', m === 'App' ? 'Es una opción buena y gratuita.' : 'Es mejor que nada, pero el SMS es el método más débil: si puedes, usa una app o una llave.');
+      };
+      ms.querySelector('#mok').onclick = go; ms.querySelector('#mc6').onkeydown = e => { if (e.key === 'Enter') go(); };
+    });
+    wire();
+  };
+  let rs = false;
+  $$('#bvr').onclick = e => { if (!rs) { rs = true; e.target.textContent = '¿Seguro? Se borra todo. Pulsa otra vez'; return; } BV = null; PR.boveda(el, p); };
+  draw();
+};
+
+/* ---------- terminal de prácticas (Linux) ---------- */
+const TERM = {};
+PR.terminal = (el, p) => {
+  const HOME = '/home/alumno', modo = p.modo || 'guiada';
+  const fresh = () => ({ fs: { '/': { t: 'd' }, '/home': { t: 'd' }, [HOME]: { t: 'd' }, [HOME + '/.bashrc']: { t: 'f', c: '# configuración de la terminal\n' }, [HOME + '/.profile']: { t: 'f', c: '# perfil del usuario\n' } }, cwd: HOME, out: [], hist: [], step: 0, flags: {} });
+  if (!TERM[modo]) TERM[modo] = fresh();
+  const M = TERM[modo];
+  const base = s => s.split('/').pop(), dir = s => s.slice(0, s.lastIndexOf('/')) || '/';
+  const res = (pth) => {
+    if (!pth || pth === '~') return HOME;
+    let parts = pth.startsWith('/') ? [] : pth.startsWith('~/') ? HOME.split('/').filter(Boolean) : M.cwd.split('/').filter(Boolean);
+    if (pth.startsWith('~/')) pth = pth.slice(2);
+    for (const x of pth.split('/')) { if (!x || x === '.') continue; if (x === '..') parts.pop(); else parts.push(x); }
+    return '/' + parts.join('/');
+  };
+  const kids = d => Object.keys(M.fs).filter(k => k !== d && dir(k) === d).sort((a, b) => base(a).localeCompare(base(b)));
+  const short = d => d === HOME ? '~' : d.startsWith(HOME + '/') ? '~' + d.slice(HOME.length) : d;
+  const tok = s => { const r = []; let cur = '', q = null, has = false; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (q) { if (ch === q) q = null; else cur += ch; continue; } if (ch === '"' || ch === "'") { q = ch; has = true; continue; } if (ch === '>') { if (cur || has) { r.push(cur); cur = ''; has = false; } if (s[i + 1] === '>') { r.push('>>'); i++; } else r.push('>'); continue; } if (/\s/.test(ch)) { if (cur || has) { r.push(cur); cur = ''; has = false; } continue; } cur += ch; } if (cur || has) r.push(cur); return r; };
+  const NOEX = n => `No existe el archivo o el directorio`;
+  const now = new Date(), DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const stamp = `${MES[now.getMonth()]} ${String(now.getDate()).padStart(2, ' ')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const lsLine = k => { const n = M.fs[k]; return n.t === 'd' ? `drwxr-xr-x 2 alumno alumno 4096 ${stamp} <b class="td">${esc(base(k) || '/')}</b>` : `-rw-r--r-- 1 alumno alumno ${String(new Blob([n.c]).size).padStart(4, ' ')} ${stamp} ${esc(base(k))}`; };
+  const run = (line) => {
+    const o = [], a = tok(line.trim()), info = { argv: a, line };
+    if (!a.length) return { o, info };
+    let cmd = a[0], args = a.slice(1);
+    const err = s => o.push(`<span class="te">${esc(s)}</span>`), tip = s => o.push(`<span class="tt">💡 ${esc(s)}</span>`);
+    const opts = args.filter(x => /^-\w/.test(x)).join('').replace(/-/g, ''), pos = args.filter(x => !/^-\w/.test(x));
+    switch (cmd) {
+      case 'pwd': o.push(esc(M.cwd)); break;
+      case 'ls': {
+        const all = opts.includes('a'), lon = opts.includes('l'), rec = opts.includes('R');
+        const show = (d, label) => {
+          const ks = kids(d).filter(k => all || !base(k).startsWith('.'));
+          if (label) o.push(esc(label) + ':');
+          if (lon) { o.push('total ' + ks.length * 4); if (all) { o.push(`drwxr-xr-x 3 alumno alumno 4096 ${stamp} <b class="td">.</b>`, `drwxr-xr-x 3 alumno alumno 4096 ${stamp} <b class="td">..</b>`); } ks.forEach(k => o.push(lsLine(k))); }
+          else { const names = (all ? ['<b class="td">.</b>', '<b class="td">..</b>'] : []).concat(ks.map(k => M.fs[k].t === 'd' ? `<b class="td">${esc(base(k))}</b>` : esc(base(k)))); if (names.length) o.push(names.join('  ')); else if (!rec) tip('La carpeta está vacía (o solo tiene archivos ocultos: prueba ls -la).'); }
+          if (rec) ks.filter(k => M.fs[k].t === 'd').forEach(k => { o.push(''); show(k, (label ? label.replace(/:$/, '') : '.') + '/' + base(k)); });
+        };
+        const targets = pos.length ? pos : ['.'];
+        targets.forEach((t, i) => { const r = res(t), n = M.fs[r]; if (!n) return err(`ls: no se puede acceder a '${t}': ${NOEX()}`); if (n.t === 'f') return o.push(lon ? lsLine(r) : esc(t)); if (targets.length > 1 && !rec) o.push(esc(t) + ':'); show(r, rec ? (t === '.' ? '.' : t) : ''); if (i < targets.length - 1) o.push(''); });
+        if (rec) M.flags.lsR = M.cwd; break;
+      }
+      case 'cd': { const r = res(pos[0]); if (pos.length > 1) err('bash: cd: demasiados argumentos'); else if (!M.fs[r]) err(`bash: cd: ${pos[0]}: ${NOEX()}`); else if (M.fs[r].t !== 'd') err(`bash: cd: ${pos[0]}: No es un directorio`); else M.cwd = r; break; }
+      case 'mkdir': if (!pos.length) { err('mkdir: falta un operando'); break; } pos.forEach(x => { const r = res(x); if (M.fs[r]) return err(`mkdir: no se puede crear el directorio «${x}»: El archivo ya existe`); if (!M.fs[dir(r)]) { if (opts.includes('p')) { let c = ''; r.split('/').filter(Boolean).forEach(s => { c += '/' + s; if (!M.fs[c]) M.fs[c] = { t: 'd' }; }); return; } return err(`mkdir: no se puede crear el directorio «${x}»: ${NOEX()}`); } M.fs[r] = { t: 'd' }; }); break;
+      case 'touch': if (!pos.length) { err('touch: falta un operando'); break; } pos.forEach(x => { const r = res(x); if (M.fs[r]) return; if (!M.fs[dir(r)] || M.fs[dir(r)].t !== 'd') return err(`touch: no se puede efectuar 'touch' sobre '${x}': ${NOEX()}`); M.fs[r] = { t: 'f', c: '' }; }); break;
+      case 'echo': {
+        const k = args.findIndex(x => x === '>' || x === '>>');
+        const text = (k < 0 ? args : args.slice(0, k)).join(' ');
+        if (k < 0) { o.push(esc(text)); break; }
+        const f = args[k + 1]; if (!f) { err('bash: error sintáctico cerca del elemento inesperado «newline»'); break; }
+        const r = res(f); if (M.fs[r] && M.fs[r].t === 'd') { err(`bash: ${f}: Es un directorio`); break; } if (!M.fs[dir(r)]) { err(`bash: ${f}: ${NOEX()}`); break; }
+        const before = M.fs[r] ? M.fs[r].c : '';
+        M.fs[r] = { t: 'f', c: args[k] === '>>' ? before + text + '\n' : text + '\n' };
+        if (args[k] === '>' && before.trim()) tip('Con un solo > se ha borrado lo que había antes en el archivo. Para añadir sin borrar, usa >>.');
+        info.wrote = r; break;
+      }
+      case 'cat': if (!pos.length) { err('cat: falta un archivo (escribe cat y el nombre del archivo)'); break; } pos.forEach(x => { const r = res(x), n = M.fs[r]; if (!n) return err(`cat: ${x}: ${NOEX()}`); if (n.t === 'd') return err(`cat: ${x}: Es un directorio`); if (n.c) n.c.replace(/\n$/, '').split('\n').forEach(l => o.push(esc(l))); info.cat = r; }); break;
+      case 'cp': {
+        if (pos.length < 2) { err('cp: falta el archivo de destino (cp origen destino)'); break; }
+        const s = res(pos[0]), n = M.fs[s]; let d = res(pos[1]);
+        if (!n) { err(`cp: no se puede efectuar 'stat' sobre '${pos[0]}': ${NOEX()}`); break; }
+        if (n.t === 'd') { err(`cp: -r no especificado; se omite el directorio '${pos[0]}'`); break; }
+        if (M.fs[d] && M.fs[d].t === 'd') d = d + '/' + base(s);
+        if (!M.fs[dir(d)]) { err(`cp: no se puede crear el fichero regular '${pos[1]}': ${NOEX()}`); break; }
+        M.fs[d] = { t: 'f', c: n.c }; break;
+      }
+      case 'mv': {
+        if (pos.length < 2) { err('mv: falta el destino (mv origen destino)'); break; }
+        const s = res(pos[0]); let d = res(pos[1]);
+        if (!M.fs[s]) { err(`mv: no se puede efectuar 'stat' sobre '${pos[0]}': ${NOEX()}`); break; }
+        if (M.fs[d] && M.fs[d].t === 'd') d = d + '/' + base(s);
+        if (!M.fs[dir(d)]) { err(`mv: no se puede mover '${pos[0]}' a '${pos[1]}': ${NOEX()}`); break; }
+        if (d === s) break; if (d.startsWith(s + '/')) { err(`mv: no se puede mover '${pos[0]}' a un subdirectorio de sí mismo`); break; }
+        Object.keys(M.fs).filter(k => k === s || k.startsWith(s + '/')).forEach(k => { M.fs[d + k.slice(s.length)] = M.fs[k]; delete M.fs[k]; });
+        if (M.cwd === s || M.cwd.startsWith(s + '/')) M.cwd = d + M.cwd.slice(s.length);
+        break;
+      }
+      case 'rm':
+        if (/r|f/i.test(opts)) { err('rm: opción bloqueada en las prácticas.'); tip('rm -r y rm -rf borran carpetas enteras sin preguntar. La práctica pide no usarlos. Borra archivo por archivo con rm y las carpetas vacías con rmdir.'); break; }
+        if (!pos.length) { err('rm: falta un operando'); break; }
+        pos.forEach(x => { const r = res(x), n = M.fs[r]; if (!n) return err(`rm: no se puede borrar '${x}': ${NOEX()}`); if (n.t === 'd') return err(`rm: no se puede borrar '${x}': Es un directorio`); delete M.fs[r]; }); break;
+      case 'rmdir': if (!pos.length) { err('rmdir: falta un operando'); break; } pos.forEach(x => { const r = res(x), n = M.fs[r]; if (!n) return err(`rmdir: fallo al borrar '${x}': ${NOEX()}`); if (n.t !== 'd') return err(`rmdir: fallo al borrar '${x}': No es un directorio`); if (kids(r).length) return err(`rmdir: fallo al borrar '${x}': El directorio no está vacío`); if (M.cwd === r || M.cwd.startsWith(r + '/')) return err(`rmdir: fallo al borrar '${x}': Estás dentro de esa carpeta`); delete M.fs[r]; }); break;
+      case 'whoami': o.push('alumno'); M.flags.whoami = 1; break;
+      case 'hostname': o.push('equipo'); M.flags.hostname = 1; break;
+      case 'date': o.push(`${DIAS[now.getDay()]} ${now.getDate()} ${MES[now.getMonth()]} ${now.getFullYear()} ${new Date().toLocaleTimeString('es-ES')} CET`); break;
+      case 'uname': o.push(opts.includes('a') ? 'Linux equipo 5.15.167.4-microsoft-standard-WSL2 #1 SMP x86_64 x86_64 x86_64 GNU/Linux' : 'Linux'); if (opts.includes('a')) M.flags.uname = 1; break;
+      case 'df': o.push('S.ficheros      Tamaño Usados  Disp Uso% Montado en', '/dev/sdc          251G   2,1G  237G   1% /', 'C:\\               475G   210G  265G  45% /mnt/c'); break;
+      case 'free': o.push('               total       usado       libre  compartido   búf/caché   disponible', 'Mem:           7,7Gi       512Mi       6,8Gi       3,0Mi       420Mi        7,0Gi', 'Inter:         2,0Gi          0B       2,0Gi'); break;
+      case 'history': M.hist.concat(line).forEach((h, i) => o.push(`${String(i + 1).padStart(5, ' ')}  ${esc(h)}`)); M.flags.history = 1; break;
+      case 'clear': M.out = []; info.clear = 1; break;
+      case 'sudo': err('sudo: bloqueado en las prácticas.'); tip('sudo da poderes de administrador. La práctica pide no usarlo en esta primera sesión.'); break;
+      case 'help': case 'ayuda': o.push('Comandos de esta práctica: pwd, ls (-l, -a, -R), cd, mkdir, touch, echo (> y >>), cat, cp, mv, rm, rmdir, whoami, hostname, date, uname -a, df -h, free -h, history, clear'); break;
+      default: err(`${cmd}: orden no encontrada`); if (/^[A-Z]/.test(cmd) && ['pwd', 'ls', 'cd', 'mkdir', 'touch', 'echo', 'cat', 'cp', 'mv', 'rm', 'rmdir'].includes(cmd.toLowerCase())) tip('Linux distingue mayúsculas y minúsculas: escríbelo en minúsculas.'); else tip('Revisa cómo está escrito. Escribe ayuda para ver los comandos de la práctica.');
+    }
+    return { o, info };
+  };
+  /* misiones */
+  const P = HOME + '/PracticaLinux', E = HOME + '/ExamenLinux', F = M.fs, ex = k => !!M.fs[k], isd = k => M.fs[k] && M.fs[k].t === 'd', cnt = k => M.fs[k] ? M.fs[k].c : '';
+  const c0 = (i, n, ...ops) => i.argv[0] === n && (!ops.length || ops.every(x => i.argv.slice(1).some(y => y.startsWith('-') && y.includes(x))));
+  const GUIA = [
+    ['¿Dónde estás?', 'pwd', 'Te dice la ruta de la carpeta donde estás: /home/alumno es tu carpeta personal.', i => c0(i, 'pwd')],
+    ['¿Qué hay aquí?', 'ls', 'No sale nada porque tu carpeta está vacía. Eso es normal.', i => c0(i, 'ls')],
+    ['Ahora con detalles', 'ls -l', 'La opción -l enseña la lista con detalles.', i => c0(i, 'ls', 'l')],
+    ['Ver los archivos ocultos', 'ls -la', 'Aparecen .bashrc y .profile: los archivos que empiezan por punto están ocultos.', i => c0(i, 'ls', 'l', 'a')],
+    ['Crea tu primera carpeta', 'mkdir PracticaLinux', 'Carpeta creada. Compruébalo con ls si quieres.', () => isd(P)],
+    ['Entra en la carpeta', 'cd PracticaLinux', 'Fíjate en el prompt: ahora pone ~/PracticaLinux.', () => M.cwd === P],
+    ['Vuelve a la carpeta de arriba', 'cd ..', 'Los dos puntos son la carpeta padre. Has vuelto a ~.', i => c0(i, 'cd') && M.cwd === HOME],
+    ['Entra otra vez', 'cd PracticaLinux', 'Ya estás dentro de nuevo.', i => c0(i, 'cd') && M.cwd === P],
+    ['Crea un archivo vacío', 'touch presentacion.txt', 'Archivo creado, pero está vacío.', () => ex(P + '/presentacion.txt')],
+    ['Escribe dentro', 'echo "Hola, estoy aprendiendo Linux" > presentacion.txt', 'Con > el texto se guarda en el archivo.', () => cnt(P + '/presentacion.txt').trim().length > 0],
+    ['Léelo', 'cat presentacion.txt', 'cat muestra el contenido del archivo.', i => i.cat === P + '/presentacion.txt'],
+    ['Añade una línea sin borrar', 'echo "Estoy realizando mi primera práctica de terminal" >> presentacion.txt', 'Con >> se añade al final. Compruébalo con cat presentacion.txt.', () => cnt(P + '/presentacion.txt').trim().split('\n').length >= 2],
+    ['Haz una copia', 'cp presentacion.txt copia.txt', 'Ahora hay dos archivos: el original y la copia.', () => ex(P + '/copia.txt') || ex(P + '/presentacion_copia.txt')],
+    ['Cámbiale el nombre', 'mv copia.txt presentacion_copia.txt', 'mv en la misma carpeta es renombrar.', () => ex(P + '/presentacion_copia.txt') && !ex(P + '/copia.txt')],
+    ['Crea la carpeta Documentos', 'mkdir Documentos', 'Otra carpeta, dentro de PracticaLinux.', () => isd(P + '/Documentos')],
+    ['Mueve la copia a Documentos', 'mv presentacion_copia.txt Documentos/', 'Compruébalo con ls Documentos.', () => ex(P + '/Documentos/presentacion_copia.txt')],
+    ['Borra la copia', 'rm Documentos/presentacion_copia.txt', 'Borrado. Recuerda: no hay papelera.', () => isd(P + '/Documentos') && !kids(P + '/Documentos').length],
+    ['Borra la carpeta vacía', 'rmdir Documentos', 'rmdir solo funciona porque la carpeta estaba vacía.', () => !ex(P + '/Documentos') && ex(P + '/presentacion.txt')],
+    ['Pregunta al equipo', 'whoami', 'Prueba también hostname, date, uname -a, df -h y free -h.', i => c0(i, 'whoami') || c0(i, 'hostname') || c0(i, 'uname')],
+    ['Mira tu historial', 'history', '¡Práctica guiada terminada! Ahora prueba el reto de la carpeta ExamenLinux.', i => c0(i, 'history')]
+  ];
+  const RETO = [
+    ['Carpeta ExamenLinux en tu carpeta personal', () => isd(E), 'mkdir ExamenLinux'],
+    ['Dentro: Personal, Trabajo y Copias', () => ['Personal', 'Trabajo', 'Copias'].every(x => isd(E + '/' + x)), 'cd ExamenLinux y después mkdir Personal Trabajo Copias'],
+    ['Archivo Personal/datos.txt', () => ex(E + '/Personal/datos.txt'), 'touch Personal/datos.txt'],
+    ['Un nombre en la primera línea', () => cnt(E + '/Personal/datos.txt').trim().length > 0, 'echo "Nombre Apellido" > Personal/datos.txt (sirve un nombre inventado)'],
+    ['Segunda línea: que aprendes Linux', () => { const l = cnt(E + '/Personal/datos.txt').trim().split('\n'); return l.length >= 2 && /linux/i.test(l.slice(1).join(' ')); }, 'echo "Estoy aprendiendo Linux" >> Personal/datos.txt'],
+    ['Mostrar el contenido del archivo', () => !!M.flags.catDatos, 'cat Personal/datos.txt'],
+    ['Copiar datos.txt dentro de Copias', () => [E + '/Copias/datos.txt', E + '/Copias/datos_seguridad.txt'].some(k => ex(k) && cnt(k) && cnt(k) === cnt(E + '/Personal/datos.txt')), 'cp Personal/datos.txt Copias/'],
+    ['Renombrar la copia a datos_seguridad.txt', () => ex(E + '/Copias/datos_seguridad.txt') && !ex(E + '/Copias/datos.txt'), 'mv Copias/datos.txt Copias/datos_seguridad.txt'],
+    ['Mostrar todo el árbol', () => !!M.flags.arbol, 'Desde ExamenLinux: ls -R'],
+    ['Consultar usuario y nombre del equipo', () => !!(M.flags.whoami && M.flags.hostname), 'whoami y después hostname']
+  ];
+  el.innerHTML = `<p class="kick">Práctica · Terminal simulada</p><h2>${esc(p.t)}</h2><p>${esc(p.ins)}</p>
+  <div class="rwrap bvw tw"><div><div class="term" id="tm"><div class="tbar"><i></i><i></i><i></i><span id="tt">alumno@equipo: ~</span></div><div class="tout" id="to" aria-live="polite"></div><label class="tin"><span class="tp" id="tp"></span><input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Escribe un comando y pulsa Intro" enterkeyhint="go"></label></div>
+  <div class="tkeys" aria-label="Teclas de ayuda">${['/', '..', '>', '>>', '"', '-l', '~'].map(k => `<button class="chip" data-k="${esc(k)}">${esc(k)}</button>`).join('')}<button class="btn sm pri" id="tgo">Intro ⏎</button></div>
+  <div class="fb" aria-live="polite" id="tfb"></div><div class="tree" id="tree"></div></div>
+  <aside class="rside" id="tside"></aside></div>`;
+  const $$ = s => el.querySelector(s), TO = $$('#to'), TI = $$('#ti');
+  const prompt = () => `<span class="tu">alumno@equipo</span>:<span class="tpth">${esc(short(M.cwd))}</span>$ `;
+  const paint = () => { TO.innerHTML = M.out.join('\n'); $$('#tp').innerHTML = prompt(); $$('#tt').textContent = 'alumno@equipo: ' + short(M.cwd); TO.scrollTop = TO.scrollHeight; tree(); side(); };
+  const tree = () => {
+    const rows = [], walk = (d, pre) => { const ks = kids(d).filter(k => !base(k).startsWith('.')); ks.forEach((k, i) => { const last = i === ks.length - 1; rows.push(`${pre}${last ? '└── ' : '├── '}${M.fs[k].t === 'd' ? `<b class="td">${esc(base(k))}/</b>` : esc(base(k))}${M.cwd === k ? ' <em>← estás aquí</em>' : ''}`); if (M.fs[k].t === 'd') walk(k, pre + (last ? '    ' : '│   ')); }); };
+    walk(HOME, '');
+    $$('#tree').innerHTML = `<p class="kick">Así están tus carpetas ahora</p><pre>~/${M.cwd === HOME ? ' <em>← estás aquí</em>' : ''}\n${rows.join('\n') || '    (vacía)'}</pre>`;
+  };
+  const side = () => {
+    const S2 = $$('#tside');
+    if (modo === 'guiada') {
+      const g = GUIA[M.step];
+      S2.innerHTML = `<p class="kick">Práctica guiada · Paso ${Math.min(M.step + 1, GUIA.length)} de ${GUIA.length}</p>${g ? `<h3>${esc(g[0])}</h3><p>Escribe:</p><p><code class="tcode">${esc(g[1])}</code></p><button class="btn sm" id="tput">Ponerlo en la terminal</button><p><small>Después pulsa Intro.</small></p>` : '<h3>¡Terminada!</h3><p>Has hecho toda la práctica guiada. Ahora prueba el reto, sin ayuda.</p>'}
+        <ol class="todo tsteps">${GUIA.map((s, i) => `<li class="${i < M.step ? 'ok' : ''}${i === M.step ? ' now' : ''}"><b>${i < M.step ? '✓' : i + 1 + '.'} ${esc(s[0])}</b></li>`).join('')}</ol><button class="btn sm ghost" id="trs">Empezar de nuevo</button>`;
+      const b = S2.querySelector('#tput'); if (b) b.onclick = () => { TI.value = g[1]; TI.focus(); };
+    } else {
+      const R = RETO.map(r => [r[0], r[1](), r[2]]), n = R.filter(r => r[1]).length, nx = R.find(r => !r[1]);
+      S2.innerHTML = `<p class="kick">El reto</p><p class="bvn"><b>${n} de ${R.length}</b> conseguidos</p><ul class="todo">${R.map(r => `<li class="${r[1] ? 'ok' : ''}"><b>${r[1] ? '✓' : '○'} ${esc(r[0])}</b></li>`).join('')}</ul>${nx ? `<button class="btn sm" id="thint">Pista</button><p id="thx" hidden><small>Prueba: <code>${esc(nx[2])}</code></small></p>` : '<p><b>¡Reto superado!</b> Lo has hecho todo sin copiar.</p>'}<button class="btn sm ghost" id="trs" style="margin-top:10px">Empezar de nuevo</button>`;
+      const h = S2.querySelector('#thint'); if (h) h.onclick = () => { S2.querySelector('#thx').hidden = false; };
+      if (!nx && !M.flags.done) { M.flags.done = 1; fb($$('#tfb'), 'ok', '<b>¡Reto superado!</b> Has creado la estructura, escrito, copiado, renombrado y consultado el sistema. Ya te mueves por Linux.'); }
+    }
+    let rs = false; S2.querySelector('#trs').onclick = e => { if (!rs) { rs = true; e.target.textContent = '¿Seguro? Pulsa otra vez'; return; } TERM[modo] = null; PR.terminal(el, p); };
+  };
+  const exec = () => {
+    const line = TI.value; TI.value = ''; hi = -1;
+    const echoLine = prompt() + esc(line);
+    const { o, info } = run(line);
+    if (!info.clear) M.out.push(echoLine, ...o);
+    if (line.trim()) M.hist.push(line.trim());
+    if (M.out.length > 400) M.out = M.out.slice(-400);
+    const f = $$('#tfb');
+    if (modo === 'guiada') {
+      const g = GUIA[M.step];
+      if (g && line.trim() && g[3](info)) { M.step++; fb(f, 'ok', `<b>✓ ${esc(g[0])}.</b> ${esc(g[2])}`); }
+      else if (g && line.trim() && !o.some(x => x.includes('class="te"'))) { f.className = 'fb'; f.innerHTML = ''; }
+      else if (o.some(x => x.includes('class="te"'))) fb(f, 'bad', '<b>Linux no lo ha entendido.</b> Lee el mensaje rojo y revisa espacios, mayúsculas y nombres.');
+    } else {
+      if (info.cat === E + '/Personal/datos.txt' && cnt(info.cat).trim().split('\n').length >= 2) M.flags.catDatos = 1;
+      if (M.flags.lsR && (M.flags.lsR === E || M.flags.lsR === HOME) && isd(E + '/Copias') && ex(E + '/Copias/datos_seguridad.txt')) M.flags.arbol = 1;
+      M.flags.lsR = 0;
+      if (o.some(x => x.includes('class="te"'))) fb(f, 'bad', '<b>Linux no lo ha entendido.</b> Lee el mensaje rojo: suele decir qué falta.'); else if (!M.flags.done) { f.className = 'fb'; f.innerHTML = ''; }
+    }
+    paint();
+  };
+  let hi = -1;
+  TI.onkeydown = e => {
+    if (e.key === 'Enter') { e.preventDefault(); exec(); }
+    else if (e.key === 'ArrowUp' && M.hist.length) { e.preventDefault(); hi = hi < 0 ? M.hist.length - 1 : Math.max(0, hi - 1); TI.value = M.hist[hi]; }
+    else if (e.key === 'ArrowDown' && hi >= 0) { e.preventDefault(); hi++; if (hi >= M.hist.length) { hi = -1; TI.value = ''; } else TI.value = M.hist[hi]; }
+  };
+  $$('#tgo').onclick = () => { exec(); TI.focus(); };
+  el.querySelectorAll('.tkeys .chip').forEach(b => b.onclick = () => { const k = b.dataset.k; TI.value += (k === '..' || k === '-l' || k === '>' || k === '>>') && TI.value && !/\s$/.test(TI.value) ? ' ' + k : k; TI.focus(); });
+  $$('#tm').onclick = e => { if (e.target.tagName !== 'INPUT') TI.focus(); };
+  if (!M.out.length) M.out.push('<span class="tt">Bienvenida a la terminal de prácticas. Es de mentira: aquí no se puede romper nada.</span>', '<span class="tt">Escribe un comando y pulsa Intro. Escribe ayuda para ver la lista.</span>', '');
+  paint();
+};
+
+/* ---------- taller de prompts ---------- */
+PR.prompt = (el, p) => {
+  const ING = ['Rol', 'Tarea', 'Contexto', 'Formato', 'Tono y nivel', 'Límites'];
+  const SC = [
+    { h: 'El aviso de citas de Carmen', bad: 'Hazme un aviso.', rows: [
+      [['Eres una peluquera amable que escribe a sus clientas de siempre.', 1, 'El rol le dice desde qué papel escribir.'], ['Eres un abogado experto en contratos.', 0, 'Sonaría frío y legal: no es lo que quiere Carmen.'], ['(Sin rol)', 0, 'Funciona, pero la IA no sabe qué voz poner.']],
+      [['Escribe un aviso para explicar que desde enero las citas se piden por WhatsApp.', 1, 'Tarea concreta: qué hay que escribir y sobre qué.'], ['Escribe algo sobre la peluquería.', 0, 'Demasiado vago: la IA tendría que adivinar el tema.'], ['Haz lo que creas.', 0, 'Así la IA decide por ti, y rara vez acierta.']],
+      [['Mis clientas tienen unos 60 años y algunas usan poco el móvil.', 1, 'Con el contexto adapta el mensaje al público.'], ['Mi clienta María López, con DNI 12345678Z, siempre llega tarde.', 0, 'Nunca pongas nombres ni DNI reales en una IA.'], ['(Sin contexto)', 0, 'La IA no sabrá para quién escribe.']],
+      [['Máximo 5 líneas, para imprimir y poner en el espejo.', 1, 'El formato dice largo y uso.'], ['Como quieras.', 0, 'Te puede salir una página entera.'], ['En formato de contrato con cláusulas.', 0, 'No encaja con un aviso cercano.']],
+      [['Tono cercano y alegre, sin palabras técnicas.', 1, 'Así suena como Carmen.'], ['Muy formal y con palabras técnicas.', 0, 'Alejaría a sus clientas.'], ['(Sin tono)', 0, 'La IA elige uno neutro que puede sonar frío.']],
+      [['Dame dos versiones para elegir.', 1, 'Pedir versiones te da donde escoger.'], ['Inventa también los precios nuevos.', 0, 'La IA se los inventaría: los datos los pones tú.'], ['(Sin límites)', 0, 'Vale, pero perderás la ocasión de afinar.']]
+    ] },
+    { h: 'Repasar el tema del cortafuegos', bad: 'Cortafuegos.', rows: [
+      [['Eres una profesora de informática paciente.', 1, 'Un rol de profesora explica paso a paso.'], ['Eres un hacker experto.', 0, 'No te ayuda a aprender desde cero.'], ['(Sin rol)', 0, 'Puede salir una definición de enciclopedia.']],
+      [['Explícame qué es un cortafuegos y después hazme 3 preguntas de repaso.', 1, 'Pide explicación y práctica: así se aprende.'], ['Cortafuegos.', 0, 'Una palabra suelta no dice qué quieres.'], ['Hazme el examen del curso.', 0, 'Que la IA haga el examen por ti no te enseña nada.']],
+      [['Estoy en un curso de seguridad, tengo 55 años y empiezo de cero.', 1, 'Así ajusta el nivel a ti.'], ['Te pego mi usuario y contraseña del aula virtual.', 0, 'Las contraseñas nunca se escriben en una IA.'], ['(Sin contexto)', 0, 'No sabrá qué nivel usar.']],
+      [['Primero 5 líneas de explicación y luego las preguntas una a una, esperando mi respuesta.', 1, 'Convierte la IA en un repaso interactivo.'], ['Un texto de 10 páginas.', 0, 'Demasiado largo para repasar.'], ['(Sin formato)', 0, 'Puede soltarlo todo de golpe.']],
+      [['Lenguaje sencillo y con un ejemplo de la vida diaria.', 1, 'Los ejemplos ayudan a recordar.'], ['Lenguaje técnico profesional.', 0, 'Para empezar, mejor sencillo.'], ['(Sin tono)', 0, 'Puede usar términos que no conoces.']],
+      [['Si uso una palabra en inglés, explícamela. Máximo 150 palabras.', 1, 'Los límites evitan respuestas eternas.'], ['Sin límite de nada.', 0, 'Saldrá larguísimo.'], ['Responde solo sí o no.', 0, 'Así no aprendes nada.']]
+    ] },
+    { h: 'Reclamar un pedido que no llega', bad: 'Escribe una queja.', rows: [
+      [['Eres un asistente que redacta correos de reclamación educados y firmes.', 1, 'Rol claro: educado pero firme.'], ['Eres un cliente muy enfadado.', 0, 'Un correo agresivo suele funcionar peor.'], ['(Sin rol)', 0, 'Le faltará intención.']],
+      [['Escribe un correo a una tienda online porque mi pedido lleva 15 días de retraso.', 1, 'Dice a quién, por qué y desde cuándo.'], ['Escribe una queja.', 0, '¿A quién? ¿Por qué? La IA no lo sabe.'], ['Busca la dirección de la tienda y mándalo tú.', 0, 'Tú revisas y envías: la IA solo hace el borrador.']],
+      [['El pedido es el número [NÚMERO] y quiero el envío o la devolución del dinero.', 1, 'Usa un hueco y lo rellenas tú al enviarlo.'], ['Mi tarjeta es 4111 1111 1111 1111 y caduca el 08/28, por si quieren cobrar.', 0, 'Nunca escribas datos bancarios en una IA.'], ['(Sin contexto)', 0, 'No sabrá qué pides.']],
+      [['Un correo con asunto, saludo, tres párrafos cortos y despedida.', 1, 'Así queda listo para usar.'], ['Una poesía.', 0, 'Divertido, pero no sirve.'], ['(Sin formato)', 0, 'Puede faltar el asunto.']],
+      [['Tono educado y firme, sin amenazas.', 1, 'Así es más fácil que te hagan caso.'], ['Con insultos para que se asusten.', 0, 'Te quita la razón.'], ['(Sin tono)', 0, 'Puede quedar demasiado blando.']],
+      [['Menos de 150 palabras y no inventes leyes ni artículos.', 1, 'Evitas que la IA invente referencias legales.'], ['Cita muchas leyes aunque no sepas si existen.', 0, 'La IA las inventaría: sería una alucinación.'], ['(Sin límites)', 0, 'Puede alargarse o inventar.']]
+    ] }
+  ];
+  let s = 0, r = 0, pick = [];
+  const show = () => {
+    if (s >= SC.length) return libre();
+    const c = SC[s];
+    const built = pick.filter(Boolean).filter(t => !t.startsWith('(Sin')).join(' ');
+    el.innerHTML = `<p class="kick">Taller de la receta · Prompt ${s + 1} de ${SC.length}</p><h2>${esc(c.h)}</h2>
+      <div class="pmt"><div><span class="pbad">Prompt flojo</span><p class="pq">«${esc(c.bad)}»</p></div></div>
+      <ol class="ing">${ING.map((g, k) => `<li class="${k < r ? 'ok' : k === r ? 'now' : ''}"><b>${k + 1}. ${g}</b>${k < r ? `<span>${esc(pick[k])}</span>` : ''}</li>`).join('')}</ol>
+      ${r < ING.length ? `<p><b>Elige el ingrediente ${r + 1}: ${ING[r]}</b></p><div class="opts">${shuffle(c.rows[r].map((o, k) => k)).map(k => `<button class="opt" data-k="${k}">${esc(c.rows[r][k][0])}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>` : ''}
+      <div class="pmt good"><div><span class="pgood">Tu prompt</span><p class="pq" id="pq">${built ? esc(built) : '<i>Se irá escribiendo aquí…</i>'}</p></div></div>
+      ${r >= ING.length ? `<div class="fb ok"><b>¡Prompt cocinado!</b> Compáralo con el flojo: ahora la IA no tiene que adivinar nada. Cópialo y pruébalo en la IA que uses.</div><div class="acts"><button class="btn" id="cpy">Copiar el prompt</button><button class="btn pri" id="nx">${s + 1 < SC.length ? 'Siguiente prompt' : 'Ahora escribe el tuyo'}</button></div>` : ''}`;
+    el.querySelectorAll('.opts .opt').forEach(b => b.onclick = () => {
+      const o = c.rows[r][+b.dataset.k], f = el.querySelector('.fb');
+      if (o[1]) { pick[r] = o[0]; r++; show(); const f2 = el.querySelector('.opts') ? el.querySelector('.fb') : null; if (f2) fb(f2, 'ok', '<b>¡Bien!</b> ' + esc(o[2])); return; }
+      b.disabled = true; b.classList.add('bad'); fb(f, 'bad', '<b>Mejor otro.</b> ' + esc(o[2]));
+    });
+    const cp = el.querySelector('#cpy'); if (cp) cp.onclick = () => { try { navigator.clipboard.writeText(built).catch(() => {}); } catch (e) {} cp.textContent = 'Copiado ✓'; };
+    const nx = el.querySelector('#nx'); if (nx) nx.onclick = () => { s++; r = 0; pick = []; show(); };
+  };
+  const libre = () => {
+    el.innerHTML = `<p class="kick">Taller de la receta · Tu turno</p><h2>Escribe tu propio prompt</h2><p>Piensa en algo que te sirva de verdad: un correo, un repaso del curso, una lista… Escríbelo aquí y mira qué ingredientes lleva. No se envía a ningún sitio.</p>
+      <label class="lbl" for="pp">Tu prompt</label><textarea id="pp" class="inp pta" rows="5" placeholder="Eres… Escribe… Para… En formato… Con tono… Máximo…"></textarea>
+      <ul class="checks" id="pc"></ul><div class="fb" aria-live="polite" id="pf"></div><div class="acts"><button class="btn" id="cpy">Copiar el prompt</button><button class="btn ghost" id="rep">Repetir el taller</button></div>`;
+    const ta = el.querySelector('#pp');
+    const T2 = [[/\b(eres|actúa como|act[uú]a como|hazte pasar|como (un|una) (experto|experta|profesor|profesora))/i, 'Rol: «Eres…», «Actúa como…»'], [/\b(escribe|redacta|explica|explícame|resume|haz|hazme|traduce|crea|dame|corrige|ayúdame|prepara|genera)/i, 'Tarea: un verbo claro (escribe, explica, resume…)'], [/\b(para|porque|tengo|soy|estoy|mis|mi )/i, 'Contexto: para quién o por qué'], [/\b(lista|tabla|puntos|pasos|párrafo|parrafo|líneas|lineas|palabras|correo|versiones|esquema|preguntas)/i, 'Formato: lista, tabla, pasos, líneas…'], [/\b(tono|sencill|amable|formal|cercan|claro|ejemplo|nivel|sin palabras técnicas|fácil)/i, 'Tono y nivel: sencillo, amable, formal…'], [/\b(máximo|maximo|como mucho|no (uses|inventes|incluyas|pongas)|sin |solo|menos de)/i, 'Límites: máximo, no inventes, sin…']];
+    const RISK = [[/\b\d{8}[A-HJ-NP-TV-Z]\b/i, 'Parece un DNI.'], [/\b(?:\d[ -]?){13,19}\b/, 'Parece un número de tarjeta o cuenta.'], [/[\w.+-]+@[\w-]+\.[\w.]+/, 'Hay un correo electrónico.'], [/\b[6789]\d{2}[ ]?\d{3}[ ]?\d{3}\b/, 'Parece un teléfono.'], [/contrase(ñ|n)a\s*(es|:)/i, 'Parece que hay una contraseña.'], [/\bES\d{2}[ ]?\d{4}/i, 'Parece un IBAN.']];
+    const upd = () => {
+      const v = ta.value, C = T2.map(t => [t[0].test(v), t[1]]), n = C.filter(c => c[0]).length, risk = RISK.filter(x => x[0].test(v)).map(x => x[1]);
+      el.querySelector('#pc').innerHTML = v ? C.map(c => `<li class="${c[0] ? 'y' : ''}">${esc(c[1])}</li>`).join('') : '';
+      const f = el.querySelector('#pf');
+      if (!v) { f.className = 'fb'; f.innerHTML = ''; }
+      else if (risk.length) fb(f, 'bad', `<b>¡Cuidado con los datos!</b> ${esc(risk.join(' '))} No pegues datos personales en una IA: cámbialos por otros inventados o por un hueco como [NOMBRE].`);
+      else fb(f, n >= 5 ? 'ok' : 'info', n >= 5 ? `<b>¡Receta completa!</b> Tu prompt tiene ${n} de 6 ingredientes. Pruébalo y mejora la respuesta conversando.` : `Llevas <b>${n} de 6</b> ingredientes. Añade los que faltan en gris.`);
+    };
+    ta.oninput = upd;
+    el.querySelector('#cpy').onclick = e => { try { navigator.clipboard.writeText(ta.value).catch(() => {}); } catch (x) {} e.target.textContent = 'Copiado ✓'; };
+    el.querySelector('#rep').onclick = () => { s = 0; r = 0; pick = []; show(); };
+  };
+  show();
+};
+
+/* ---------- casos prácticos ---------- */
+const C = window.CASOS || [];
+const tbl = t => `<div class="scroll"><table class="ctab"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function casosList() {
+  app.innerHTML = `<section class="band cardsv"><div class="wrap"><h1>Casos prácticos</h1><p class="lead">Las prácticas del profesor convertidas en casos guiados. Cada uno presenta una empresa ficticia y te lleva paso a paso, con la corrección al momento.</p>
+  <div class="clist">${C.map(c => `<a class="ccard u${c.ud}x${S.cdone[c.id] ? ' done' : ''}" href="#caso-${c.id}"><span class="badge">${ico(c.ic)}</span><span class="cx"><small>Práctica ${esc(c.ref)}${S.cdone[c.id] ? ' · Terminado' : ''}</small><b>${esc(c.t)}</b><span>${esc(c.sub)}</span></span></a>`).join('')}</div></div></section>`;
+}
+let CL = null;
+const LAB2 = { i: 'El caso', p: 'Práctica', fin: 'Solución' };
+function caso(c) {
+  const steps = [{ k: 'i' }, ...c.pasos.map(p => ({ k: 'p', p })), { k: 'fin' }];
+  let i = S.cpos[c.id] || 0; if (i >= steps.length - 1) i = 0;
+  CL = { c, steps, i };
+  app.innerHTML = `<section class="band lesson u${c.ud}x"><div class="wrap">
+    <a class="back" href="#casos">← Todos los casos</a>
+    <header class="lh"><span class="badge">${ico(c.ic)}</span><div><p class="kick">Caso práctico ${c.id} · Práctica ${esc(c.ref)}</p><h1>${esc(c.t)}</h1></div></header>
+    <div id="steps"></div><article class="stage" id="stage" tabindex="-1" aria-live="polite"></article>
+    <nav class="pager" aria-label="Pasos"><button class="btn" id="prev">← Anterior</button><button class="btn pri" id="next">Siguiente →</button></nav>
+  </div></section>`;
+  $('#prev').onclick = () => cgo(-1); $('#next').onclick = () => cgo(1);
+  cdraw();
+}
+function cgo(d) {
+  const n = CL.i + d; if (n < 0 || n >= CL.steps.length) return;
+  CL.i = n; S.cpos[CL.c.id] = n; save(); cdraw();
+  const st = $('#steps'); if (st.getBoundingClientRect().top < 0) st.scrollIntoView({ block: 'start' });
+  $('#stage').focus({ preventScroll: true });
+}
+function cdraw() {
+  const { c, steps, i } = CL, st = steps[i], kk = { i: 't', p: 'p', fin: 'fin' };
+  $('#steps').innerHTML = `<p class="sl">Paso ${i + 1} de ${steps.length} · <b>${LAB2[st.k]}</b></p><div class="seg">${steps.map((s, j) => `<button class="sg k${kk[s.k]}${j < i ? ' past' : ''}${j === i ? ' now' : ''}" data-j="${j}" aria-label="Ir al paso ${j + 1}: ${LAB2[s.k]}"></button>`).join('')}</div>`;
+  $('#steps').querySelectorAll('.sg').forEach(b => b.onclick = () => { CL.i = +b.dataset.j; S.cpos[c.id] = CL.i; save(); cdraw(); });
+  const el = $('#stage'), I = c.intro;
+  if (st.k === 'i') {
+    el.innerHTML = `<p class="kick">El caso</p><h2>${esc(I.h)}</h2>${I.p.map(x => `<p>${esc(x)}</p>`).join('')}${I.tabla ? tbl(I.tabla) : ''}${I.lista ? `<h3 style="margin-top:1rem">${esc(I.lh || '')}</h3><ol class="clst">${I.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${I.nota ? `<p><small>${esc(I.nota)}</small></p>` : ''}`;
+  } else if (st.k === 'p') {
+    (PR[st.p.type] || PR.clas)(el, st.p);
+  } else {
+    S.cdone[c.id] = 1; save();
+    const nx = C.find(x => x.id === c.id + 1);
+    el.innerHTML = `<p class="kick">Caso terminado</p><h2>¡Muy bien! Has completado el caso</h2>${c.sol ? `<h3>${esc(c.sol.h)}</h3>${tbl(c.sol)}` : ''}${c.nota ? `<p><small>${esc(c.nota)}</small></p>` : ''}${c.debate ? `<div class="ej"><div><b>Para comentar en clase</b><ul>${c.debate.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></div>` : ''}<div class="acts">${nx ? `<a class="btn pri" href="#caso-${nx.id}">Siguiente caso: ${esc(nx.t)}</a>` : ''}<a class="btn" href="#casos">Ver todos los casos</a></div>`;
+  }
+  $('#prev').disabled = i === 0;
+  $('#next').hidden = i === steps.length - 1;
+  $('#next').textContent = i === steps.length - 2 ? 'Ver la solución →' : 'Siguiente →';
+}
+
+/* ---------- navegación ---------- */
+let view = '';
+function route() {
+  stopSpeak();
+  const h = location.hash.slice(1) || 'inicio';
+  view = 'inicio';
+  if (/^tema-\d+$/.test(h)) { const t = T.find(x => x.id === +h.slice(5)); if (t) { view = 'tema'; lesson(t); } else home(); }
+  else if (h === 'tarjetas') { view = 'tarjetas'; cardsView(); }
+  else if (h === 'examen') { view = 'examen'; exam(); }
+  else if (h === 'casos') { view = 'casos'; casosList(); }
+  else if (/^caso-\d+$/.test(h)) { const c = C.find(x => x.id === +h.slice(5)); if (c) { view = 'caso'; caso(c); } else { view = 'casos'; casosList(); } }
+  else home();
+  document.querySelectorAll('.nav a').forEach(a => { if (a.dataset.v === (view === 'tema' ? 'inicio' : view === 'caso' ? 'casos' : view)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  const f = view === 'tema' && L ? go : view === 'caso' && CL ? cgo : null; if (!f) return;
+  if (e.key === 'ArrowRight') f(1); else if (e.key === 'ArrowLeft') f(-1);
+});
+const wipe = $('#wipe'); let armed = false;
+wipe.onclick = () => {
+  if (!armed) { armed = true; wipe.textContent = '¿Seguro? Toca otra vez para borrar'; setTimeout(() => { armed = false; wipe.textContent = 'Borrar mi progreso'; }, 5000); return; }
+  const size = S.size; S = { done: {}, box: {}, best: null, size, pos: {}, cpos: {}, cdone: {} }; save(); armed = false; wipe.textContent = 'Progreso borrado'; route();
+};
+route();
+}
+</script>
+</body>
+</html>
