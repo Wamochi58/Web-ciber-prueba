@@ -493,6 +493,71 @@ input[type=range]{width:100%;max-width:28rem;height:44px;accent-color:var(--u1)}
 .ing li b{display:block;font-size:.88rem}.ing li span{display:block;font-size:.8rem;color:var(--mut);font-weight:600;line-height:1.35}
 .ing li.ok{border-color:var(--u2)}.ing li.ok b{color:var(--ok)}.ing li.now{border-color:var(--u4);background:color-mix(in srgb,var(--u4) 8%,var(--card))}
 .pta{max-width:none;min-height:8rem;resize:vertical;line-height:1.5}
+/* ---- taller de entrega (casos de la Unidad 3) ---- */
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--u1);text-decoration:underline;cursor:pointer;text-align:left}
+.fdots{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0 1rem}
+.fdot{min-width:3rem;min-height:3rem;padding:0 .9rem;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:900 1rem Nunito,sans-serif;cursor:pointer}
+.fdot.s1{border-color:var(--sunk);background:var(--sun)}
+.fdot.s2{border-color:var(--ok);background:var(--okb);color:var(--ok)}
+.fdot.on{outline:4px solid var(--u5);outline-offset:2px}
+.fdot.fin{font-size:.9rem}
+.fq{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:clamp(16px,3vw,26px)}
+.fq h3{margin-top:.2rem}
+.fid{margin:.4rem 0 0;padding-left:1.2rem}
+.fid li{margin:.2rem 0}
+.fta{max-width:none;width:100%;min-height:5.5rem;line-height:1.5;resize:vertical}
+.etx{min-height:14rem}
+.ereq{background:color-mix(in srgb,var(--u5) 12%,var(--card));border-left:6px solid var(--u5);border-radius:14px;padding:10px 16px;max-width:none}
+.esug{margin:.6rem 0 1rem}
+.esug .chip:disabled{opacity:.45;cursor:default}
+.erows{display:grid;gap:14px}
+.erow{background:var(--soft);border-radius:22px;padding:12px 16px 16px}
+.erh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:.2rem}
+.erow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:0 16px}
+.erow .erh,.erow .wide{grid-column:1/-1}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:0 16px}
+.egrid .wide{grid-column:1/-1}
+.ef .inp{max-width:none}
+.ef .nb{flex-wrap:wrap}
+.eout{display:inline-flex;align-items:center;min-height:3rem;padding:0 1rem;border-radius:18px;background:var(--card);font-weight:900;border:2px dashed var(--line)}
+.elist{padding-left:1.6rem;display:grid;gap:8px}
+.elist li{display:flex;gap:8px;align-items:center}
+.elist .inp{max-width:none;flex:1}
+.ewc{font-weight:800;color:var(--mut);margin:.4rem 0}
+.econd{padding-left:1.2rem;font-size:.9rem}
+.econd li{margin:.3rem 0}
+.esecs{padding-left:1.4rem}
+.esecs li{margin:.35rem 0}
+.egr td,.egr th{vertical-align:middle}
+.egr .inp{min-width:9rem;font-size:.9rem;padding:.3rem .6rem;min-height:2.6rem}
+.esel.v0{background:var(--badb)}
+.esel.v1{background:var(--sun)}
+.esel.v2{background:var(--okb)}
+.esel.v3{background:color-mix(in srgb,var(--u1) 18%,var(--card))}
+.eself{text-align:center;color:var(--mut)}
+.ediag{background:var(--soft);border-radius:22px;padding:10px;overflow-x:auto}
+.esvg{width:100%;height:auto;min-width:440px;display:block}
+.ew{grid-template-columns:minmax(0,1fr) minmax(0,16rem)}
+.ew .rside{font-size:.9rem}
+.stage .kick{overflow-wrap:anywhere}
+.ew.ewd{grid-template-columns:minmax(0,1fr)}
+.ewd .rside{position:static}
+.et1{font:900 15px Nunito,sans-serif;fill:var(--ink)}
+.et2{font:700 13px Nunito,sans-serif;fill:var(--mut)}
+.et3{font:700 12px Nunito,sans-serif;fill:var(--u5)}
+.edoc{background:#fff;color:#1d2433;border-radius:18px;box-shadow:var(--sh);padding:clamp(16px,4vw,40px);margin-top:1rem;font-size:.92rem}
+.edoc h1{font-size:1.6rem}
+.edoc h2{font-size:1.2rem;margin-top:1.4em;color:#0b7c86}
+.edoc .kick{color:#5a6171}
+.edoc .ctab{width:100%}
+.edoc .ctab th{background:#eef6f7;color:#1d2433}
+.edoc .ctab td,.edoc .ctab th{border-bottom:1px solid #e2e2e2;padding:6px 8px;text-align:left}
+.edh{border-bottom:3px solid #0b7c86;margin-bottom:1rem}
+.eds{white-space:pre-wrap}
+.fnav{justify-content:space-between;margin-top:1rem}
+#pdoc{display:none}
+@media(max-width:760px){.ew{grid-template-columns:minmax(0,1fr)}.ew .rside{order:1}}
+@media print{body.pdoc>*:not(#pdoc){display:none!important}body.pdoc #pdoc{display:block;color:#000;background:#fff}body.pdoc{background:#fff}#pdoc .ctab{width:100%;border-collapse:collapse}#pdoc .ctab td,#pdoc .ctab th{border:1px solid #999;padding:4px 6px;text-align:left}#pdoc h2{break-after:avoid}#pdoc tr{break-inside:avoid}}
 </style>
 
 </head>
@@ -2298,6 +2363,206 @@ PR.prompt = (el, p) => {
   show();
 };
 
+/* ---------- taller de entrega ---------- */
+window.EH = { esc: s => esc(s), miniMx: (a, b) => miniMx(a, b) };
+/* ---------- taller de entrega (UD3: el documento que pide cada práctica) ---------- */
+const EKEY = 'seg-facil-entregas';
+const eload = () => { try { return JSON.parse(localStorage.getItem(EKEY) || '{}'); } catch (e) { return {}; } };
+const esave = o => { try { localStorage.setItem(EKEY, JSON.stringify(o)); } catch (e) {} };
+const wcount = s => (String(s || '').trim().match(/\S+/g) || []).length;
+const enorm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const eCopy = (txt, box) => { const ok = () => fb(box, 'ok', '<b>Copiado.</b> Pégalo con Ctrl + V en un documento o un correo.'); const ko = () => fb(box, 'bad', 'No se ha podido copiar. Usa «Descargar».'); try { navigator.clipboard.writeText(txt).then(ok, ko); } catch (e) { ko(); } };
+const eDown = (name, txt, type) => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: (type || 'text/plain') + ';charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return true; } catch (e) { return false; } };
+const RLV = r => r <= 4 ? 'Bajo' : r <= 9 ? 'Moderado' : r <= 16 ? 'Alto' : 'Muy alto';
+const ePD = t => { const s = String(t || ''); if (/\b\d{8}\s?[a-z]\b/i.test(s)) return 'un DNI'; if (/\b[6789]\d{2}\s?\d{3}\s?\d{3}\b/.test(s)) return 'un teléfono'; const m = s.match(/[\w.+-]+@[\w-]+\.[\w.]+/g); if (m && m.some(x => !/ejemplo|example|\.test$/i.test(x))) return 'un correo'; return ''; };
+PR.entrega = (el, p) => {
+  const ALL = eload(), today = new Date().toISOString().slice(0, 10);
+  const D = ALL[p.key] || (ALL[p.key] = { meta: { autor: '', fecha: today, version: '1.0' }, s: {} });
+  const SEC = p.sec, N = SEC.length, sec = k => SEC.find(s => s.id === k);
+  SEC.forEach(s => {
+    if (D.s[s.id] != null) return;
+    if (s.tipo === 'texto') D.s[s.id] = '';
+    else if (s.tipo === 'rejilla') D.s[s.id] = {};
+    else if (s.tipo === 'lista') D.s[s.id] = [];
+    else if (s.tipo === 'tabla') D.s[s.id] = s.fixed ? s.fixed.map(f => { const r = {}; s.cols.forEach((c, j) => { r[c.k] = f[j] || ''; }); return r; }) : [];
+  });
+  let cur = Math.min(D.cur || 0, N + 1), delArm = -1;
+  const save = () => { D.cur = cur; esave(ALL); };
+  const rowsOf = k => D.s[k] || [];
+  const vals = (k, col) => [...new Set(rowsOf(k).map(r => (r[col] || '').trim()).filter(Boolean))];
+  const opts = c => (c.ref ? c.ref.split('|').flatMap(rf => { const [a, b] = rf.split(':'); return vals(a, b); }) : []).concat(c.o || []);
+  const req = c => c.t !== 'calc' && c.t !== 'fix' && !c.opt;
+  const API = { rows: rowsOf, D, vals, sec };
+  const calc = (c, r) => { try { return c.f(r, API) || '—'; } catch (e) { return '—'; } };
+  const rowIssues = (s, r) => s.cols.filter(req).map(c => { const v = String(r[c.k] || '').trim(); if (!v) return `falta «${c.h}»`; if (c.w && wcount(v) < c.w) return `«${c.h}» es muy corto (escribe al menos ${c.w} palabras)`; return ''; }).filter(Boolean);
+  const labelsOf = x => Array.isArray(x) ? x : x ? (() => { const [a, b] = x.split(':'); return vals(a, b); })() : [];
+  const st = s => {
+    const v = D.s[s.id], m = []; let ok = false, n = 0, pd = '';
+    if (s.tipo === 'tabla') {
+      v.forEach((r, i) => { const is = rowIssues(s, r); if (!is.length) n++; else if (Object.values(r).some(x => String(x).trim()) || s.fixed) m.push(`${s.rowName || 'Fila'} ${i + 1}: ${is.join(', ')}.`); pd = pd || Object.values(r).map(ePD).find(Boolean) || ''; });
+      if (n < (s.min || 1)) m.unshift(`Llevas ${n} de ${s.min || 1} ${s.unidad || 'filas completas'}.`);
+    } else if (s.tipo === 'lista') {
+      n = v.filter(x => String(x).trim()).length; pd = v.map(ePD).find(Boolean) || '';
+      if (n < (s.min || 1)) m.push(`Llevas ${n} de ${s.min} ${s.unidad || 'puntos'}.`);
+    } else if (s.tipo === 'texto') {
+      n = wcount(v); pd = ePD(v);
+      if (s.min && n < s.min) m.push(`Llevas ${n} palabras. Se piden ${s.max ? `entre ${s.min} y ${s.max}` : `al menos ${s.min}`}.`);
+      if (s.max && n > s.max) m.push(`Llevas ${n} palabras: te pasas del máximo (${s.max}). Resume un poco.`);
+      const miss = (s.ideas || []).filter(d => !new RegExp(d[1], 'i').test(enorm(v))).map(d => d[0]);
+      if (miss.length) m.push('Falta hablar de: ' + miss.join('; ') + '.');
+    } else if (s.tipo === 'rejilla') {
+      const R = labelsOf(s.rows), Cc = labelsOf(s.cols); let miss = 0;
+      R.forEach(a => Cc.forEach(b => { if (s.diag && a === b) return; if (!v[a + '|' + b]) miss++; }));
+      if (R.length < (s.minR || 1)) m.push(s.vacio || 'Primero rellena el apartado del que salen las filas.');
+      else if (miss) m.push(`Quedan ${miss} casillas por elegir.`);
+    } else if (s.tipo === 'diagrama') {
+      n = rowsOf(s.from).filter(r => (r[s.nk] || '').trim()).length;
+      if (n < (s.min || 1)) m.push(`Añade al menos ${s.min} zonas en el apartado «${sec(s.from).h}» y el dibujo se hará solo.`);
+    }
+    if (pd) m.push(`Parece que has escrito ${pd} de verdad. Usa solo datos inventados.`);
+    if (s.check && !m.length) { try { m.push(...(s.check(v, API) || [])); } catch (e) {} }
+    ok = !m.length;
+    return { ok, m, n };
+  };
+  const metaOk = () => !!(D.meta.autor || '').trim();
+  const dotCls = j => j === 0 ? (metaOk() ? 's2' : '') : j <= N ? (st(SEC[j - 1]).ok ? 's2' : (() => { const v = D.s[SEC[j - 1].id]; return (Array.isArray(v) ? v.some(x => typeof x === 'string' ? x.trim() : Object.values(x).some(y => String(y).trim())) : typeof v === 'string' ? v.trim() : Object.keys(v || {}).length) ? 's1' : ''; })()) : '';
+  const dots = () => `<div class="fdots" role="group" aria-label="Apartados">${[0, ...SEC.map((_, j) => j + 1), N + 1].map(j => `<button class="fdot ${dotCls(j)}${j === cur ? ' on' : ''}${j === 0 || j === N + 1 ? ' fin' : ''}" data-j="${j}">${j === 0 ? 'Portada' : j === N + 1 ? 'Mi documento' : j}</button>`).join('')}</div>`;
+  const side = () => {
+    const allOk = SEC.every(s => st(s).ok) && metaOk();
+    return `<p class="kick">Lista de comprobación del profe</p><ul class="todo">${p.chk.map(c => { const ok = c[1].every(k => k === 'meta' ? metaOk() : st(sec(k)).ok); return `<li class="${ok ? 'ok' : ''}"><b>${ok ? '✓' : '○'} ${esc(c[0])}</b></li>`; }).join('')}</ul>
+      ${allOk ? '<p><b>¡Todo listo para entregar!</b></p>' : ''}<p class="kick" style="margin-top:1rem">Condiciones del enunciado</p><ul class="econd">${p.cond.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><small>Entrega: <b>${esc(p.archivo)}</b></small></p>`;
+  };
+  const frame = inner => {
+    el.innerHTML = `<p class="kick">Tu entrega · ${esc(p.archivo)}</p><h2>${esc(p.t)}</h2>${dots()}<div class="rwrap ew${cur === N + 1 ? ' ewd' : ''}"><div id="emain">${inner}</div><aside class="rside" id="eside">${side()}</aside></div>`;
+    el.querySelectorAll('.fdots .fdot').forEach(b => b.onclick = () => { cur = +b.dataset.j; delArm = -1; draw(); });
+  };
+  const refresh = () => {
+    const s = SEC[cur - 1];
+    const ds = el.querySelectorAll('.fdots .fdot'); ds.forEach((b, j) => { b.className = `fdot ${dotCls(j)}${j === cur ? ' on' : ''}${j === 0 || j === N + 1 ? ' fin' : ''}`; });
+    el.querySelector('#eside').innerHTML = side();
+    if (!s) return;
+    const S = st(s), box = el.querySelector('#est');
+    if (box) fb(box, S.ok ? 'ok' : 'bad', S.ok ? '<b>✓ Este apartado cumple lo que pide el profe.</b>' : `<b>Para terminar este apartado:</b><ul class="fid">${S.m.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join('')}${S.m.length > 6 ? `<li>…y ${S.m.length - 6} más.</li>` : ''}</ul>`);
+    const ex = el.querySelector('#eex'); if (ex && s.extra) ex.innerHTML = s.extra(D.s[s.id], API);
+    if (s.tipo === 'texto') { const v = D.s[s.id] || ''; const n = wcount(v); el.querySelector('#ewc').textContent = `${n} palabras${s.min ? ` · se piden ${s.max ? s.min + '-' + s.max : 'al menos ' + s.min}` : ''}`; const il = el.querySelector('#eid'); if (il) il.innerHTML = (s.ideas || []).map(d => { const y = new RegExp(d[1], 'i').test(enorm(v)); return `<li class="${y ? 'y' : ''}">${y ? '✓' : '○'} ${esc(d[0])}</li>`; }).join(''); }
+    if (s.tipo === 'tabla') el.querySelectorAll('.erow').forEach(card => { const r = D.s[s.id][+card.dataset.r]; if (!r) return; s.cols.filter(c => c.t === 'calc').forEach(c => { const o = card.querySelector(`output[data-k="${c.k}"]`); if (o) o.textContent = calc(c, r); }); });
+  };
+  const field = (s, c, r, i) => {
+    const v = r[c.k] == null ? '' : String(r[c.k]), id = `e-${s.id}-${i}-${c.k}`, lab = `<label class="lbl" for="${id}">${esc(c.h)}${c.opt ? ' <small>(opcional)</small>' : ''}</label>`;
+    if (c.t === 'fix') return `<div class="ef wide"><span class="lbl">${esc(c.h)}</span><b>${esc(v)}</b></div>`;
+    if (c.t === 'calc') return `<div class="ef"><span class="lbl">${esc(c.h)}</span><output class="eout" data-k="${c.k}">${esc(calc(c, r))}</output></div>`;
+    if (c.t === 'n15') return `<div class="ef"><span class="lbl" id="${id}">${esc(c.h)}</span><div class="nb" role="group" aria-labelledby="${id}">${[1, 2, 3, 4, 5].map(n => `<button class="n${+v === n ? ' on' : ''}" data-r="${i}" data-k="${c.k}" data-v="${n}" aria-pressed="${+v === n}">${n}</button>`).join('')}</div></div>`;
+    if (c.t === 'sel') { const O = opts(c); return `<div class="ef${c.wide ? ' wide' : ''}">${lab}<select id="${id}" class="inp" data-r="${i}" data-k="${c.k}"><option value="">Elige…</option>${O.concat(v && !O.includes(v) ? [v] : []).map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>${c.ref && !O.length ? `<small>Primero rellena «${esc(sec(c.ref.split(':')[0]).h)}».</small>` : ''}</div>`; }
+    if (c.t === 'fecha') return `<div class="ef">${lab}<input id="${id}" type="date" class="inp" data-r="${i}" data-k="${c.k}" value="${esc(v)}"></div>`;
+    if (c.t === 'area') return `<div class="ef wide">${lab}<textarea id="${id}" class="inp fta" rows="2" data-r="${i}" data-k="${c.k}" placeholder="${esc(c.ph || '')}">${esc(v)}</textarea></div>`;
+    return `<div class="ef${c.wide ? ' wide' : ''}">${lab}<input id="${id}" class="inp" data-r="${i}" data-k="${c.k}" value="${esc(v)}" placeholder="${esc(c.ph || '')}" autocomplete="off"></div>`;
+  };
+  const sugUsed = (s, g) => { const k = s.cols.find(c => c.t !== 'calc').k; return D.s[s.id].some(r => r[k] === g[k]); };
+  const editor = s => {
+    const v = D.s[s.id];
+    if (s.tipo === 'tabla') return `${s.sug ? `<div class="esug"><p class="kick">Ideas para empezar · pulsa para añadir una fila${s.sugNota ? ' · ' + esc(s.sugNota) : ''}</p><div class="chips">${s.sug.map((g, j) => `<button class="chip esg" data-j="${j}"${sugUsed(s, g) ? ' disabled' : ''}>+ ${esc(g[s.cols.find(c => c.t !== 'calc').k])}</button>`).join('')}</div></div>` : ''}
+      <div class="erows">${v.map((r, i) => `<div class="erow" data-r="${i}"><div class="erh"><b>${esc(s.rowName || 'Fila')} ${i + 1}</b>${s.fixed ? '' : `<button class="btn sm ghost edel" data-r="${i}">${delArm === i ? '¿Seguro? Pulsa otra vez' : 'Quitar'}</button>`}</div><div class="egrid">${s.cols.map(c => field(s, c, r, i)).join('')}</div></div>`).join('') || `<p class="bvempty">Todavía no hay filas. ${s.sug ? 'Pulsa una idea de arriba o' : 'Pulsa'} «+ Añadir fila».</p>`}</div>
+      ${s.fixed ? '' : `<div class="acts"><button class="btn" id="eadd">+ Añadir fila</button></div>`}`;
+    if (s.tipo === 'lista') return `${s.sug ? `<div class="esug"><p class="kick">Ideas para empezar · pulsa para añadir</p><div class="chips">${s.sug.map((g, j) => `<button class="chip esg" data-j="${j}"${v.includes(g) ? ' disabled' : ''}>+ ${esc(g)}</button>`).join('')}</div></div>` : ''}
+      <ol class="elist">${v.map((x, i) => `<li><input class="inp" data-i="${i}" value="${esc(x)}" aria-label="Punto ${i + 1}" placeholder="${esc(s.ph || '')}"><button class="btn sm ghost edel" data-r="${i}">${delArm === i ? '¿Seguro?' : 'Quitar'}</button></li>`).join('')}</ol><div class="acts"><button class="btn" id="eadd">+ Añadir un punto</button></div>`;
+    if (s.tipo === 'texto') return `${s.guia ? `<div class="ej"><div><b>Qué debe contar</b><ul>${s.guia.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div></div>` : ''}<label class="lbl" for="etx">Tu texto</label><textarea id="etx" class="inp fta etx" rows="9" placeholder="${esc(s.ph || 'Escribe aquí con tus palabras.')}">${esc(v)}</textarea><p class="ewc" id="ewc"></p>${s.ideas ? `<p class="kick">Ideas que tiene que incluir</p><ul class="fid" id="eid"></ul>` : ''}${s.ejemplo ? `<div class="acts"><button class="btn sm ghost" id="eeg">Ver un ejemplo para inspirarte</button></div><p id="eegx" hidden><small>${esc(s.ejemplo)}</small></p>` : ''}`;
+    if (s.tipo === 'rejilla') {
+      const R = labelsOf(s.rows), Cc = labelsOf(s.cols);
+      if (R.length < (s.minR || 1)) return `<p class="bvempty">${esc(s.vacio || 'Primero rellena el apartado del que salen las filas.')}</p>`;
+      return `${s.leyenda ? `<p><small>${esc(s.leyenda)}</small></p>` : ''}<div class="scroll"><table class="ctab egr"><thead><tr><th>${esc(s.esq || '')}</th>${Cc.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.map(a => `<tr><th>${esc(a)}</th>${Cc.map(b => { if (s.diag && a === b) return '<td class="eself">—</td>'; const k = a + '|' + b, x = v[k] || ''; return `<td><select class="inp esel v${s.o.indexOf(x)}" data-g="${esc(k)}" aria-label="${esc(a)} → ${esc(b)}"><option value="">Elige…</option>${s.o.map(o => `<option${o === x ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+    if (s.tipo === 'diagrama') return `<div class="ediag">${diag(s)}</div><div class="acts"><button class="btn" data-goto="${esc(s.from)}">Editar las zonas</button></div>`;
+    return '';
+  };
+  const diag = s => {
+    const Z = rowsOf(s.from).filter(r => (r[s.nk] || '').trim()), W = 760, H = 470, cx = W / 2, fy = 170, n = Z.length;
+    if (!n) return '<p class="bvempty">Todavía no hay zonas.</p>';
+    const col = z => { const t = enorm(z); return /invit|iot|camar|sensor|alumn/.test(t) ? '#f2b600' : /dmz|public|web/.test(t) ? 'var(--co)' : /gestion|admin/.test(t) ? 'var(--u3)' : /servid/.test(t) ? 'var(--u2)' : 'var(--u5)'; };
+    const bw = Math.min(170, (W - 40) / Math.min(n, 4) - 14), rowsN = Math.ceil(n / 4);
+    const pos = Z.map((z, i) => { const r = Math.floor(i / 4), inRow = Math.min(4, n - r * 4), j = i % 4; return [40 + (W - 80) * (j + .5) / inRow, 290 + r * 92]; });
+    const hh = Math.max(H, 290 + rowsN * 92 + 10);
+    return `<svg viewBox="0 0 ${W} ${hh}" role="img" aria-label="Diagrama de red: ${n} zonas conectadas al cortafuegos" class="esvg">
+      <rect x="${cx - 80}" y="14" width="160" height="44" rx="22" fill="var(--soft)" stroke="var(--line)" stroke-width="3"/><text x="${cx}" y="42" text-anchor="middle" class="et1">🌐 Internet</text>
+      <line x1="${cx}" y1="58" x2="${cx}" y2="${fy - 26}" stroke="var(--mut)" stroke-width="3"/>
+      ${pos.map(q => `<line x1="${cx}" y1="${fy + 26}" x2="${q[0]}" y2="${q[1] - 30}" stroke="var(--mut)" stroke-width="2.5"/>`).join('')}
+      <rect x="${cx - 95}" y="${fy - 26}" width="190" height="52" rx="16" fill="var(--bad)"/><text x="${cx}" y="${fy + 6}" text-anchor="middle" class="et1" fill="#fff">🧱 Cortafuegos</text>
+      ${Z.map((z, i) => { const [x, y] = pos[i], c = col(z[s.nk]); return `<g><rect x="${x - bw / 2}" y="${y - 30}" width="${bw}" height="74" rx="16" fill="var(--card)" stroke="${c}" stroke-width="4"/><text x="${x}" y="${y - 6}" text-anchor="middle" class="et1">${esc(String(z[s.nk]).slice(0, 22))}</text><text x="${x}" y="${y + 14}" text-anchor="middle" class="et2">${esc(String(z[s.sk] || '').slice(0, 26))}</text>${s.ik ? `<text x="${x}" y="${y + 32}" text-anchor="middle" class="et3">${esc(String(z[s.ik] || '').slice(0, 28))}</text>` : ''}</g>`; }).join('')}
+    </svg>`;
+  };
+  const portada = () => {
+    frame(`<div class="fq"><p class="kick">Portada del documento</p><h3>${esc(p.doc || p.t)}</h3><p>${esc(p.ins)}</p>
+      <div class="egrid"><div class="ef wide"><label class="lbl" for="ma">Autor o autora (tu nombre, o uno inventado)</label><input id="ma" class="inp" data-m="autor" value="${esc(D.meta.autor)}" autocomplete="off"></div>
+      <div class="ef"><label class="lbl" for="mf">Fecha</label><input id="mf" type="date" class="inp" data-m="fecha" value="${esc(D.meta.fecha)}"></div>
+      <div class="ef"><label class="lbl" for="mv">Versión</label><input id="mv" class="inp" data-m="version" value="${esc(D.meta.version)}"></div></div>
+      <p class="kick" style="margin-top:1rem">Lo que vas a preparar</p><ol class="esecs">${SEC.map((s, j) => `<li><button class="lnk" data-goto="${s.id}">${esc(s.h)}</button> ${st(s).ok ? '✓' : ''}</li>`).join('')}</ol>
+      <p><small>Todo se guarda solo en este navegador. Usa siempre datos inventados.</small></p></div>
+      <div class="acts fnav"><span></span><button class="btn pri" id="enx">Empezar: ${esc(SEC[0].h)} →</button></div>`);
+    el.querySelectorAll('[data-m]').forEach(x => x.oninput = () => { D.meta[x.dataset.m] = x.value; save(); refresh(); });
+  };
+  const seccion = () => {
+    const s = SEC[cur - 1];
+    frame(`<div class="fq"><p class="kick">Apartado ${cur} de ${N}</p><h3>${esc(s.h)}</h3><p class="ereq"><b>Lo que pide el profe:</b> ${esc(s.req)}</p>${s.ayuda ? `<p>${esc(s.ayuda)}</p>` : ''}${s.ej ? `<p><small>💡 ${esc(s.ej)}</small></p>` : ''}
+      <div id="eed">${editor(s)}</div><div id="eex">${s.extra ? s.extra(D.s[s.id], API) : ''}</div><div class="fb" aria-live="polite" id="est"></div></div>
+      <div class="acts fnav"><button class="btn" id="epv">← Anterior</button><button class="btn pri" id="enx">${cur < N ? 'Siguiente apartado →' : 'Ver mi documento →'}</button></div>`);
+    const E = el.querySelector('#eed'), V = D.s[s.id];
+    const put = (i, k, x) => { V[i][k] = x; save(); refresh(); };
+    E.querySelectorAll('input[data-k],textarea[data-k],select[data-k]').forEach(x => { x[x.tagName === 'SELECT' || x.type === 'date' ? 'onchange' : 'oninput'] = () => put(+x.dataset.r, x.dataset.k, x.value); });
+    E.querySelectorAll('.nb .n').forEach(b => b.onclick = () => { const i = +b.dataset.r, k = b.dataset.k; V[i][k] = +b.dataset.v; b.parentNode.querySelectorAll('.n').forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on); }); save(); refresh(); });
+    E.querySelectorAll('.esg').forEach(b => b.onclick = () => { const g = s.sug[+b.dataset.j]; if (s.tipo === 'lista') V.push(g); else { const r = {}; s.cols.forEach(c => { r[c.k] = g[c.k] != null ? g[c.k] : ''; }); V.push(r); } save(); seccion(); const last = el.querySelector(s.tipo === 'lista' ? '.elist li:last-child input' : '.erow:last-child input,.erow:last-child select'); if (last) last.focus(); });
+    const add = E.querySelector('#eadd'); if (add) add.onclick = () => { if (s.tipo === 'lista') V.push(''); else { const r = {}; s.cols.forEach(c => { r[c.k] = ''; }); V.push(r); } save(); seccion(); const last = el.querySelector(s.tipo === 'lista' ? '.elist li:last-child input' : '.erow:last-child input,.erow:last-child select,.erow:last-child textarea'); if (last) last.focus(); };
+    E.querySelectorAll('.edel').forEach(b => b.onclick = () => { const i = +b.dataset.r; if (delArm !== i) { delArm = i; seccion(); return; } delArm = -1; V.splice(i, 1); save(); seccion(); });
+    E.querySelectorAll('.elist input').forEach(x => x.oninput = () => { V[+x.dataset.i] = x.value; save(); refresh(); });
+    const tx = E.querySelector('#etx'); if (tx) tx.oninput = () => { D.s[s.id] = tx.value; save(); refresh(); };
+    const eg = E.querySelector('#eeg'); if (eg) eg.onclick = () => { E.querySelector('#eegx').hidden = false; };
+    E.querySelectorAll('.esel').forEach(x => x.onchange = () => { V[x.dataset.g] = x.value; x.className = `inp esel v${s.o.indexOf(x.value)}`; save(); refresh(); });
+    el.querySelector('#epv').onclick = () => { cur--; delArm = -1; draw(); };
+    refresh();
+  };
+  const docSec = (s, plain) => {
+    const v = D.s[s.id];
+    if (s.tipo === 'tabla') {
+      let R = v.filter(r => s.cols.some(c => req(c) && String(r[c.k] || '').trim()) || s.fixed); if (s.sort) R = s.sort(R.slice(), API);
+      const cols = s.cols.filter(c => !c.noDoc);
+      if (plain) return R.map((r, i) => `${i + 1}. ` + cols.map(c => `${c.h}: ${c.t === 'calc' ? calc(c, r) : r[c.k] || '—'}`).join(' · ')).join('\n');
+      return `<table class="ctab"><thead><tr><th>#</th>${cols.map(c => `<th>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${R.map((r, i) => `<tr><td>${i + 1}</td>${cols.map(c => `<td>${esc(c.t === 'calc' ? calc(c, r) : r[c.k] || '—')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+    if (s.tipo === 'lista') { const L = v.filter(x => String(x).trim()); return plain ? L.map((x, i) => `${i + 1}. ${x}`).join('\n') : `<ol>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`; }
+    if (s.tipo === 'texto') return plain ? v.trim() : String(v).trim().split(/\n\s*\n/).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+    if (s.tipo === 'rejilla') { const R = labelsOf(s.rows), Cc = labelsOf(s.cols); if (plain) return R.map(a => a + ': ' + Cc.filter(b => !(s.diag && a === b)).map(b => `${b} = ${v[a + '|' + b] || '—'}`).join('; ')).join('\n'); return `<table class="ctab"><thead><tr><th>${esc(s.esq || '')}</th>${Cc.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.map(a => `<tr><th>${esc(a)}</th>${Cc.map(b => `<td>${esc(s.diag && a === b ? '—' : v[a + '|' + b] || '—')}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+    if (s.tipo === 'diagrama') return plain ? '(Diagrama: ' + rowsOf(s.from).map(r => r[s.nk]).filter(Boolean).join(', ') + ', conectadas a Internet a través del cortafuegos)' : diag(s);
+    return '';
+  };
+  const docHtml = () => `<header class="edh"><p class="kick">${esc(p.modulo || 'MF0486_3 · Seguridad en equipos informáticos')}</p><h1>${esc(p.doc || p.t)}</h1><p>${esc(p.empresa || '')}</p><p><b>Autor/a:</b> ${esc(D.meta.autor || '—')} · <b>Fecha:</b> ${esc(D.meta.fecha || '—')} · <b>Versión:</b> ${esc(D.meta.version || '—')}</p></header>${SEC.map((s, j) => `<section class="eds"><h2>${j + 1}. ${esc(s.h)}</h2>${docSec(s)}</section>`).join('')}`;
+  const docText = () => `${p.doc || p.t}\n${p.empresa || ''}\nAutor/a: ${D.meta.autor || '—'} · Fecha: ${D.meta.fecha || '—'} · Versión: ${D.meta.version || '—'}\n${'='.repeat(40)}\n\n` + SEC.map((s, j) => `${j + 1}. ${s.h.toUpperCase()}\n${docSec(s, true) || '—'}\n`).join('\n');
+  const DCSS = 'body{font:15px/1.5 Arial,sans-serif;color:#1d2433;max-width:960px;margin:24px auto;padding:0 16px}table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top;font-size:13px}th{background:#f1f1f1}h1{margin:.2rem 0}h2{margin-top:1.6rem;border-bottom:2px solid #0b7c86;padding-bottom:4px}.kick{text-transform:uppercase;font-size:12px;color:#555}svg{max-width:100%;height:auto}.et1{font:700 15px Arial}.et2{font:13px Arial}.et3{font:11px Arial;fill:#555}';
+  const documento = () => {
+    const pend = SEC.filter(s => !st(s).ok), ok = N - pend.length;
+    frame(`<div class="score"><b>${ok} de ${N}</b><span>apartados completos${metaOk() ? '' : ' · falta tu nombre en la portada'}</span></div>
+      ${pend.length ? `<div class="fb bad" style="display:block"><b>Te falta por completar:</b><ul class="fid">${pend.map(s => `<li><button class="lnk" data-goto="${s.id}">${esc(s.h)}</button></li>`).join('')}</ul><small>Puedes ver y guardar el documento igualmente, pero el profe pide que esté todo.</small></div>` : '<div class="fb ok" style="display:block"><b>¡Documento completo!</b> Cumple la lista de comprobación del profe.</div>'}
+      <div class="acts"><button class="btn pri" id="epr">Imprimir o guardar en PDF</button><button class="btn" id="ecp">Copiar el texto</button><button class="btn" id="edl">Descargar (.html)</button></div><div class="fb" aria-live="polite" id="eact"></div>
+      <p><small>En la ventana de imprimir elige «Guardar como PDF» y ponle de nombre <b>${esc(p.archivo)}</b>, con tus apellidos.</small></p>
+      <div class="edoc" id="edoc">${docHtml()}</div>
+      <div class="acts fnav"><button class="btn" id="epv">← Anterior</button><span></span></div>`);
+    const F = el.querySelector('#eact');
+    el.querySelector('#epv').onclick = () => { cur--; draw(); };
+    el.querySelector('#ecp').onclick = () => eCopy(docText(), F);
+    el.querySelector('#edl').onclick = () => { if (!eDown(p.archivo.replace(/\.pdf$/i, '.html'), `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(p.doc || p.t)}</title><style>${DCSS}</style></head><body>${docHtml().replace(/var\(--[a-z0-9]+\)/g, '#0b7c86')}</body></html>`, 'text/html')) fb(F, 'bad', 'Este navegador no deja descargar desde aquí. Usa «Copiar el texto».'); };
+    el.querySelector('#epr').onclick = () => {
+      let pd = document.getElementById('pdoc'); if (!pd) { pd = document.createElement('div'); pd.id = 'pdoc'; document.body.appendChild(pd); }
+      pd.innerHTML = `<style>${DCSS.replace(/body\{[^}]*\}/, '')}</style>` + docHtml().replace(/var\(--[a-z0-9]+\)/g, '#0b7c86');
+      document.body.classList.add('pdoc'); const off = () => { document.body.classList.remove('pdoc'); window.removeEventListener('afterprint', off); }; window.addEventListener('afterprint', off);
+      try { window.print(); } catch (e) { fb(F, 'bad', 'No se ha podido abrir la impresión. Usa «Descargar» y ábrelo en el navegador para imprimirlo.'); } setTimeout(off, 60000);
+    };
+  };
+  const draw = () => {
+    save();
+    if (cur === 0) portada(); else if (cur <= N) seccion(); else documento();
+    el.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { cur = SEC.findIndex(s => s.id === b.dataset.goto) + 1; draw(); });
+    const nx = el.querySelector('#enx'); if (nx) nx.onclick = () => { cur++; delArm = -1; draw(); const t = el.querySelector('.fq'); if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: 'start' }); };
+  };
+  draw();
+};
+
 /* ---------- casos prácticos ---------- */
 const C = window.CASOS || [];
 const tbl = t => `<div class="scroll"><table class="ctab"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -2342,7 +2607,7 @@ function cdraw() {
   }
   $('#prev').disabled = i === 0;
   $('#next').hidden = i === steps.length - 1;
-  $('#next').textContent = i === steps.length - 2 ? 'Ver la solución →' : 'Siguiente →';
+  $('#next').textContent = i === steps.length - 2 ? (st.k === 'p' && st.p.type === 'entrega' ? 'Terminar →' : 'Ver la solución →') : 'Siguiente →';
 }
 
 /* ---------- navegación ---------- */
