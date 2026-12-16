@@ -529,12 +529,22 @@ input[type=range]{width:100%;max-width:28rem;height:44px;accent-color:var(--u1)}
 .esecs{padding-left:1.4rem}
 .esecs li{margin:.35rem 0}
 .egr td,.egr th{vertical-align:middle}
-.egr .inp{min-width:9rem;font-size:.9rem;padding:.3rem .6rem;min-height:2.6rem}
+.egr .inp{min-width:12.5em;font-size:.88rem;padding:.3rem 1.8em .3rem .7em;min-height:2.6rem;text-overflow:clip}
 .esel.v0{background:var(--badb)}
 .esel.v1{background:var(--sun)}
 .esel.v2{background:var(--okb)}
 .esel.v3{background:color-mix(in srgb,var(--u1) 18%,var(--card))}
 .eself{text-align:center;color:var(--mut)}
+.ecl{display:flex;align-items:center;gap:6px}
+.emk{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.9rem}
+.emk.ok{background:var(--okb);color:var(--ok)}
+.emk.mucho,.emk.poco{background:var(--sun);color:var(--sunk)}
+.emk.mal{background:var(--bad);color:#fff}
+.ecsum{margin:.6rem 0 .2rem}
+.egr tbody th,.egr thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
+.egr thead th:first-child{background:var(--soft)}
+.ecrow td{padding:0 0 6px}
+.ecrow .fb{position:sticky;left:0;width:min(34rem,calc(100vw - 120px));margin:0;font-size:.9rem;white-space:normal}
 .ediag{background:var(--soft);border-radius:22px;padding:10px;overflow-x:auto}
 .esvg{width:100%;height:auto;min-width:440px;display:block}
 .ew{grid-template-columns:minmax(0,1fr) minmax(0,16rem)}
@@ -2393,6 +2403,10 @@ PR.entrega = (el, p) => {
   const opts = c => (c.ref ? c.ref.split('|').flatMap(rf => { const [a, b] = rf.split(':'); return vals(a, b); }) : []).concat(c.o || []);
   const req = c => c.t !== 'calc' && c.t !== 'fix' && !c.opt;
   const API = { rows: rowsOf, D, vals, sec };
+  const MK = { ok: '✓', mucho: '!', poco: '!', mal: '✗' }, MKT = { ok: 'Bien', mucho: 'Más de lo necesario', poco: 'Se queda corto', mal: 'No es correcto' };
+  const cellV = (s, a, b, x) => s.cell && x ? s.cell(a, b, x, API) : null;
+  const mkHtml = r => `<span class="emk${r ? ' ' + r.k : ''}" aria-hidden="true">${r ? MK[r.k] : ''}</span>`;
+  const cellSum = (s, v) => { const c = { ok: 0, mucho: 0, poco: 0, mal: 0 }; let n = 0; labelsOf(s.rows).forEach(a => labelsOf(s.cols).forEach(b => { if (s.diag && a === b) return; const r = cellV(s, a, b, v[a + '|' + b]); if (r) { c[r.k]++; n++; } })); return n ? `<b>${c.ok} ✓ bien</b> · <b>${c.mucho + c.poco} ! a revisar</b> · <b>${c.mal} ✗ incorrectas</b>` : ''; };
   const calc = (c, r) => { try { return c.f(r, API) || '—'; } catch (e) { return '—'; } };
   const rowIssues = (s, r) => s.cols.filter(req).map(c => { const v = String(r[c.k] || '').trim(); if (!v) return `falta «${c.h}»`; if (c.w && wcount(v) < c.w) return `«${c.h}» es muy corto (escribe al menos ${c.w} palabras)`; return ''; }).filter(Boolean);
   const labelsOf = x => Array.isArray(x) ? x : x ? (() => { const [a, b] = x.split(':'); return vals(a, b); })() : [];
@@ -2469,7 +2483,7 @@ PR.entrega = (el, p) => {
     if (s.tipo === 'rejilla') {
       const R = labelsOf(s.rows), Cc = labelsOf(s.cols);
       if (R.length < (s.minR || 1)) return `<p class="bvempty">${esc(s.vacio || 'Primero rellena el apartado del que salen las filas.')}</p>`;
-      return `${s.leyenda ? `<p><small>${esc(s.leyenda)}</small></p>` : ''}<div class="scroll"><table class="ctab egr"><thead><tr><th>${esc(s.esq || '')}</th>${Cc.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.map(a => `<tr><th>${esc(a)}</th>${Cc.map(b => { if (s.diag && a === b) return '<td class="eself">—</td>'; const k = a + '|' + b, x = v[k] || ''; return `<td><select class="inp esel v${s.o.indexOf(x)}" data-g="${esc(k)}" aria-label="${esc(a)} → ${esc(b)}"><option value="">Elige…</option>${s.o.map(o => `<option${o === x ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return `${s.leyenda ? `<p><small>${esc(s.leyenda)}</small></p>` : ''}<div class="scroll"><table class="ctab egr"><thead><tr><th>${esc(s.esq || '')}</th>${Cc.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${R.map(a => `<tr><th>${esc(a)}</th>${Cc.map(b => { if (s.diag && a === b) return '<td class="eself">—</td>'; const k = a + '|' + b, x = v[k] || ''; return `<td><div class="ecl"><select class="inp esel v${s.o.indexOf(x)}" data-g="${esc(k)}" data-a="${esc(a)}" data-b="${esc(b)}" aria-label="${esc(a)} → ${esc(b)}"><option value="">Elige…</option>${s.o.map(o => `<option${o === x ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>${s.cell ? mkHtml(cellV(s, a, b, x)) : ''}</div></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>${s.cell ? `<p class="ecsum" id="ecsum" aria-live="polite">${cellSum(s, v)}</p>` : ''}`;
     }
     if (s.tipo === 'diagrama') return `<div class="ediag">${diag(s)}</div><div class="acts"><button class="btn" data-goto="${esc(s.from)}">Editar las zonas</button></div>`;
     return '';
@@ -2514,7 +2528,8 @@ PR.entrega = (el, p) => {
     E.querySelectorAll('.elist input').forEach(x => x.oninput = () => { V[+x.dataset.i] = x.value; save(); refresh(); });
     const tx = E.querySelector('#etx'); if (tx) tx.oninput = () => { D.s[s.id] = tx.value; save(); refresh(); };
     const eg = E.querySelector('#eeg'); if (eg) eg.onclick = () => { E.querySelector('#eegx').hidden = false; };
-    E.querySelectorAll('.esel').forEach(x => x.onchange = () => { V[x.dataset.g] = x.value; x.className = `inp esel v${s.o.indexOf(x.value)}`; save(); refresh(); });
+    const cellShow = x => { if (!s.cell) return; E.querySelectorAll('.ecrow').forEach(o => o.remove()); const r = cellV(s, x.dataset.a, x.dataset.b, x.value); if (!r) return; const tr = x.closest('tr'), nr = document.createElement('tr'); nr.className = 'ecrow'; nr.innerHTML = `<td colspan="${tr.children.length}"><div class="fb ${r.k === 'ok' ? 'ok' : r.k === 'mal' ? 'bad' : 'info'}" role="status"><b>${MK[r.k]} ${MKT[r.k]}: ${esc(x.dataset.a)} con «${esc(x.value)}» en ${esc(x.dataset.b)}</b><br>${esc(r.t)}</div></td>`; tr.after(nr); };
+    E.querySelectorAll('.esel').forEach(x => { x.onchange = () => { V[x.dataset.g] = x.value; x.className = `inp esel v${s.o.indexOf(x.value)}`; if (s.cell) { const m = x.parentNode.querySelector('.emk'); m.outerHTML = mkHtml(cellV(s, x.dataset.a, x.dataset.b, x.value)); E.querySelector('#ecsum').innerHTML = cellSum(s, V); cellShow(x); } save(); refresh(); }; x.onfocus = () => cellShow(x); });
     el.querySelector('#epv').onclick = () => { cur--; delArm = -1; draw(); };
     refresh();
   };
