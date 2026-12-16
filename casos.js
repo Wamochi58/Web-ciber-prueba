@@ -1,4 +1,4 @@
-/* Casos prácticos basados en las prácticas del profesor (S05, S06, S10, S25, P31-P35).
+/* Casos prácticos basados en las prácticas del profesor (S05, S06, S10, S25, P31-P35 y las 7 prácticas de la UD3).
    Tipos de paso: clas, match (opciones por elemento), multi (marcar varios), ord, matriz, perm, scene (escena de escenas.js), router, board (tablero), build (construir escenarios). */
 window.CASOS = [
 /* ---------- 1 ---------- */
@@ -204,5 +204,210 @@ window.CASOS = [
       ['Un corte de luz apaga de golpe el servidor sin SAI', 4, 3, 'Los cortes son habituales y pueden dañar datos.']
     ], nota: 'Valoración orientativa.' }
   ],
-  nota: 'El material no incluye solución del profesor para esta práctica. Las respuestas siguen la teoría de las sesiones S15 y S35.' }
+  nota: 'El material no incluye solución del profesor para esta práctica. Las respuestas siguen la teoría de las sesiones S15 y S35.' },
+
+/* ================= UNIDAD 3 · MINIPROYECTOS (Parte B de cada práctica) ================= */
+/* ---------- 9 ---------- */
+{ id: 9, ref: 'UD3 · 01', ud: 5, ic: 'medidor', t: 'Riesgos de una empresa de distribución', sub: 'Valora los riesgos, ordénalos y decide cómo tratarlos.',
+  intro: { h: 'Una distribuidora con 20 trabajadores', p: ['Tiene un servidor con el programa de pedidos, una base de datos de clientes y proveedores, 20 ordenadores, 4 portátiles que salen de la oficina, Wi-Fi corporativa y de visitantes, un NAS para documentos y copias, una web pública y correo electrónico.', 'En una revisión se han detectado varias situaciones. Vas a convertirlas en riesgos, valorarlos y proponer qué hacer con cada uno.'],
+    lista: ['Tres trabajadores comparten una cuenta.', 'Los portátiles no tienen el disco cifrado.', 'La red de invitados llega a algunos equipos internos.', 'Hace más de un año que no se prueba a restaurar las copias.', 'Hay equipos con actualizaciones pendientes.', 'No hay un inventario actualizado.'], lh: 'Lo que se ha detectado' },
+  pasos: [
+    { type: 'clas', t: '¿Amenaza o vulnerabilidad?', ins: 'Separa lo que puede causar daño de la debilidad que lo permite.', cats: ['Amenaza', 'Vulnerabilidad'], items: [
+      ['Robo de un portátil durante una visita a un cliente', 0, 'Es el hecho que causa el daño.'],
+      ['Disco del portátil sin cifrar', 1, 'Es la debilidad que hace que el robo exponga los datos.'],
+      ['Ransomware que cifra el NAS', 0, 'Es el ataque.'],
+      ['Copias que nadie ha probado a restaurar', 1, 'Puede que no sirvan cuando hagan falta.'],
+      ['Un visitante conectado a la Wi-Fi intenta entrar en un equipo interno', 0, 'Es el intento de acceso.'],
+      ['Red de invitados que llega a equipos internos', 1, 'Es la falta de separación que lo permite.'],
+      ['Cuenta compartida por tres personas', 1, 'Impide saber quién hizo cada cosa.']
+    ] },
+    { type: 'matriz', sc: [
+      ['Roban un portátil con datos de clientes y el disco no está cifrado', 3, 4, 'Salen a menudo de la oficina y llevan datos de clientes.'],
+      ['Un ransomware cifra el NAS y las copias no se pueden restaurar', 3, 5, 'Sin copias probadas, la empresa podría perder sus documentos.'],
+      ['Alguien desde la Wi-Fi de invitados entra en un equipo interno', 3, 4, 'La red de invitados no debería llegar a nada interno.'],
+      ['Se aprovecha un fallo conocido en un equipo sin actualizar', 4, 3, 'Los fallos sin parchear se buscan de forma automática.'],
+      ['Un error en un pedido no se puede atribuir a nadie por la cuenta compartida', 4, 2, 'Pasa con facilidad, aunque el daño suele ser limitado.']
+    ], nota: 'Valoración orientativa: en tu entrega debes justificar cada número.' },
+    { type: 'match', t: 'Elige el tratamiento', ins: 'Para cada riesgo, elige la medida más concreta.', items: [
+      ['Portátiles con el disco sin cifrar', ['Cifrar el disco y activar el bloqueo automático', 'Prohibir los viajes', 'Comprar portátiles más caros'], 0, 'Reduce el impacto si se pierden o los roban.'],
+      ['Copias sin probar', ['Programar una prueba de restauración y apuntar el resultado', 'Hacer más copias sin probarlas', 'Borrar las copias antiguas'], 0, 'Solo una restauración demuestra que la copia sirve.'],
+      ['Invitados que llegan a equipos internos', ['Separar la red de invitados y bloquear su acceso a lo interno', 'Cambiar el nombre de la Wi-Fi', 'Apagar la Wi-Fi de invitados los lunes'], 0, 'La red de invitados solo debe dar salida a Internet.'],
+      ['Cuenta compartida por tres personas', ['Crear una cuenta individual para cada una', 'Cambiar la contraseña cada semana', 'Apuntar quién la usa en un papel'], 0, 'Recupera la trazabilidad.'],
+      ['No hay inventario', ['Hacer el inventario con responsable y criticidad de cada activo', 'Esperar a que algo falle', 'Contar solo los ordenadores'], 0, 'No se protege lo que no se sabe que existe.']
+    ] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. Las respuestas son orientativas y siguen la teoría de la UD3, sesión 1.' },
+
+/* ---------- 10 ---------- */
+{ id: 10, ref: 'UD3 · 02', ud: 5, ic: 'edificio', t: 'Revisión de una clínica de fisioterapia', sub: 'Protege los datos de salud de los pacientes y la clínica.',
+  intro: { h: 'Una clínica pequeña', p: ['Tiene recepción, cuatro consultas, una sala de administración y una pequeña sala técnica. Trata datos de identificación, contacto, facturación y salud de sus pacientes.', 'Los datos de salud son una categoría especial: necesitan protección reforzada. Vas a revisar lo que se ha observado y proponer medidas.'],
+    lista: ['La pantalla de recepción muestra datos de pacientes a quienes esperan.', 'Los expedientes impresos están en una estantería abierta.', 'El personal comparte una cuenta para consultar documentación.', 'Los portátiles se guardan en un armario sin control de acceso.', 'La sala técnica se usa también como almacén.', 'No hay procedimiento para destruir discos antiguos.', 'Las visitas pueden moverse sin acompañamiento.'], lh: 'Lo que se observa' },
+  pasos: [
+    { type: 'clas', t: 'Clasifica la información de la clínica', ins: 'Elige el nivel adecuado.', cats: ['Pública', 'Interna', 'Confidencial', 'Restringida'], items: [
+      ['Horario y teléfono de la clínica', 0, 'Se publica para los pacientes.'],
+      ['Turnos del personal', 1, 'Uso diario dentro de la clínica.'],
+      ['Facturas de los pacientes', 2, 'Datos personales y económicos.'],
+      ['Historial de lesiones y tratamientos', 3, 'Datos de salud: categoría especial.'],
+      ['Contraseña del equipo de administración', 3, 'Daría acceso a todo.'],
+      ['Teléfono y correo de cada paciente', 2, 'Datos personales de contacto.']
+    ] },
+    { type: 'match', t: 'Una medida para cada problema', ins: 'Elige el control que reduce cada riesgo.', items: [
+      ['La pantalla de recepción muestra datos a quienes esperan', ['Girar la pantalla o ponerle un filtro de privacidad', 'Subir el brillo', 'Poner música en la sala de espera'], 0, 'Lo que se consulta no debe quedar a la vista.'],
+      ['Expedientes en una estantería abierta', ['Armario con llave y acceso solo del personal autorizado', 'Ordenarlos por colores', 'Taparlos con una tela'], 0, 'Son datos de salud.'],
+      ['Cuenta compartida para la documentación', ['Una cuenta por persona', 'Una contraseña más larga para todos', 'Cambiar la cuenta de nombre'], 0, 'Así se sabe quién consulta cada expediente.'],
+      ['Sala técnica usada como almacén', ['Sacar lo que no es técnico y cerrarla con llave', 'Ordenar las cajas', 'Dejar la puerta abierta para ventilar'], 0, 'Las cajas estorban, pueden arder y facilitan que entre cualquiera.'],
+      ['Discos antiguos sin procedimiento de destrucción', ['Borrado seguro o destrucción, con registro', 'Tirarlos al contenedor', 'Formatearlos rápido'], 0, 'Un formateo rápido no basta.'],
+      ['Visitas que se mueven solas', ['Registrar y acompañar a las visitas', 'Pedirles que no toquen nada', 'Quitar las sillas de la entrada'], 0, 'Limita lo que pueden ver o coger.']
+    ] },
+    { type: 'clas', t: '¿Qué tipo de control es?', ins: 'Separa los controles físicos, técnicos y organizativos.', cats: ['Físico', 'Técnico', 'Organizativo'], items: [
+      ['Cerradura en el armario de los portátiles', 0, 'Protege el espacio.'],
+      ['Cifrado del disco de los portátiles', 1, 'Lo aplica el sistema.'],
+      ['Procedimiento escrito para destruir soportes', 2, 'Es una norma de trabajo.'],
+      ['Bloqueo automático de la sesión', 1, 'Lo aplica el sistema.'],
+      ['Formación al personal sobre datos de salud', 2, 'Cambia cómo trabajan las personas.'],
+      ['Puerta con llave en la sala técnica', 0, 'Protege el espacio.']
+    ] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. No es asesoramiento jurídico: las respuestas siguen la teoría de la UD3, sesión 2.' },
+
+/* ---------- 11 ---------- */
+{ id: 11, ref: 'UD3 · 03', ud: 5, ic: 'llave', t: 'Permisos de un centro de formación', sub: 'Diseña los accesos de cada grupo con mínimo privilegio.',
+  intro: { h: 'Un centro de formación', p: ['Tiene Dirección, Secretaría, Docentes, Soporte y Alumnado. Gestiona datos académicos, matrículas y facturación, recursos docentes, expedientes del personal, incidencias técnicas y copias de seguridad.', 'Ahora todos los trabajadores usan una cuenta común para algunos recursos, dos docentes son administradores en todos los equipos y las cuentas de antiguos trabajadores siguen activas.'],
+    lista: ['Sin acceso.', 'Lectura.', 'Modificación.', 'Control administrativo.'], lh: 'Niveles de permiso' },
+  pasos: [
+    { type: 'match', t: 'La matriz de permisos', ins: 'Elige el permiso justo para cada grupo.', items: [
+      ['Secretaría en Matrículas y facturación', ['Modificación', 'Lectura', 'Sin acceso'], 0, 'Es su trabajo diario.'],
+      ['Docentes en Datos académicos', ['Modificación de lo de sus grupos', 'Control administrativo', 'Sin acceso'], 0, 'Ponen notas, pero no administran el sistema.'],
+      ['Alumnado en Recursos docentes', ['Lectura', 'Modificación', 'Control administrativo'], 0, 'Consultan el material, no lo cambian.'],
+      ['Alumnado en Expedientes del personal', ['Sin acceso', 'Lectura', 'Modificación'], 0, 'No tiene nada que ver con su actividad.'],
+      ['Soporte en Expedientes del personal', ['Sin acceso', 'Control administrativo', 'Modificación'], 0, 'Administrar los equipos no da derecho a leer la información.'],
+      ['Docentes en Copias de seguridad', ['Sin acceso', 'Lectura', 'Control administrativo'], 0, 'Las copias las gestiona Soporte.']
+    ] },
+    { type: 'multi', t: 'Riesgos del sistema actual', ins: 'Marca los que son riesgos reales del centro.', opts: [
+      ['La cuenta común impide saber quién hizo cada cambio', true, 'Se pierde la trazabilidad.'],
+      ['Dos docentes administradores en todos los equipos', true, 'Un error o un virus en su cuenta afectaría a todos los equipos.'],
+      ['Cuentas de antiguos trabajadores activas', true, 'Alguien que ya no está podría seguir entrando.'],
+      ['Cada alumno tiene su propia cuenta', false, 'Es lo correcto.'],
+      ['Los accesos críticos no piden doble factor', true, 'Una contraseña robada bastaría para entrar.'],
+      ['Secretaría puede modificar las matrículas', false, 'Es su función.']
+    ] },
+    { type: 'clas', t: '¿Hay que registrarlo?', ins: 'Decide qué eventos debería guardar el registro de auditoría.', cats: ['Registrar', 'No hace falta'], items: [
+      ['Inicio de sesión fallido', 0, 'Puede indicar que alguien prueba contraseñas.'],
+      ['Cambio de permisos de un usuario', 0, 'Es una acción sensible.'],
+      ['Alta o baja de una cuenta', 0, 'Forma parte del ciclo de vida de las cuentas.'],
+      ['Acceso a un expediente del personal', 0, 'Es información sensible.'],
+      ['El color de fondo que elige cada usuario', 1, 'No aporta nada a la seguridad.'],
+      ['Borrado de una copia de seguridad', 0, 'Podría ser un sabotaje.'],
+      ['Uso de una cuenta de administración', 0, 'Da mucho poder.']
+    ] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. Las respuestas aplican mínimo privilegio y siguen la teoría de la UD3, sesión 3.' },
+
+/* ---------- 12 ---------- */
+{ id: 12, ref: 'UD3 · 04', ud: 5, ic: 'llaveinglesa', t: 'Bastiona el servidor de una empresa', sub: 'Revisa los servicios, ordena el plan y comprueba cada cambio.',
+  intro: { h: 'Un servidor Linux con muchas tareas', p: ['Ofrece la web corporativa, la base de datos de la aplicación, acceso SSH para mantenimiento, archivos compartidos y tareas programadas de copia.', 'No se sabe quién instaló algunos servicios. La base de datos escucha en todas las interfaces, SSH acepta contraseña desde cualquier dirección, no hay documento de configuración y nadie revisa las actualizaciones.', 'Regla de la práctica: «cerrar todos los puertos» no es una solución. Cada cambio necesita una prueba.'] },
+  pasos: [
+    { type: 'match', t: 'Puerto de cada servicio', ins: 'Elige el puerto habitual.', items: [
+      ['Web corporativa cifrada', ['443', '23', '445'], 0, 'HTTPS.'],
+      ['Acceso remoto de mantenimiento', ['22', '3389', '80'], 0, 'SSH.'],
+      ['Archivos compartidos con equipos Windows', ['445', '53', '110'], 0, 'SMB.'],
+      ['Resolución de nombres', ['53', '22', '143'], 0, 'DNS.']
+    ] },
+    { type: 'multi', t: 'Debilidades que revisar', ins: 'Marca las que hay que corregir o comprobar.', opts: [
+      ['La base de datos escucha en todas las interfaces', true, 'Basta con que la alcance la aplicación.'],
+      ['SSH acepta contraseña desde cualquier dirección', true, 'Limitar el origen y usar claves.'],
+      ['Hay servicios que nadie sabe quién instaló', true, 'Hay que identificarlos antes de decidir.'],
+      ['No hay documento de configuración', true, 'Sin línea base no se detectan cambios.'],
+      ['La web usa HTTPS', false, 'Es correcto.'],
+      ['Nadie revisa las actualizaciones', true, 'Los fallos conocidos quedan abiertos.']
+    ] },
+    { type: 'ord', t: 'Plan de bastionado por fases', ins: 'Ordena las fases.', items: ['Inventariar servicios, puertos y procesos', 'Averiguar de qué depende cada servicio y quién lo usa', 'Hacer copia de la configuración y del sistema', 'Aplicar los cambios de uno en uno', 'Probar que la web, la aplicación y las copias siguen funcionando', 'Documentar la nueva línea base'] },
+    { type: 'match', t: 'Cada cambio con su prueba', ins: 'Elige cómo comprobarías que el cambio funciona.', items: [
+      ['La base de datos escucha solo en el propio equipo', ['La aplicación sigue funcionando y desde otro equipo no se llega al puerto', 'Reiniciar el servidor', 'Mirar si el ventilador hace ruido'], 0, 'Comprueba las dos cosas: sigue sirviendo y ya no está expuesta.'],
+      ['SSH solo desde la red de administración', ['Entrar desde un equipo de administración y fallar desde otro', 'Cerrar todas las sesiones', 'Cambiar el puerto'], 0, 'Se prueba el permiso y el bloqueo.'],
+      ['Se desactiva un servicio que no se usa', ['La web, las copias y los archivos compartidos siguen funcionando', 'Ver que el servidor arranca', 'No hace falta probar'], 0, 'Así se confirma que nada dependía de él.']
+    ] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. No se hacen cambios en servidores reales. Las respuestas siguen la teoría de la UD3, sesión 4.' },
+
+/* ---------- 13 ---------- */
+{ id: 13, ref: 'UD3 · 05', ud: 5, ic: 'muro', t: 'Reglas del cortafuegos de una academia', sub: 'Decide qué tráfico pasa entre cuatro redes.',
+  intro: { h: 'Una academia con cuatro redes', p: ['Administración 10.10.10.0/24, Docentes 10.10.20.0/24, Alumnado 10.10.30.0/24 y Servidores 10.10.40.0/24.', 'Todos usan el DNS interno y necesitan Internet. Alumnado y docentes usan la web. Docentes y administración usan la aplicación de gestión. Solo la aplicación llega a la base de datos. Administración gestiona los servidores desde un equipo concreto. El alumnado no inicia conexiones hacia administración ni hacia servidores, salvo lo autorizado.'],
+    tabla: { head: ['Servidor', 'Dirección', 'Puerto'], rows: [['Web', '10.10.40.10', 'TCP 443'], ['Aplicación de gestión', '10.10.40.20', 'TCP 8443'], ['Base de datos', '10.10.40.30', 'TCP 5432'], ['DNS interno', '10.10.40.53', 'TCP/UDP 53']] } },
+  pasos: [
+    { type: 'clas', t: '¿Permitir o denegar?', ins: 'Aplica las necesidades de la academia.', cats: ['Permitir', 'Denegar'], items: [
+      ['Alumnado hacia el DNS 10.10.40.53 por el puerto 53', 0, 'Todos necesitan resolver nombres.'],
+      ['Alumnado hacia la web 10.10.40.10 por TCP 443', 0, 'Necesita la web.'],
+      ['Alumnado hacia la aplicación de gestión por TCP 8443', 1, 'Solo la usan docentes y administración.'],
+      ['Docentes hacia la aplicación de gestión por TCP 8443', 0, 'La necesitan.'],
+      ['Docentes hacia la base de datos por TCP 5432', 1, 'Solo la aplicación de gestión llega a la base de datos.'],
+      ['Aplicación 10.10.40.20 hacia la base de datos 10.10.40.30 por TCP 5432', 0, 'Es la única comunicación permitida con la base de datos.'],
+      ['Alumnado hacia la red de Administración', 1, 'No debe iniciar conexiones hacia administración.'],
+      ['Toda la red de Administración hacia los servidores por SSH', 1, 'Solo desde el equipo de administración autorizado.'],
+      ['Cualquier tráfico entre redes no previsto', 1, 'Denegación por defecto.']
+    ] },
+    { type: 'multi', t: 'Revisa estas reglas', ins: 'Marca las que son demasiado amplias o están mal.', opts: [
+      ['Permitir todo de Docentes a Servidores', true, 'Daría acceso también a la base de datos.'],
+      ['Permitir de cualquier red al DNS 10.10.40.53 por el puerto 53', false, 'Es justo lo que se necesita.'],
+      ['Permitir todo entre todos los segmentos', true, 'La práctica lo prohíbe expresamente.'],
+      ['Permitir del alumnado a la web 10.10.40.10 por TCP 443', false, 'Es una regla concreta y necesaria.'],
+      ['Permitir del alumnado a toda la red de servidores por cualquier puerto', true, 'Solo deben llegar a la web y al DNS.']
+    ] },
+    { type: 'ord', t: 'Cambiar una regla sin sustos', ins: 'Ordena el procedimiento de cambio y reversión.', items: ['Solicitar el cambio y explicar por qué', 'Revisar a quién afecta', 'Obtener la aprobación', 'Guardar copia de la configuración actual', 'Aplicar la regla', 'Probar lo que debe pasar y lo que debe bloquearse', 'Si falla, volver a la copia', 'Documentar el cambio'] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. No se aplican reglas en equipos reales sin autorización. Las respuestas siguen la teoría de la UD3, sesión 5.' },
+
+/* ---------- 14 ---------- */
+{ id: 14, ref: 'UD3 · 06', ud: 5, ic: 'zonas', t: 'Segmenta una empresa multiservicio', sub: 'Separa seis redes y audita la configuración actual.',
+  intro: { h: 'Una empresa de 35 trabajadores', p: ['Tiene red de administración, de usuarios, de servidores, Wi-Fi de invitados, red de cámaras y sensores (IoT) y red de gestión de la infraestructura. Publica una web y da acceso remoto a personal autorizado.', 'La dirección pide una propuesta de segmentación y una auditoría.'],
+    lista: ['La Wi-Fi de invitados llega a las impresoras internas.', 'Las cámaras pueden comunicarse con los equipos de usuarios.', 'Los switches se administran desde cualquier ordenador.', 'Hay reglas del cortafuegos sin descripción.', 'No hay copia reciente de la configuración.', 'La zona de la web pública (DMZ) no está documentada.'], lh: 'Problemas conocidos' },
+  pasos: [
+    { type: 'clas', t: '¿Se permite esta comunicación?', ins: 'Decide con la matriz de comunicaciones entre zonas.', cats: ['Permitir', 'Denegar'], items: [
+      ['Invitados hacia Internet', 0, 'Es para lo que existe esa red.'],
+      ['Invitados hacia las impresoras internas', 1, 'No deben tener acceso a la red corporativa.'],
+      ['Cámaras hacia los equipos de usuarios', 1, 'El IoT no necesita hablar con los usuarios.'],
+      ['Usuarios hacia los servidores, solo a las aplicaciones que usan', 0, 'Con reglas concretas.'],
+      ['Cualquier ordenador hacia la administración de los switches', 1, 'Solo desde la red de gestión.'],
+      ['Internet hacia la web publicada en la DMZ', 0, 'Es un servicio público.'],
+      ['La DMZ hacia la red de usuarios', 1, 'Si la web cae, no debe arrastrar al resto.']
+    ] },
+    { type: 'match', t: 'Hallazgo y corrección', ins: 'Elige la corrección para cada hallazgo de la auditoría.', items: [
+      ['Los switches se administran desde cualquier ordenador', ['Limitar la administración a la red de gestión', 'Cambiar el nombre de los switches', 'Apagarlos de noche'], 0, 'La red de gestión debe estar restringida.'],
+      ['Reglas sin descripción', ['Añadir motivo y responsable o quitarlas', 'Dejarlas como están', 'Ordenarlas por fecha'], 0, 'Una regla sin dueño no se puede revisar.'],
+      ['No hay copia reciente de la configuración', ['Hacer y guardar copias periódicas de la configuración', 'Esperar a que falle algo', 'Apuntarla a mano una vez'], 0, 'Sin copia, un fallo obliga a empezar de cero.'],
+      ['La DMZ no está documentada', ['Documentar qué hay, qué entra y qué sale', 'Mover la web a la red de usuarios', 'Quitar la DMZ'], 0, 'La documentación permite auditarla.']
+    ] },
+    { type: 'multi', t: 'Evidencias que pediría el auditor', ins: 'Marca las que sirven como evidencia.', opts: [
+      ['Copia exportada de la tabla de reglas del cortafuegos', true, 'Muestra la configuración real.'],
+      ['Esquema de VLAN y subredes', true, 'Permite comparar lo diseñado con lo que hay.'],
+      ['Registros de acceso a la administración de los switches', true, 'Muestran desde dónde se administra.'],
+      ['La opinión del técnico de que «todo va bien»', false, 'No es una prueba.'],
+      ['Registro de cambios con fecha y responsable', true, 'Demuestra la gestión de cambios.']
+    ] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. Las respuestas siguen la teoría de la UD3, sesión 6.' },
+
+/* ---------- 15 ---------- */
+{ id: 15, ref: 'UD3 · 07', ud: 5, ic: 'lupa', t: 'Auditoría integral de una pyme', sub: 'Convierte diez datos en hallazgos con prioridad y plan.',
+  intro: { h: 'Una pyme de 25 trabajadores', p: ['Usa un servidor de archivos, uno de aplicaciones, una base de datos, 25 ordenadores, 5 portátiles, Wi-Fi corporativa y de invitados, un cortafuegos perimetral, un NAS para copias y acceso remoto para dos técnicos.', 'Recuerda la regla de la práctica: no se afirma que se ha comprobado algo que solo aparece en el enunciado, y cada hallazgo se apoya en un dato.'],
+    lista: ['No hay inventario actualizado.', 'Tres cuentas de antiguos trabajadores siguen activas.', 'Dos usuarios son administradores sin justificación.', 'La red de invitados llega a una impresora interna y a un servidor.', 'El acceso remoto no pide doble factor.', 'El NAS está siempre conectado y usa una cuenta compartida.', 'No está documentada la última restauración de copias.', 'Hay reglas del cortafuegos sin descripción.', 'Los registros se generan, pero nadie los revisa.', 'No hay procedimiento escrito de gestión de incidentes.'], lh: 'Datos de la revisión inicial' },
+  pasos: [
+    { type: 'clas', t: 'Prioriza los hallazgos', ins: 'Elige la prioridad que darías a cada uno.', cats: ['Crítica', 'Alta', 'Media'], items: [
+      ['Acceso remoto sin doble factor', 0, 'Una contraseña robada abriría la puerta desde Internet.'],
+      ['NAS de copias siempre conectado y con cuenta compartida', 0, 'Un ransomware podría cifrar también las copias.'],
+      ['Cuentas de antiguos trabajadores activas', 1, 'Accesos que nadie controla.'],
+      ['Administradores sin justificación', 1, 'Más poder del necesario.'],
+      ['Invitados que llegan a un servidor', 1, 'Rompe la separación de redes.'],
+      ['Reglas del cortafuegos sin descripción', 2, 'Dificulta la revisión, aunque no expone nada por sí solo.'],
+      ['Sin procedimiento escrito de incidentes', 2, 'Hay que hacerlo, pero no es un agujero inmediato.']
+    ] },
+    { type: 'match', t: '¿Cómo se cierra cada hallazgo?', ins: 'Elige la evidencia que demuestra que está corregido.', items: [
+      ['Cuentas de antiguos trabajadores activas', ['Listado de cuentas donde ya aparecen desactivadas', 'Que el técnico diga que ya está', 'Un correo de buenos deseos'], 0, 'Sin evidencia no se cierra.'],
+      ['Acceso remoto sin doble factor', ['Captura de la configuración con el doble factor obligatorio', 'Una contraseña más larga', 'Un aviso en la intranet'], 0, 'Demuestra que el cambio está aplicado.'],
+      ['Última restauración no documentada', ['Acta de una prueba de restauración con fecha y resultado', 'Ver que el NAS tiene espacio libre', 'Hacer otra copia'], 0, 'Solo una restauración demuestra que las copias sirven.'],
+      ['Los registros no se revisan', ['Registro de revisiones periódicas con responsable', 'Borrar los registros antiguos', 'Activar más registros'], 0, 'Lo que falta es la revisión, no los registros.']
+    ] },
+    { type: 'ord', t: 'Monta el informe', ins: 'Ordena las partes del informe técnico.', items: ['Portada, fecha, autor y versión', 'Resumen ejecutivo', 'Objetivo, alcance y limitaciones', 'Metodología de revisión', 'Inventario de activos afectados', 'Hallazgos con riesgo y recomendación', 'Plan de acción con responsable y fecha', 'Evidencias para cerrar cada hallazgo', 'Conclusión y seguimiento'] }
+  ],
+  nota: 'El material no incluye solución del profesor para esta práctica. Las prioridades son orientativas y siguen la teoría de la UD3, sesión 7.' }
 ];
