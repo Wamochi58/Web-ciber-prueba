@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seguridad fácil</title>
-<meta name="claude:search" content="Web de repaso de seguridad informática para principiantes adultos, en español. Se avanza por 22 temas con pantallas cortas, ejemplos cotidianos, preguntas, prácticas interactivas (detectar un correo falso, probar contraseñas, matriz de riesgos, cortafuegos, cifrado César) , tarjetas de repaso y casos prácticos guiados con empresas ficticias (auditoría, matriz de permisos, plano de oficina). Letra grande, botones amplios y mapa de temas como una línea de metro.">
+<meta name="claude:search" content="Web de repaso de seguridad informática para principiantes adultos, en español. Se avanza por 29 temas con pantallas cortas, ejemplos cotidianos, preguntas, prácticas interactivas (detectar un correo falso, probar contraseñas, matriz de riesgos, cortafuegos, cifrado César) , tarjetas de repaso y casos prácticos guiados con empresas ficticias (auditoría, matriz de permisos, plano de oficina). Letra grande, botones amplios y mapa de temas como una línea de metro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
    COLOUR warm ivory ground, white rounded cards with soft shadows, blue #2f5bea and green #0e9460 lines, coral #ff7a59 accent, sunny yellow for everyday examples
    TYPE Nunito (rounded) 800 for titles, 500/600 for text, 20px base, user can enlarge
    LAYOUT laptop: hero text left, drawing right; two lines side by side; lesson card with drawing beside the text. Phone: one column, sticky pill buttons */
-:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#141821);--card:light-dark(#ffffff,#1e2331);--ink:light-dark(#1d2433,#f4f1ec);--mut:light-dark(#5a6171,#bac0cc);--soft:light-dark(#fcefe3,#262c3b);--line:light-dark(#eaded1,#353d50);--u1:light-dark(#2f5bea,#8ea9ff);--u2:light-dark(#0e9460,#52d8a0);--u3:light-dark(#7c4ddb,#c3a6ff);--u4:light-dark(#d9482a,#ff9a80);--co:light-dark(#f2643f,#ff9a80);--sun:light-dark(#ffefc2,#3a3119);--sunk:light-dark(#8a5a00,#ffd57a);--ok:light-dark(#0b7a43,#5ee39a);--okb:light-dark(#e2f7ea,#15301f);--bad:light-dark(#c8341f,#ff8f80);--badb:light-dark(#fde9e4,#3a1a16);--fo:#ffb400;--sh:0 1px 2px rgba(70,45,20,.06),0 8px 24px rgba(70,45,20,.08);--blob:light-dark(#ffffff,#1e2331)}
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#141821);--card:light-dark(#ffffff,#1e2331);--ink:light-dark(#1d2433,#f4f1ec);--mut:light-dark(#5a6171,#bac0cc);--soft:light-dark(#fcefe3,#262c3b);--line:light-dark(#eaded1,#353d50);--u1:light-dark(#2f5bea,#8ea9ff);--u2:light-dark(#0e9460,#52d8a0);--u3:light-dark(#7c4ddb,#c3a6ff);--u4:light-dark(#d9482a,#ff9a80);--u5:light-dark(#0b7c86,#5fd6e0);--co:light-dark(#f2643f,#ff9a80);--sun:light-dark(#ffefc2,#3a3119);--sunk:light-dark(#8a5a00,#ffd57a);--ok:light-dark(#0b7a43,#5ee39a);--okb:light-dark(#e2f7ea,#15301f);--bad:light-dark(#c8341f,#ff8f80);--badb:light-dark(#fde9e4,#3a1a16);--fo:#ffb400;--sh:0 1px 2px rgba(70,45,20,.06),0 8px 24px rgba(70,45,20,.08);--blob:light-dark(#ffffff,#1e2331)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 html{font-size:20px;scroll-padding-top:20px}
@@ -66,6 +66,7 @@ small{font-size:.8rem}
 .line.u2{--lc:var(--u2)}
 .line.u3{--lc:var(--u3)}
 .line.u4{--lc:var(--u4)}
+.line.u5{--lc:var(--u5)}
 .line h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .line h2 .tag{background:var(--lc);color:light-dark(#fff,#141821);border-radius:999px;padding:4px 16px;font-size:1rem}
 .line h2 small{font-weight:700;color:var(--mut);font-size:.85rem;width:100%}
@@ -98,6 +99,7 @@ small{font-size:.8rem}
 .u2x{--lc:var(--u2)}
 .u3x{--lc:var(--u3)}
 .u4x{--lc:var(--u4)}
+.u5x{--lc:var(--u5)}
 .sl{margin:0 0 .3em;font-size:.95rem}
 .seg{display:flex;gap:6px;margin-bottom:1rem}
 .sg{flex:1;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center}
@@ -550,6 +552,8 @@ const IC = {
   llaveinglesa: '<path d="M15 4a5 5 0 0 0-4.6 6.9L4 17.3V20h2.7l6.4-6.4A5 5 0 0 0 20 9l-3 1-2-2 1-3z"/>',
   muro: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5M15 5v5M6 10v5M12 10v5M18 10v5M9 15v4M15 15v4"/>',
   ojo: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  zonas: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5l2 2 3.5-4"/>',
   tunel: '<path d="M3 20v-8a9 9 0 0 1 18 0v8M7 20v-8a5 5 0 0 1 10 0v8M3 20h18"/>',
   sirena: '<path d="M7 18v-6a5 5 0 0 1 10 0v6M5 18h14v3H5zM12 3v2M4 7l1.5 1.5M20 7l-1.5 1.5"/>',
   disco: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
@@ -643,7 +647,7 @@ function home() {
   <section class="band hero"><div class="wrap">
     <div>
       <h1>Repasa seguridad informática, paso a paso</h1>
-      <p class="lead">Explicaciones cortas con ejemplos de la vida diaria, prácticas para tocar y tarjetas para memorizar. Unidades 1 y 2 del curso MF0486.</p>
+      <p class="lead">Explicaciones cortas con ejemplos de la vida diaria, prácticas para tocar y tarjetas para memorizar. Unidades 1, 2 y 3 del curso MF0486.</p>
       <div class="acts"><a class="btn pri" href="#tema-${next.id}">${n ? 'Continuar con el tema ' + next.id : 'Empezar por el tema 1'}</a><a class="btn" href="#tarjetas">Repasar tarjetas (${pend})</a></div>
       <div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${T.length}" aria-valuenow="${n}"><span style="width:${(n / T.length * 100).toFixed(1)}%"></span></div><p><b>${n} de ${T.length}</b> temas terminados${S.best != null ? ` · Mejor examen: <b>${S.best} de 10</b>` : ''}</p></div>
     </div>

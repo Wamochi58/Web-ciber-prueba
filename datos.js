@@ -1,10 +1,11 @@
 /* Contenido de la web. Para añadir un tema nuevo, copia un bloque { ... } y cambia sus textos.
-   Tipos de práctica: clas (clasificar), ord (ordenar), phish, pass, matriz, fw, cesar. */
+   Tipos de práctica: clas (clasificar), ord (ordenar), match (elegir), multi (marcar varias), phish, pass, matriz, fw, cesar. */
 window.UNIDADES = [
   { id: 1, t: 'Unidad 1', sub: 'Fundamentos, amenazas y riesgos', c: 'u1' },
   { id: 2, t: 'Unidad 2', sub: 'Gestión de la seguridad y continuidad', c: 'u2' },
   { id: 3, t: 'Taller de Linux', sub: 'Prácticas con Ubuntu en la terminal', c: 'u3' },
-  { id: 4, t: 'Extra', sub: 'Inteligencia artificial para el día a día', c: 'u4' }
+  { id: 4, t: 'Extra', sub: 'Inteligencia artificial para el día a día', c: 'u4' },
+  { id: 5, t: 'Unidad 3', sub: 'Miniproyectos: repaso ampliado y prácticas finales', c: 'u5' }
 ];
 
 window.TEMAS = [
@@ -6488,5 +6489,1674 @@ window.TEMAS = [
     ['chown y chgrp', 'chown usuario:grupo archivo cambia el dueño y el grupo; chgrp, solo el grupo.'],
     ['Carpeta de departamento', 'root:departamento con 770; sus documentos con 660.']
   ]
+},
+
+/* ================= UNIDAD 3 · MINIPROYECTOS (temario ampliado, 14 dic) ================= */
+/* ---------------- 23 ---------------- */
+{
+  id: 23,
+  ud: 5,
+  ses: 'UD3 · S01 · Práctica 01',
+  ic: 'medidor',
+  t: 'Planificar la seguridad y analizar riesgos',
+  res: 'Primero se decide qué proteger, frente a qué, con qué medidas y quién se encarga. Riesgo = probabilidad × impacto.',
+  scr: [
+    {
+      h: 'Planificar antes de comprar',
+      p: [
+        'La seguridad no es solo instalar un antivirus. Hay que decidir qué se protege, frente a qué amenazas, con qué medidas y quién es responsable.',
+        'Sin un plan se gasta dinero en herramientas que no resuelven lo importante.',
+        'Es un proceso que no termina: analizar, decidir, poner en marcha, comprobar y mejorar.'
+      ],
+      caso: 'Elena dirige una asesoría con 12 empleados. Tiene un servidor de archivos, 12 ordenadores, un router con Wi-Fi, correo en la nube, una impresora, un programa de clientes y facturas, y un disco USB para las copias. Quiere ordenar la seguridad y empieza por el plan.',
+      an: {
+        ic: '🧳',
+        t: 'Planificar la seguridad es preparar un viaje',
+        x: 'Antes de salir miras qué llevas de valor, qué puede salir mal y qué haces para evitarlo: seguro de viaje, candado en la maleta, copia del pasaporte. No compras cosas al azar.',
+        map: [['Activos', 'Lo que llevas de valor'], ['Amenazas', 'Lo que puede salir mal'], ['Medidas', 'Candado, seguro, copia']]
+      }
+    },
+    {
+      h: 'Los cinco objetivos',
+      p: [
+        'Confidencialidad: solo lo ve quien está autorizado.',
+        'Integridad: los datos son correctos y nadie los cambia sin permiso.',
+        'Disponibilidad: funciona cuando hace falta.',
+        'Autenticidad: se puede comprobar quién envía o crea algo.',
+        'Trazabilidad: se puede saber quién hizo cada cosa y cuándo.'
+      ],
+      ej: 'En una clínica: solo el personal autorizado ve el historial, nadie cambia una receta sin permiso y el historial está disponible durante la consulta.',
+      chk: {
+        q: 'Desaparece un documento y nadie sabe quién lo borró. ¿Qué objetivo falla?',
+        o: ['Trazabilidad', 'Disponibilidad', 'Autenticidad'],
+        a: 0,
+        x: 'La trazabilidad permite reconstruir quién hizo qué y cuándo.'
+      }
+    },
+    {
+      h: 'Qué hay que proteger: los activos',
+      p: [
+        'Un activo es todo lo que tiene valor y cuyo daño perjudica a la empresa.',
+        'Información, equipos, programas, servicios (correo, web, copias), personas, instalaciones y también la reputación.',
+        'Se apuntan en un inventario: qué es, quién es el responsable, dónde está, para qué sirve y lo importante que es (criticidad).'
+      ],
+      tabla: {
+        head: ['ID', 'Activo', 'Responsable', 'Criticidad (1-5)'],
+        rows: [
+          ['A1', 'Servidor de archivos', 'Informática', '5'],
+          ['A2', 'Programa de clientes y facturas', 'Administración', '5'],
+          ['A3', 'Disco USB de copias', 'Informática', '4'],
+          ['A4', 'Impresora', 'Oficina', '2']
+        ]
+      },
+      caso: 'Así empieza el inventario de Elena. La impresora también cuenta, pero si falla un día la asesoría sigue trabajando. Sin el servidor, no.',
+      chk: {
+        q: '¿Cuál de estos también es un activo?',
+        o: ['El servicio de correo electrónico', 'Solo los ordenadores', 'Solo lo que cuesta más de 1.000 €'],
+        a: 0,
+        x: 'Los servicios, las personas y la información también son activos.'
+      }
+    },
+    {
+      h: 'Clasificar la información',
+      p: [
+        'No toda la información es igual de delicada. Una clasificación sencilla:',
+        'Pública (se puede difundir), interna (uso diario de la empresa), confidencial (acceso limitado) y restringida (muy sensible, con controles reforzados).',
+        'Cada nivel tiene sus reglas: quién lo ve, dónde se guarda, cómo se envía, cuánto se conserva y cómo se destruye.'
+      ],
+      ej: 'El horario de la tienda es público. Las contraseñas de administración son restringidas.',
+      chk: {
+        q: 'Las facturas de los clientes de la asesoría son…',
+        o: ['Confidenciales', 'Públicas', 'No hace falta clasificarlas'],
+        a: 0,
+        x: 'Tienen datos de clientes: su acceso debe limitarse.'
+      }
+    },
+    {
+      h: 'Amenaza, vulnerabilidad e impacto',
+      p: [
+        'Amenaza: lo que puede causar daño (ransomware, incendio, robo, un error).',
+        'Vulnerabilidad: la debilidad que se aprovecha (un programa sin actualizar, una contraseña débil, no tener copias).',
+        'Impacto: lo que pasaría si ocurre. Probabilidad: lo fácil que es que ocurra.'
+      ],
+      caso: 'En la asesoría, todos pueden modificar todos los documentos (vulnerabilidad). Si entra un ransomware (amenaza), cifraría los papeles de toda la empresa (impacto).',
+      an: {
+        ic: '🏠',
+        t: 'Es una ventana abierta en casa',
+        x: 'El ladrón es la amenaza. La ventana abierta es la vulnerabilidad. Lo que se lleva es el impacto. Si vives en un bajo, la probabilidad es mayor.',
+        map: [['Amenaza', 'Ladrón'], ['Vulnerabilidad', 'Ventana abierta'], ['Impacto', 'Lo que se lleva']]
+      },
+      chk: {
+        q: '«El router tiene la contraseña de fábrica». ¿Qué es?',
+        o: ['Una vulnerabilidad', 'Una amenaza', 'Un impacto'],
+        a: 0,
+        x: 'Es una debilidad que alguien podría aprovechar.'
+      }
+    },
+    {
+      h: 'Riesgo = probabilidad × impacto',
+      p: [
+        'Se da un valor de 1 a 5 a la probabilidad y otro al impacto, y se multiplican.',
+        'De 1 a 4, bajo. De 5 a 9, moderado. De 10 a 16, alto. De 17 a 25, muy alto (crítico).',
+        'No es una medida exacta: sirve para comparar y decidir por dónde empezar. Un riesgo bajo no se ignora si tiene consecuencias legales.'
+      ],
+      tabla: {
+        head: ['Activo', 'Amenaza', 'Vulnerabilidad', 'P', 'I', 'Riesgo'],
+        rows: [
+          ['Servidor de archivos', 'Ransomware', 'Permisos para todos', '4', '5', '20'],
+          ['Router', 'Acceso no autorizado', 'Contraseña de fábrica', '3', '4', '12'],
+          ['Portátil', 'Robo', 'Disco sin cifrar', '3', '4', '12'],
+          ['Web', 'Ataque', 'Sin actualizar', '4', '3', '12']
+        ]
+      },
+      chk: {
+        q: 'Probabilidad 4 e impacto 5. ¿Cuánto da y qué nivel es?',
+        o: ['20, muy alto', '9, moderado', '45, imposible'],
+        a: 0,
+        x: '4 × 5 = 20, entre 17 y 25.'
+      }
+    },
+    {
+      h: 'Los pasos del análisis',
+      p: [
+        '1. Decidir qué se analiza (el alcance). 2. Hacer el inventario. 3. Pensar en las amenazas. 4. Buscar las vulnerabilidades.',
+        '5. Valorar probabilidad e impacto. 6. Calcular y ordenar. 7. Elegir medidas y responsables. 8. Aceptar lo que queda o planear más medidas. 9. Revisarlo cada cierto tiempo.'
+      ],
+      caso: 'Elena decide analizar toda la oficina y el correo en la nube. Lo de su casa queda fuera del alcance.'
+    },
+    {
+      h: 'Cuatro formas de tratar un riesgo',
+      p: [
+        'Evitar: dejar de hacer lo que lo provoca.',
+        'Reducir: poner medidas que bajen la probabilidad o el impacto.',
+        'Transferir: pasar parte de las consecuencias a otro, con un seguro o un contrato. La responsabilidad no desaparece.',
+        'Aceptar: asumir lo que queda (el riesgo residual), con la firma de quien tiene autoridad.'
+      ],
+      chk: {
+        q: 'Elena contrata un seguro contra ciberataques. ¿Qué hace con el riesgo?',
+        o: ['Transferirlo', 'Evitarlo', 'Aceptarlo sin más'],
+        a: 0,
+        x: 'Pasa parte de las consecuencias económicas a la aseguradora, pero sigue siendo responsable.'
+      },
+      an: {
+        ic: '☔',
+        t: 'Es lo que haces cuando amenaza lluvia',
+        x: 'Evitar: no sales. Reducir: coges paraguas. Transferir: dejas el coche en un parking cubierto que se hace cargo del granizo. Aceptar: sales sin nada y asumes que te mojas.',
+        map: [['Evitar', 'No salir'], ['Reducir', 'Paraguas'], ['Transferir', 'Parking cubierto'], ['Aceptar', 'Mojarse']]
+      }
+    },
+    {
+      h: 'Tipos de controles',
+      p: [
+        'Preventivos: intentan que no pase (doble factor, permisos mínimos, actualizar).',
+        'Detectivos: avisan de que pasa (registros, alertas).',
+        'Correctivos: ayudan a recuperarse (restaurar copias, quitar el malware).',
+        'Disuasorios: quitan las ganas (avisos y normas). Compensatorios: una protección alternativa cuando no se puede poner la ideal.',
+        'Además pueden ser administrativos (una norma), técnicos (el cifrado) o físicos (una cerradura).'
+      ],
+      chk: {
+        q: 'Una alarma que avisa de inicios de sesión raros es un control…',
+        o: ['Detectivo', 'Preventivo', 'Correctivo'],
+        a: 0,
+        x: 'No lo impide, pero permite descubrirlo.'
+      }
+    },
+    {
+      h: 'Política, norma, procedimiento y guía',
+      p: [
+        'Política: la regla general y el compromiso de la empresa. Norma: un requisito obligatorio. Procedimiento: los pasos para hacer una tarea. Guía: consejos.',
+        'Un documento que nadie conoce ni aplica no mejora nada.'
+      ],
+      tabla: {
+        head: ['Tipo', 'Ejemplo'],
+        rows: [
+          ['Política', 'Los sistemas se protegen frente a accesos no autorizados'],
+          ['Norma', 'La cuenta de administrador no se usa para el trabajo diario'],
+          ['Procedimiento', 'Pasos para crear una cuenta de administración aparte'],
+          ['Guía', 'Consejos para elegir una buena contraseña']
+        ]
+      },
+      chk: {
+        q: '«Paso 1: abre el panel. Paso 2: pulsa Nuevo usuario…». ¿Qué es?',
+        o: ['Un procedimiento', 'Una política', 'Una guía'],
+        a: 0,
+        x: 'Explica cómo hacer una tarea, paso a paso.'
+      }
+    },
+    {
+      h: 'Quién hace qué',
+      p: [
+        'La dirección aprueba los objetivos y acepta los riesgos importantes. El responsable de seguridad coordina. Los técnicos ponen las medidas. Los usuarios cumplen las normas y avisan de incidentes.',
+        'El plan se revisa cuando llega un servicio nuevo, cambia la red, hay un incidente o aparece una amenaza importante.'
+      ],
+      caso: 'El plan de Elena empieza por tres riesgos: el ransomware en el servidor (permisos para todo el mundo), perder las copias (el disco está siempre conectado) y el router con su configuración de fábrica. Ella aprueba el plan y el técnico lo pone en marcha.'
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Qué diferencia hay entre amenaza y vulnerabilidad?',
+      o: ['La amenaza puede causar daño; la vulnerabilidad es la debilidad que aprovecha', 'Son lo mismo', 'La vulnerabilidad siempre viene de fuera'],
+      a: 0,
+      x: 'Ransomware es una amenaza; no tener copias es una vulnerabilidad.'
+    },
+    {
+      q: '¿Por qué un servicio como el correo es un activo?',
+      o: ['Porque tiene valor y su caída perjudica a la empresa', 'Porque se puede tocar', 'No lo es'],
+      a: 0,
+      x: 'Un activo es todo lo que tiene valor para la organización.'
+    },
+    {
+      q: 'Dejar de ofrecer un servicio para no correr su riesgo es…',
+      o: ['Evitar', 'Reducir', 'Transferir'],
+      a: 0,
+      x: 'Se elimina la actividad que provoca el riesgo.'
+    },
+    {
+      q: '¿Qué es el riesgo residual?',
+      o: ['El que queda después de aplicar las medidas', 'El riesgo antes de analizarlo', 'Un riesgo que ya no existe'],
+      a: 0,
+      x: 'Siempre queda algo. Quien tiene autoridad decide si se acepta.'
+    },
+    {
+      q: '¿Por qué hay que revisar el análisis de riesgos?',
+      o: ['Porque cambian los sistemas, las vulnerabilidades y las amenazas', 'Porque caduca por ley cada semana', 'No hace falta revisarlo'],
+      a: 0,
+      x: 'No hay una configuración segura para siempre.'
+    },
+    {
+      q: 'Restaurar los archivos desde una copia es un control…',
+      o: ['Correctivo', 'Disuasorio', 'Preventivo'],
+      a: 0,
+      x: 'Ayuda a volver a la normalidad después del problema.'
+    }
+  ],
+  prac: [
+    {
+      type: 'matriz',
+      sc: [
+        ['Un ransomware cifra la carpeta compartida de la asesoría, donde todos pueden modificarlo todo', 4, 5, 'Con permisos para todos, un solo descuido afecta a toda la empresa.'],
+        ['Las copias se pierden junto al servidor porque el disco USB está siempre conectado', 3, 5, 'Un ransomware cifraría también el disco de copias.'],
+        ['Alguien entra en el router porque conserva su configuración de fábrica', 3, 4, 'Las contraseñas de fábrica son públicas y se prueban mucho.'],
+        ['Se avería la impresora multifunción', 3, 1, 'Molesta, pero la asesoría sigue trabajando.'],
+        ['Un empleado abre un correo falso desde el correo en la nube', 4, 3, 'Es muy habitual, aunque el daño depende de lo que haga después.']
+      ],
+      nota: 'Escenario de la Práctica 1 (la asesoría). Valoración orientativa: lo importante es razonarla.'
+    },
+    {
+      type: 'clas',
+      t: '¿Cómo trata Elena cada riesgo?',
+      ins: 'Elige la estrategia que se está aplicando.',
+      cats: ['Evitar', 'Reducir', 'Transferir', 'Aceptar'],
+      items: [
+        ['Desconecta el disco de copias del servidor cuando termina cada copia', 1, 'Baja el impacto de un ransomware.'],
+        ['Contrata un seguro que cubre parte de los gastos de un ciberataque', 2, 'Pasa parte de las consecuencias a la aseguradora.'],
+        ['Deja de guardar copias de clientes en memorias USB personales', 0, 'Elimina la actividad que provoca el riesgo.'],
+        ['Firma que asume el riesgo de que se averíe la impresora', 3, 'El impacto es bajo y lo acepta conscientemente.'],
+        ['Cambia la contraseña de fábrica del router', 1, 'Baja la probabilidad de un acceso no autorizado.'],
+        ['Pone permisos por departamento en la carpeta compartida', 1, 'Limita lo que puede dañar una sola cuenta.']
+      ]
+    },
+    {
+      type: 'clas',
+      t: '¿Qué tipo de control es?',
+      ins: 'Clasifica cada medida según su finalidad.',
+      cats: ['Preventivo', 'Detectivo', 'Correctivo', 'Disuasorio'],
+      items: [
+        ['Activar el doble factor en el correo', 0, 'Intenta impedir el acceso con una contraseña robada.'],
+        ['Revisar los registros de inicio de sesión cada semana', 1, 'Permite descubrir accesos raros.'],
+        ['Restaurar la carpeta desde la copia de ayer', 2, 'Recupera el estado correcto.'],
+        ['Cartel: «Los accesos a este equipo quedan registrados»', 3, 'Quita las ganas de actuar mal.'],
+        ['Instalar las actualizaciones pendientes', 0, 'Cierra fallos antes de que se aprovechen.'],
+        ['Una alerta cuando alguien borra muchos archivos de golpe', 1, 'Avisa de que algo está pasando.']
+      ]
+    }
+  ],
+  cards: [
+    ['Los cinco objetivos de seguridad', 'Confidencialidad, integridad, disponibilidad, autenticidad y trazabilidad.'],
+    ['¿Qué es un activo?', 'Todo lo que tiene valor: información, equipos, programas, servicios, personas, instalaciones y reputación.'],
+    ['Qué se apunta en un inventario', 'Qué es, responsable, ubicación, función, de qué depende y criticidad.'],
+    ['Clasificación de la información', 'Pública, interna, confidencial y restringida.'],
+    ['Fórmula del riesgo', 'Riesgo = probabilidad × impacto (de 1 a 5 cada uno).'],
+    ['Niveles de riesgo', '1-4 bajo, 5-9 moderado, 10-16 alto, 17-25 muy alto.'],
+    ['Cuatro tratamientos del riesgo', 'Evitar, reducir, transferir y aceptar.'],
+    ['Tipos de controles', 'Preventivos, detectivos, correctivos, disuasorios y compensatorios.'],
+    ['Política, norma, procedimiento, guía', 'Regla general, requisito obligatorio, pasos de una tarea y consejos.']
+  ],
+  caso: 'La asesoría de Elena'
+},
+
+/* ---------------- 24 ---------------- */
+{
+  id: 24,
+  ud: 5,
+  ses: 'UD3 · S02 · Práctica 02',
+  ic: 'edificio',
+  t: 'Protección de datos y seguridad física',
+  res: 'Los datos se protegen en todo su ciclo de vida, de la recogida a la destrucción. Y los equipos, con puertas, SAI y buenos hábitos.',
+  scr: [
+    {
+      h: 'La información vale más que el equipo',
+      p: [
+        'Un ordenador se compra otra vez. Recuperar una base de datos de clientes o unas facturas puede ser imposible.',
+        'Proteger la información no es solo cosa de informática: cuentan los hábitos de las personas, los contratos y cómo se organiza la oficina.'
+      ],
+      caso: 'Rosa encarga una inspección de su oficina. Hay papeles sobre las mesas, un ordenador desbloqueado, el armario de red sin cerradura, visitas que llegan a los puestos y un disco de copias junto al servidor.',
+      an: {
+        ic: '📒',
+        t: 'Es como una agenda de contactos',
+        x: 'Si pierdes el móvil, compras otro. Lo que duele es perder los contactos y las fotos. Con las empresas pasa igual.',
+        map: [['Equipo', 'El móvil'], ['Información', 'Contactos y fotos']]
+      }
+    },
+    {
+      h: 'El ciclo de vida de los datos',
+      p: [
+        'Recogida: por un canal seguro y solo lo necesario. Almacenamiento: con permisos, cifrado si hace falta y copias.',
+        'Consulta: solo quien está autorizado y sin que lo vean otros. Envío: por canales cifrados y comprobando a quién va.',
+        'Conservación: con un plazo. Eliminación: de forma que no se pueda recuperar.'
+      ],
+      chk: {
+        q: 'La pantalla de recepción muestra datos de pacientes a quienes esperan. ¿Qué fase falla?',
+        o: ['La consulta', 'La recogida', 'La conservación'],
+        a: 0,
+        x: 'Al consultar, la información no debe quedar a la vista de terceros.'
+      }
+    },
+    {
+      h: 'Las reglas de la protección de datos',
+      p: [
+        'En España se aplican el RGPD y la LOPDGDD. Algunos principios:',
+        'Transparencia (explicar para qué), finalidad (solo para ese fin), minimización (solo lo necesario), exactitud, plazo de conservación, confidencialidad y responsabilidad proactiva (poder demostrar que cumples).',
+        'Esto es formación, no asesoramiento legal.'
+      ],
+      ej: 'Una tienda necesita tu dirección para enviarte el pedido. No necesita saber tu religión.',
+      chk: {
+        q: 'Pedir solo los datos imprescindibles se llama…',
+        o: ['Minimización', 'Exactitud', 'Transparencia'],
+        a: 0,
+        x: 'Menos datos, menos que proteger y menos que perder.'
+      }
+    },
+    {
+      h: 'Datos personales y categorías especiales',
+      p: [
+        'Dato personal es cualquier información sobre una persona identificable: nombre, correo, teléfono, una foto o una IP asociada a alguien.',
+        'Algunos necesitan protección reforzada (categorías especiales): salud, ideología, religión, afiliación sindical, genética, biometría para identificar, vida u orientación sexual.'
+      ],
+      caso: 'Una clínica de fisioterapia guarda la salud de sus pacientes: es una categoría especial y necesita controles más fuertes.',
+      chk: {
+        q: '¿Cuál es una categoría especial de datos?',
+        o: ['Un informe sobre una lesión', 'El horario de la clínica', 'El nombre de la calle de la clínica'],
+        a: 0,
+        x: 'Los datos de salud tienen protección reforzada.'
+      }
+    },
+    {
+      h: 'Borrar no es eliminar',
+      p: [
+        'Vaciar la papelera o hacer un formateo rápido no siempre borra de verdad: los datos se pueden recuperar.',
+        'Los discos que salen de la empresa se borran con un procedimiento seguro o se destruyen.',
+        'Los soportes (USB, discos) se apuntan en un inventario, se etiquetan y se guardan según lo delicado de su contenido.'
+      ],
+      an: {
+        ic: '📚',
+        t: 'Es quitar el índice de un libro',
+        x: 'Borrar un archivo es arrancar la línea del índice: las páginas siguen ahí hasta que se escribe encima. Quien busque bien, las encuentra.',
+        map: [['Borrado normal', 'Quitar la línea del índice'], ['Borrado seguro', 'Destruir las páginas']]
+      },
+      chk: {
+        q: 'Vas a regalar un portátil viejo de la empresa. ¿Qué haces?',
+        o: ['Borrado seguro del disco o destruirlo', 'Vaciar la papelera', 'Cambiarle el fondo de pantalla'],
+        a: 0,
+        x: 'Con la papelera los datos se pueden recuperar.'
+      }
+    },
+    {
+      h: 'Seguridad física',
+      p: [
+        'Evita que alguien robe, manipule o desconecte los equipos, y protege de accidentes.',
+        'Amenazas: robo, incendio, agua, calor, cortes de luz, cables dañados, armarios manipulados y memorias USB perdidas.',
+        'Una sala de servidores necesita puerta controlada, ventilación, detección de incendios, protección eléctrica y cables ordenados.'
+      ],
+      caso: 'El armario de red de Rosa no tiene cerradura y está en un pasillo: cualquiera podría desenchufar algo.'
+    },
+    {
+      h: 'Controlar quién entra',
+      p: [
+        'Cerraduras, tarjetas, códigos, videovigilancia con garantías, registro de visitas y acompañar al personal de fuera.',
+        'Mínimo privilegio también en el espacio: no todo el mundo necesita entrar en la sala técnica.',
+        'Una tarjeta perdida se anula enseguida. Los accesos se revisan cuando alguien cambia de puesto o se va.'
+      ],
+      chk: {
+        q: 'Un empleado pierde su tarjeta de acceso. ¿Qué se hace?',
+        o: ['Anularla cuanto antes', 'Esperar a ver si aparece', 'Nada, ya tiene otra copia'],
+        a: 0,
+        x: 'Quien la encuentre podría entrar.'
+      }
+    },
+    {
+      h: 'Luz, temperatura y agua',
+      p: [
+        'Un SAI da energía durante un rato si se va la luz, para apagar bien los equipos. No es un generador ni dura para siempre.',
+        'También ayudan los protectores contra subidas de tensión, la toma de tierra, la climatización y sensores de humo, agua o temperatura.'
+      ],
+      an: {
+        ic: '🔋',
+        t: 'El SAI es la batería externa del móvil',
+        x: 'Te da un rato de margen para guardar y apagar con calma. No sirve para pasar el día entero sin enchufe.',
+        map: [['SAI', 'Batería externa'], ['Generador', 'Enchufe propio']]
+      },
+      chk: {
+        q: '¿Para qué sirve sobre todo un SAI?',
+        o: ['Para tener tiempo de apagar bien los equipos', 'Para funcionar días sin luz', 'Para enfriar el servidor'],
+        a: 0,
+        x: 'Da autonomía temporal, no ilimitada.'
+      }
+    },
+    {
+      h: 'Engaños para entrar',
+      p: [
+        'Colarse detrás de alguien con tarjeta (tailgating), hacerse pasar por técnico o mensajero, buscar papeles en la basura o mirar contraseñas por encima del hombro.',
+        'Se evita comprobando identidades, sin dejar pasar «por educación», bloqueando la sesión al levantarte y guardando los papeles.'
+      ],
+      chk: {
+        q: 'Alguien sin tarjeta entra justo detrás de ti con una sonrisa. ¿Cómo se llama?',
+        o: ['Tailgating', 'Phishing', 'Hardening'],
+        a: 0,
+        x: 'Es aprovechar la cortesía para entrar sin credencial propia.'
+      }
+    },
+    {
+      h: 'Portátiles, móviles y USB',
+      p: [
+        'Salen de la oficina y se pierden o se roban. Necesitan bloqueo automático, buena contraseña, disco cifrado, actualizaciones y, si se puede, localización o borrado a distancia.',
+        'Nada de dejarlos a la vista en el coche. Los datos de la empresa van a sitios gestionados, no a memorias USB personales.',
+        'Para los USB, un procedimiento: quién lo pide, quién autoriza, qué se copia, cifrado, registro de entrega, qué hacer si se pierde y cómo se devuelve.'
+      ],
+      caso: 'Rosa crea un registro: cada USB de la oficina tiene número, va cifrado y se apunta a quién se entrega y cuándo se devuelve.'
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Qué significa minimización de datos?',
+      o: ['Recoger solo los datos necesarios', 'Comprimir los archivos', 'Borrar todo cada día'],
+      a: 0,
+      x: 'Si no hace falta para el fin, no se pide.'
+    },
+    {
+      q: '¿Por qué no basta con vaciar la papelera?',
+      o: ['Porque los datos se pueden recuperar', 'Porque es ilegal', 'Sí basta siempre'],
+      a: 0,
+      x: 'Hace falta un borrado seguro o destruir el soporte.'
+    },
+    {
+      q: 'Un SAI…',
+      o: ['Da energía un tiempo para apagar los equipos correctamente', 'Genera electricidad sin límite', 'Es un tipo de antivirus'],
+      a: 0,
+      x: 'No debe confundirse con un generador.'
+    },
+    {
+      q: '¿Por qué conviene cifrar los portátiles?',
+      o: ['Para que, si los roban, no se puedan leer los datos', 'Para que vayan más rápido', 'Para ahorrar batería'],
+      a: 0,
+      x: 'Salen del lugar protegido y se pierden o se roban.'
+    },
+    {
+      q: 'Los datos de salud son…',
+      o: ['Una categoría especial con protección reforzada', 'Datos públicos', 'Datos que no son personales'],
+      a: 0,
+      x: 'Su tratamiento tiene condiciones específicas.'
+    },
+    {
+      q: '¿Qué riesgo reduce controlar el acceso a la sala técnica?',
+      o: ['Que alguien robe, manipule o desconecte equipos', 'Que llegue spam', 'Que la web vaya lenta'],
+      a: 0,
+      x: 'Es seguridad física.'
+    }
+  ],
+  prac: [
+    {
+      type: 'clas',
+      t: 'Clasifica la información',
+      ins: 'Elige el nivel que mejor encaja en una empresa normal.',
+      cats: ['Pública', 'Interna', 'Confidencial', 'Restringida'],
+      items: [
+        ['Horario comercial publicado en la web', 0, 'Está pensado para que lo vea todo el mundo.'],
+        ['Organigrama interno', 1, 'Es de uso diario dentro de la empresa.'],
+        ['Facturas de clientes', 2, 'Tienen datos de clientes: acceso limitado.'],
+        ['Contraseñas de administración', 3, 'Su filtración daría el control de los sistemas.'],
+        ['Expedientes con datos de salud', 3, 'Información especialmente sensible.'],
+        ['Folleto con los precios de los servicios', 0, 'Se reparte a los clientes.']
+      ]
+    },
+    {
+      type: 'match',
+      t: 'Inspección de la oficina de Rosa',
+      ins: 'Elige la medida que corrige cada situación.',
+      items: [
+        ['Un ordenador se queda desbloqueado al levantarse', ['Bloqueo automático y bloquear al levantarse', 'Comprar un monitor más grande', 'Apagar la Wi-Fi'], 0, 'Evita que otro use la sesión.'],
+        ['El armario de comunicaciones no tiene cerradura', ['Cerradura y control de llaves', 'Pintarlo de otro color', 'Ponerle un cartel de «No tocar»'], 0, 'Impide la manipulación.'],
+        ['Las visitas se acercan a los puestos de trabajo', ['Registro y acompañamiento de visitas', 'Pedirles que no miren', 'Quitar las sillas'], 0, 'Limita lo que pueden ver o tocar.'],
+        ['El disco externo de copias está junto al servidor', ['Guardar una copia en otro lugar y desconectada', 'Ponerlo encima del servidor', 'Hacer menos copias'], 0, 'Un incendio o un ransomware no se llevaría las dos cosas.'],
+        ['No hay registro de entrega de portátiles', ['Inventario con quién tiene cada portátil', 'Prohibir los portátiles', 'Confiar en la memoria'], 0, 'Si uno falta, se sabe enseguida.'],
+        ['Hay documentos impresos sobre las mesas', ['Mesa limpia: guardarlos bajo llave', 'Ponerlos boca abajo', 'Imprimir en letra más pequeña'], 0, 'Evita que los lea quien pasa.']
+      ]
+    },
+    {
+      type: 'clas',
+      t: '¿Barato y rápido o necesita inversión?',
+      ins: 'Para el plan de mejoras, separa las medidas inmediatas de las que cuestan dinero.',
+      cats: ['Inmediata y de bajo coste', 'Necesita inversión'],
+      items: [
+        ['Activar el bloqueo automático de pantalla', 0, 'Es un ajuste del sistema.'],
+        ['Instalar un SAI para el servidor', 1, 'Hay que comprarlo.'],
+        ['Acompañar siempre a las visitas', 0, 'Es una norma de funcionamiento.'],
+        ['Climatización para la sala técnica', 1, 'Requiere obra y equipo.'],
+        ['Guardar los expedientes en un armario con llave que ya existe', 0, 'Solo cambia un hábito.'],
+        ['Control de acceso con tarjetas', 1, 'Requiere instalación.']
+      ]
+    }
+  ],
+  cards: [
+    ['Fases del ciclo de vida de los datos', 'Recogida, almacenamiento, consulta, envío, conservación y eliminación.'],
+    ['Minimización', 'Recoger solo los datos necesarios para la finalidad.'],
+    ['Responsabilidad proactiva', 'La empresa debe poder demostrar que cumple.'],
+    ['Categorías especiales de datos', 'Salud, ideología, religión, afiliación sindical, genética, biometría, vida u orientación sexual.'],
+    ['¿Basta con la papelera o un formateo rápido?', 'No. Hace falta borrado seguro o destruir el soporte.'],
+    ['¿Qué hace un SAI?', 'Da energía un rato para apagar bien los equipos. No es un generador.'],
+    ['Tailgating', 'Colarse detrás de una persona autorizada sin usar credencial propia.'],
+    ['Portátil seguro', 'Bloqueo automático, buena contraseña, disco cifrado, actualizaciones y borrado remoto si se puede.']
+  ],
+  caso: 'La oficina de Rosa'
+},
+
+/* ---------------- 25 ---------------- */
+{
+  id: 25,
+  ud: 5,
+  ses: 'UD3 · S03 · Práctica 03',
+  ic: 'llave',
+  t: 'Identidad, permisos y registros',
+  res: 'Identificarse es decir quién eres, autenticarse es demostrarlo y la autorización decide qué puedes hacer. Una cuenta por persona y todo registrado.',
+  scr: [
+    {
+      h: 'Tres pasos que se confunden',
+      p: [
+        'Identificación: dices quién eres (escribes tu usuario).',
+        'Autenticación: el sistema comprueba que eres tú (contraseña y segundo factor).',
+        'Autorización: el sistema decide qué puedes hacer una vez dentro.'
+      ],
+      caso: 'Tomás tiene una empresa con cuatro departamentos: Dirección, Administración, Ventas y Soporte. Hoy todos usan la misma cuenta para la carpeta compartida y tres personas saben la contraseña de administrador. Cuando desaparece un documento, nadie sabe quién fue.',
+      an: {
+        ic: '🏨',
+        t: 'Es llegar a un hotel',
+        x: 'Dices tu nombre en recepción (identificación), enseñas el DNI (autenticación) y te dan una tarjeta que abre tu habitación y el gimnasio, pero no la cocina (autorización).',
+        map: [['Identificación', 'Decir tu nombre'], ['Autenticación', 'Enseñar el DNI'], ['Autorización', 'Qué puertas abre tu tarjeta']]
+      },
+      chk: {
+        q: 'Ya has entrado, pero no puedes abrir la carpeta de Nóminas. ¿Qué paso te lo impide?',
+        o: ['La autorización', 'La identificación', 'La autenticación'],
+        a: 0,
+        x: 'Estar dentro no da acceso a todo.'
+      }
+    },
+    {
+      h: 'Factores y doble factor',
+      p: [
+        'Algo que sabes (contraseña, PIN), algo que tienes (móvil, llave de seguridad) y algo que eres (huella, cara).',
+        'El doble factor (MFA) combina factores de tipos distintos. Dos contraseñas no son dos factores.',
+        'Ayuda mucho, pero no lo para todo: hay engaños en tiempo real, robo de sesión o personas que aceptan avisos por cansancio.'
+      ],
+      chk: {
+        q: '¿Cuál es un doble factor de verdad?',
+        o: ['Contraseña y código del móvil', 'Contraseña y PIN', 'Dos contraseñas distintas'],
+        a: 0,
+        x: 'Algo que sabes más algo que tienes.'
+      }
+    },
+    {
+      h: 'Contraseñas y gestores',
+      p: [
+        'Mejor larga que llena de símbolos previsibles. Una frase larga y al azar funciona bien.',
+        'Errores: repetirla, usar datos personales, compartirla, apuntarla en un documento sin proteger o enviarla por mensaje.',
+        'Un gestor crea y guarda una distinta para cada sitio. Su contraseña maestra debe ser fuerte, única y con doble factor.'
+      ]
+    },
+    {
+      h: 'Cómo se guardan las contraseñas',
+      p: [
+        'Un sistema bien hecho no guarda tu contraseña, sino un resumen (hash) hecho con funciones pensadas para eso, como Argon2id, bcrypt o scrypt.',
+        'Un hash no se «descifra». Al entrar, el sistema calcula el resumen de lo que escribes y lo compara.',
+        'La sal es un dato al azar distinto para cada usuario: así dos personas con la misma contraseña no tienen el mismo resumen.'
+      ],
+      an: {
+        ic: '🥤',
+        t: 'Un hash es un batido',
+        x: 'Con la fruta haces el batido, pero del batido no puedes sacar la fruta entera. Para comprobar, haces otro batido con la misma fruta y miras si sale igual. La sal es un ingrediente secreto distinto en cada vaso.',
+        map: [['Contraseña', 'Fruta'], ['Hash', 'Batido'], ['Sal', 'Ingrediente distinto en cada vaso']]
+      },
+      chk: {
+        q: '¿Qué diferencia hay entre hash y cifrado?',
+        o: ['El hash no se puede deshacer; el cifrado sí, con la clave', 'Son lo mismo', 'El hash es más lento de leer'],
+        a: 0,
+        x: 'Por eso un hash no se «descifra».'
+      }
+    },
+    {
+      h: 'Una cuenta por persona',
+      p: [
+        'Con una cuenta compartida no se puede saber quién hizo cada cosa.',
+        'Vida de una cuenta: se pide y se aprueba, se crea con permisos mínimos, se usa y se revisa, se cambia si cambia el puesto y se bloquea o borra al irse.',
+        'Las cuentas de servicio (para programas) también necesitan responsable, finalidad y permisos limitados.'
+      ],
+      caso: 'Tomás crea una cuenta para cada empleado. Ahora, si desaparece un documento, el registro dice quién lo borró.'
+    },
+    {
+      h: 'Mínimo privilegio y necesidad de conocer',
+      p: [
+        'Cada persona, programa o servicio tiene solo los permisos imprescindibles. Y solo ve la información que necesita para su tarea.',
+        'Nada de «administrador para todos por comodidad»: un virus con permisos de administrador hace mucho más daño.',
+        'Se separan la cuenta normal (trabajo diario), la de administración (mantenimiento) y las de servicio (procesos automáticos).'
+      ],
+      chk: {
+        q: 'El técnico de Tomás, ¿qué cuenta usa para leer el correo?',
+        o: ['Su cuenta normal', 'La de administración', 'La de servicio'],
+        a: 0,
+        x: 'La cuenta de administración se usa solo para mantenimiento.'
+      }
+    },
+    {
+      h: 'Modelos de control de acceso',
+      p: [
+        'DAC: el dueño decide quién accede (como compartir un documento tuyo).',
+        'MAC: deciden etiquetas y normas centrales (secreto, confidencial…).',
+        'RBAC: los permisos van a roles y cada persona recibe un rol. Es el más práctico en empresas.',
+        'ABAC: se decide según atributos: quién eres, qué recurso, qué acción, desde dónde y a qué hora.'
+      ],
+      ej: 'Con RBAC, el rol «Administración» ve las facturas y el rol «Ventas» los clientes y pedidos. Cuidado con que los roles acumulen permisos.',
+      chk: {
+        q: 'Todo el departamento de Ventas recibe los mismos permisos por su rol. ¿Qué modelo es?',
+        o: ['RBAC', 'MAC', 'DAC'],
+        a: 0,
+        x: 'Control basado en roles.'
+      }
+    },
+    {
+      h: 'Permisos en Linux y en Windows',
+      p: [
+        'Linux: propietario, grupo y otros, con lectura (r), escritura (w) y ejecución (x). En una carpeta, la x permite entrar en ella. Se miran con ls -l y se cambian con chmod y chown.',
+        'Windows (NTFS): lectura, escritura, modificación y control total. Se heredan de la carpeta de arriba, y mezclar heredados y directos puede dar sorpresas.'
+      ],
+      caso: 'En el tema 22 practicaste esto en la terminal: aquí se aplica al diseño de toda la empresa.'
+    },
+    {
+      h: 'Separar funciones',
+      p: [
+        'Que una sola persona no controle todas las fases de algo crítico.',
+        'Quien pide un pago no debería ser quien lo aprueba y lo hace. En informática: una persona administra, otra aprueba accesos y otra audita.',
+        'Así se reducen errores, abusos y conflictos de intereses.'
+      ],
+      chk: {
+        q: '¿Para qué sirve separar funciones?',
+        o: ['Para que nadie controle solo una operación crítica', 'Para trabajar menos', 'Para tener menos usuarios'],
+        a: 0,
+        x: 'Reduce errores y abusos.'
+      }
+    },
+    {
+      h: 'Registros y trazabilidad',
+      p: [
+        'Los registros (logs) apuntan lo que pasa: inicios de sesión, cambios de permisos, accesos, errores, acciones de administración.',
+        'Un buen registro dice fecha y hora, origen, usuario, acción, recurso y resultado. Los relojes de los equipos deben ir sincronizados.',
+        'Se protegen para que nadie los cambie o borre, y no se registra todo sin criterio: demasiado ruido esconde lo importante.'
+      ],
+      an: {
+        ic: '📓',
+        t: 'Es el libro de visitas de un edificio',
+        x: 'Quién entró, a qué hora, a qué planta y cuándo salió. Si el libro se puede arrancar o la hora del reloj está mal, ya no sirve.',
+        map: [['Registro', 'Libro de visitas'], ['Relojes sincronizados', 'La hora correcta en cada línea']]
+      }
+    },
+    {
+      h: 'Revisar cuentas y permisos',
+      p: [
+        'Cada cierto tiempo se buscan: cuentas sin dueño, antiguos empleados, cuentas sin usar, administradores de más, permisos heredados mal, cuentas de servicio con demasiado poder, accesos críticos sin doble factor y registros apagados.',
+        'La revisión deja constancia: fecha, qué se revisó, qué se encontró, quién se encarga y qué se corrige.'
+      ],
+      caso: 'Tomás programa una revisión cada tres meses. En la primera aparecen dos cuentas de personas que ya no trabajan allí, y se bloquean.'
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Qué diferencia hay entre autenticación y autorización?',
+      o: ['Autenticación comprueba quién eres; autorización decide qué puedes hacer', 'Son lo mismo', 'La autorización va antes'],
+      a: 0,
+      x: 'Primero se demuestra la identidad, luego se limitan las acciones.'
+    },
+    {
+      q: '¿Para qué sirve la sal al guardar contraseñas?',
+      o: ['Para que la misma contraseña no dé el mismo resumen en dos usuarios', 'Para cifrar el disco', 'Para recordar la contraseña'],
+      a: 0,
+      x: 'También dificulta usar tablas precalculadas.'
+    },
+    {
+      q: '¿Qué problema tiene una cuenta compartida?',
+      o: ['No se sabe quién hizo cada cosa', 'Ocupa más espacio', 'Ninguno'],
+      a: 0,
+      x: 'Se pierde la trazabilidad.'
+    },
+    {
+      q: 'El mínimo privilegio dice que…',
+      o: ['Cada uno tiene solo los permisos imprescindibles', 'Todos son administradores', 'Los permisos se dan por antigüedad'],
+      a: 0,
+      x: 'Así un error o un virus hacen menos daño.'
+    },
+    {
+      q: 'En una carpeta de Linux, el permiso x permite…',
+      o: ['Entrar en ella y acceder a lo que contiene', 'Borrarla', 'Ejecutarla como un programa'],
+      a: 0,
+      x: 'En carpetas no significa lo mismo que en archivos.'
+    },
+    {
+      q: '¿Qué datos debería tener un registro de acceso?',
+      o: ['Fecha y hora, origen, usuario, acción, recurso y resultado', 'Solo el nombre del equipo', 'La contraseña usada'],
+      a: 0,
+      x: 'Y con los relojes sincronizados.'
+    }
+  ],
+  prac: [
+    {
+      type: 'match',
+      t: 'La matriz de permisos de Tomás',
+      ins: 'Elige el permiso justo para cada departamento y carpeta, aplicando mínimo privilegio.',
+      items: [
+        ['Ventas en la carpeta Clientes', ['Modificación', 'Control administrativo', 'Sin acceso'], 0, 'Trabaja con los clientes cada día, pero no necesita administrar la carpeta.'],
+        ['Ventas en la carpeta Facturacion', ['Sin acceso o, como mucho, lectura', 'Modificación', 'Control administrativo'], 0, 'Las facturas son de Administración.'],
+        ['Administración en la carpeta Facturacion', ['Modificación', 'Sin acceso', 'Control administrativo'], 0, 'Hace las facturas, pero no gestiona permisos.'],
+        ['Soporte en la carpeta Personal', ['Sin acceso', 'Lectura', 'Modificación'], 0, 'Los datos del personal no son de su trabajo. Poder administrar el servidor no es lo mismo que poder leer la información.'],
+        ['Todos los departamentos en la carpeta General', ['Lectura y, si hace falta, modificación', 'Control administrativo', 'Sin acceso'], 0, 'Es la carpeta común, pero nadie necesita administrarla salvo informática.'],
+        ['Ventas en la carpeta Copias', ['Sin acceso', 'Lectura', 'Control administrativo'], 0, 'Si una cuenta de Ventas cae, no debe poder tocar las copias.']
+      ]
+    },
+    {
+      type: 'clas',
+      t: '¿Qué factor es?',
+      ins: 'Clasifica cada forma de demostrar quién eres.',
+      cats: ['Algo que sabes', 'Algo que tienes', 'Algo que eres'],
+      items: [
+        ['El PIN de la tarjeta', 0, 'Lo recuerdas.'],
+        ['Una llave de seguridad USB', 1, 'La llevas contigo.'],
+        ['Tu huella dactilar', 2, 'Es un rasgo tuyo.'],
+        ['El código que llega a tu móvil', 1, 'Demuestra que tienes el móvil.'],
+        ['Una frase de contraseña', 0, 'La recuerdas.'],
+        ['El reconocimiento de tu cara', 2, 'Es un rasgo tuyo.']
+      ]
+    },
+    {
+      type: 'ord',
+      t: 'La vida de una cuenta',
+      ins: 'Ordena las fases, de la primera a la última.',
+      items: ['Solicitud y aprobación', 'Alta con permisos mínimos', 'Uso y revisión periódica', 'Cambio de permisos si cambia de puesto', 'Bloqueo o baja al irse', 'Conservación de los registros']
+    }
+  ],
+  cards: [
+    ['Identificación, autenticación, autorización', 'Decir quién eres, demostrarlo y decidir qué puedes hacer.'],
+    ['Los tres tipos de factor', 'Algo que sabes, algo que tienes y algo que eres.'],
+    ['¿Dos contraseñas son doble factor?', 'No. Las dos son «algo que sabes».'],
+    ['Hash de contraseñas', 'Resumen que no se puede deshacer. Se usan Argon2id, bcrypt o scrypt, con sal.'],
+    ['Mínimo privilegio', 'Solo los permisos imprescindibles para cada persona, programa o servicio.'],
+    ['DAC, MAC, RBAC, ABAC', 'Decide el dueño, deciden etiquetas centrales, por roles, por atributos y contexto.'],
+    ['Segregación de funciones', 'Que nadie controle solo todas las fases de una operación crítica.'],
+    ['Un buen registro', 'Fecha y hora, origen, usuario, acción, recurso y resultado.'],
+    ['Qué buscar al revisar cuentas', 'Antiguos empleados, cuentas sin dueño o sin uso, administradores de más y falta de doble factor.']
+  ],
+  caso: 'La empresa de Tomás'
+},
+/* ---------------- 26 ---------------- */
+{
+  id: 26,
+  ud: 5,
+  ses: 'UD3 · S04 · Práctica 04',
+  ic: 'llaveinglesa',
+  t: 'Servicios, puertos y bastionado',
+  res: 'Cada servicio encendido es una puerta. Bastionar es dejar abiertas solo las necesarias, bien configuradas y actualizadas.',
+  scr: [
+    {
+      h: 'Servicios que escuchan',
+      p: [
+        'Un servicio es un programa que funciona en segundo plano: un servidor web, una base de datos, el acceso remoto, la impresión.',
+        'Los servicios de red esperan conexiones: «escuchan» en una dirección IP y un puerto.',
+        'Si no hace falta, mejor apagado. Si hace falta, actualizado, bien configurado y solo para quien deba usarlo.'
+      ],
+      caso: 'Un servidor Linux de la empresa tiene la web, una base de datos que escucha en todas las interfaces de red y el acceso SSH con contraseña desde cualquier sitio. Toca revisarlo.',
+      an: {
+        ic: '🏢',
+        t: 'Los puertos son las puertas de un edificio',
+        x: 'La IP es la dirección del edificio y cada puerto es una puerta con un número. Detrás de cada puerta hay un servicio atendiendo. Cuantas más puertas abiertas, más sitios por los que colarse.',
+        map: [['IP', 'Dirección del edificio'], ['Puerto', 'Número de puerta'], ['Servicio', 'Quien atiende detrás']]
+      }
+    },
+    {
+      h: 'TCP y UDP',
+      p: [
+        'TCP establece una conexión, comprueba que todo llega en orden y reenvía lo perdido. Lo usan la web, el correo o SSH.',
+        'UDP envía sin esperar confirmación: es más ligero. Lo usan DNS, la voz sobre IP o algunos juegos.',
+        'Que algo use UDP no lo hace inseguro. Lo importante es cómo está configurado y protegido.'
+      ],
+      chk: {
+        q: '¿Qué protocolo comprueba que todo llega y en orden?',
+        o: ['TCP', 'UDP', 'Los dos igual'],
+        a: 0,
+        x: 'TCP es orientado a conexión.'
+      }
+    },
+    {
+      h: 'Dirección IP, puerto y socket',
+      p: [
+        'Una conexión se identifica por la IP y el puerto de cada extremo. La combinación IP y puerto se llama socket.',
+        'Un servicio escuchando en 127.0.0.1 solo acepta conexiones del propio equipo.',
+        'Escuchando en 0.0.0.0 acepta por todas las interfaces de red. Eso no siempre es necesario.'
+      ],
+      caso: 'La base de datos del servidor escucha en 0.0.0.0. Como solo la usa la web, que está en el mismo equipo, bastaría con 127.0.0.1.',
+      chk: {
+        q: 'Un servicio escucha en 127.0.0.1. ¿Quién puede conectarse?',
+        o: ['Solo el propio equipo', 'Cualquiera de Internet', 'Toda la red local'],
+        a: 0,
+        x: '127.0.0.1 es la dirección local del propio equipo.'
+      }
+    },
+    {
+      h: 'Puertos que conviene conocer',
+      p: [
+        'Algunos puertos se asocian a servicios conocidos. Aprenderlos ayuda a leer lo que hay abierto.',
+        'Pero un puerto no demuestra qué programa hay detrás: se puede poner SSH en otro puerto o una web en uno no habitual. Hay que comprobar el proceso.'
+      ],
+      tabla: {
+        head: ['Puerto', 'Servicio', 'Nota'],
+        rows: [
+          ['20/21', 'FTP', 'Transferencia sin cifrar en su forma clásica'],
+          ['22', 'SSH', 'Acceso remoto cifrado'],
+          ['23', 'Telnet', 'Acceso remoto sin cifrar: evitar'],
+          ['25', 'SMTP', 'Envío de correo'],
+          ['53', 'DNS', 'Resolución de nombres'],
+          ['80 / 443', 'HTTP / HTTPS', 'Web sin cifrar / cifrada'],
+          ['110 / 143', 'POP3 / IMAP', 'Recibir correo'],
+          ['445', 'SMB', 'Compartir archivos en Windows'],
+          ['3389', 'RDP', 'Escritorio remoto de Windows']
+        ]
+      }
+    },
+    {
+      h: 'Superficie de ataque',
+      p: [
+        'Es todo lo que alguien podría intentar aprovechar: servicios, puertos, cuentas, programas, paneles de administración, dispositivos.',
+        'Se reduce quitando lo que sobra, limitando quién llega a lo que queda y vigilándolo.',
+        'Antes de apagar un servicio hay que saber de qué depende y quién lo usa, para no romper nada.'
+      ],
+      an: {
+        ic: '🏰',
+        t: 'Es el número de ventanas de un castillo',
+        x: 'Cuantas más ventanas y puertas, más sitios que vigilar. Se tapian las que no se usan y se ponen guardias en las que quedan.',
+        map: [['Superficie de ataque', 'Puertas y ventanas'], ['Bastionar', 'Tapiar las que sobran']]
+      }
+    },
+    {
+      h: 'Bastionado (hardening)',
+      p: [
+        'Inventariar servicios. Quitar los que no se usan. Actualizar. Cambiar contraseñas de fábrica.',
+        'Quitar cuentas innecesarias. Mínimo privilegio. Activar registros. Cifrar las comunicaciones.',
+        'Limitar el acceso remoto. Usar un cortafuegos. Hacer copias. Documentar cada cambio.'
+      ],
+      chk: {
+        q: '¿Cuál es una medida de bastionado?',
+        o: ['Desactivar los servicios que no se usan', 'Abrir todos los puertos para probar', 'Usar la misma contraseña en todo'],
+        a: 0,
+        x: 'Menos servicios, menos puntos de entrada.'
+      }
+    },
+    {
+      h: 'Actualizar con cabeza',
+      p: [
+        'Las actualizaciones corrigen fallos conocidos. Mantener sistemas viejos sin parches es de los riesgos más comunes.',
+        'En sistemas importantes: revisar qué cambia, hacer copia, probar si se puede, aplicar en una ventana planificada, comprobar que todo funciona y apuntarlo.'
+      ]
+    },
+    {
+      h: 'Acceso remoto y SSH',
+      p: [
+        'El acceso remoto da mucho poder: hay que limitar desde dónde se entra, usar autenticación fuerte, no entrar como root directamente y registrar los accesos.',
+        'Cambiar el puerto no basta: reduce ruido, pero no es una protección real.',
+        'Antes de tocar la configuración de SSH: hacer una copia del fichero y dejar otra sesión abierta para no quedarte fuera si algo falla.'
+      ],
+      caso: 'En el servidor, el SSH acepta contraseña desde cualquier origen. Mejor: solo desde la red de administración, con claves y sin entrar directamente como root.',
+      chk: {
+        q: 'Antes de cambiar la configuración de SSH en remoto, conviene…',
+        o: ['Copiar el fichero y mantener otra sesión abierta', 'Reiniciar el servidor', 'Borrar el fichero viejo'],
+        a: 0,
+        x: 'Si te equivocas, aún tienes una sesión para arreglarlo.'
+      }
+    },
+    {
+      h: 'Webs y bases de datos',
+      p: [
+        'Una web pública necesita HTTPS, programas actualizados, panel de administración protegido, mensajes de error que no den detalles internos y copias.',
+        'Una base de datos casi nunca debe estar abierta a Internet: solo la aplicación que la usa debería llegar a ella.',
+        'Las contraseñas y claves de las aplicaciones no se guardan en el código ni en repositorios públicos.'
+      ],
+      chk: {
+        q: '¿Debe una base de datos estar accesible desde Internet?',
+        o: ['Casi nunca: solo desde la aplicación que la usa', 'Sí, siempre', 'Solo los fines de semana'],
+        a: 0,
+        x: 'Exponerla aumenta mucho el riesgo.'
+      }
+    },
+    {
+      h: 'Ver qué hay abierto',
+      p: [
+        'En Linux, systemctl --type=service --state=running muestra los servicios en marcha y ss -tulpen lo que escucha en la red.',
+        'En Windows (PowerShell), Get-NetTCPConnection -State Listen muestra los puertos en escucha y Get-Process -Id <PID> el programa que hay detrás.',
+        'Con esto se hace una línea base: cómo debería estar el sistema, para notar cuando algo cambia.'
+      ],
+      caso: 'La Práctica 4 consiste justo en esto: listar servicios y puertos, averiguar qué programa hay detrás y decidir qué se mantiene, se limita o se apaga.'
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Qué indica 0.0.0.0 en un servicio en escucha?',
+      o: ['Que acepta por todas las interfaces de red', 'Que está apagado', 'Que solo acepta al propio equipo'],
+      a: 0,
+      x: 'Puede quedar accesible desde la red aunque no haga falta.'
+    },
+    {
+      q: '¿Por qué un número de puerto no basta para saber qué programa hay?',
+      o: ['Porque un servicio puede configurarse en otro puerto', 'Porque los puertos cambian solos', 'Sí basta siempre'],
+      a: 0,
+      x: 'Hay que comprobar el proceso que escucha.'
+    },
+    {
+      q: 'Cambiar el puerto de SSH…',
+      o: ['Reduce ruido, pero no es una protección suficiente', 'Lo hace imposible de atacar', 'Es obligatorio por ley'],
+      a: 0,
+      x: 'La protección real es limitar origen y usar autenticación fuerte.'
+    },
+    {
+      q: '¿Qué es la superficie de ataque?',
+      o: ['Todo lo que alguien podría intentar aprovechar', 'El tamaño del disco', 'La pantalla del servidor'],
+      a: 0,
+      x: 'Servicios, puertos, cuentas, programas, paneles…'
+    },
+    {
+      q: '¿Qué puerto se asocia a HTTPS?',
+      o: ['443', '23', '3389'],
+      a: 0,
+      x: '23 es Telnet y 3389 es RDP.'
+    },
+    {
+      q: '¿Para qué sirve una línea base?',
+      o: ['Para saber cómo debería estar el sistema y notar cambios', 'Para borrar los registros', 'Para medir la velocidad de Internet'],
+      a: 0,
+      x: 'Si aparece un puerto nuevo, se detecta.'
+    }
+  ],
+  prac: [
+    {
+      type: 'match',
+      t: 'Puerto y servicio',
+      ins: 'Elige el servicio que suele haber en cada puerto.',
+      items: [
+        ['22', ['SSH', 'Telnet', 'DNS'], 0, 'Acceso remoto cifrado.'],
+        ['23', ['Telnet', 'SSH', 'HTTPS'], 0, 'Acceso remoto sin cifrar.'],
+        ['53', ['DNS', 'SMTP', 'RDP'], 0, 'Resolución de nombres.'],
+        ['445', ['SMB', 'POP3', 'FTP'], 0, 'Compartir archivos en Windows.'],
+        ['3389', ['RDP', 'HTTP', 'IMAP'], 0, 'Escritorio remoto de Windows.'],
+        ['443', ['HTTPS', 'HTTP', 'Telnet'], 0, 'Web cifrada.']
+      ]
+    },
+    {
+      type: 'clas',
+      t: 'Revisión del servidor Linux',
+      ins: 'Decide qué hacer con cada cosa que encuentras.',
+      cats: ['Mantener', 'Limitar o corregir', 'Desactivar'],
+      items: [
+        ['El servidor web con HTTPS, que es el servicio principal', 0, 'Es necesario y está cifrado.'],
+        ['La base de datos escuchando en todas las interfaces', 1, 'Que escuche solo en el propio equipo o para la web.'],
+        ['SSH con contraseña desde cualquier origen', 1, 'Solo desde administración y con claves.'],
+        ['Un servidor Telnet que nadie usa', 2, 'Sin cifrar y sin uso: fuera.'],
+        ['Un servidor FTP antiguo que se instaló para una prueba', 2, 'Sin uso y sin cifrar.'],
+        ['La sincronización de hora del sistema', 0, 'Los registros necesitan la hora correcta.']
+      ]
+    },
+    {
+      type: 'ord',
+      t: 'Actualizar un sistema importante',
+      ins: 'Ordena los pasos.',
+      items: ['Revisar qué cambia la actualización', 'Hacer una copia de seguridad', 'Probarla en un entorno de pruebas si se puede', 'Aplicarla en una ventana planificada', 'Comprobar que todo funciona', 'Registrar el cambio']
+    }
+  ],
+  cards: [
+    ['¿Qué es un servicio de red?', 'Un programa que espera conexiones en una IP y un puerto.'],
+    ['TCP frente a UDP', 'TCP confirma y ordena; UDP envía sin confirmar y es más ligero.'],
+    ['127.0.0.1 y 0.0.0.0', 'Solo el propio equipo / todas las interfaces.'],
+    ['Puertos clave', '22 SSH, 23 Telnet, 53 DNS, 80 HTTP, 443 HTTPS, 445 SMB, 3389 RDP.'],
+    ['Superficie de ataque', 'Todo lo que se podría aprovechar. Se reduce quitando lo que sobra.'],
+    ['Bastionado', 'Dejar solo lo necesario, actualizado, bien configurado y documentado.'],
+    ['Ver puertos en Linux', 'ss -tulpen'],
+    ['Ver puertos en Windows', 'Get-NetTCPConnection -State Listen'],
+    ['Antes de tocar SSH', 'Copia del fichero y otra sesión abierta.']
+  ],
+  caso: 'El servidor Linux'
+},
+
+/* ---------------- 27 ---------------- */
+{
+  id: 27,
+  ud: 5,
+  ses: 'UD3 · S05 · Práctica 05',
+  ic: 'muro',
+  t: 'Cortafuegos: diseñar y probar reglas',
+  res: 'Un cortafuegos permite o bloquea tráfico según reglas que se leen en orden. Lo prudente: denegar todo y permitir solo lo necesario.',
+  scr: [
+    {
+      h: 'Qué es y qué no es',
+      p: [
+        'Un cortafuegos (firewall) controla el tráfico de red según reglas: deja pasar, bloquea o registra.',
+        'No es un antivirus: no limpia un equipo infectado ni detecta todo el malware. Tampoco arregla una contraseña débil.',
+        'Es una capa más, que funciona junto a otras medidas.'
+      ],
+      caso: 'Una empresa tiene tres redes: usuarios 192.168.20.0/24, servidores 192.168.30.0/24 e invitados 192.168.40.0/24. En servidores están la web (192.168.30.10) y la base de datos (192.168.30.20). El equipo de administración es 192.168.20.10.',
+      an: {
+        ic: '🚧',
+        t: 'Es el control de acceso de un recinto',
+        x: 'El vigilante mira una lista: quién puede entrar, por qué puerta y a qué zona. Si no estás en la lista, no pasas. Pero no te mira si estás enfermo.',
+        map: [['Cortafuegos', 'Vigilante'], ['Reglas', 'Lista de acceso'], ['Antivirus', 'El médico, otra cosa']]
+      }
+    },
+    {
+      h: 'Tipos de cortafuegos',
+      p: [
+        'De equipo (host): protege un solo ordenador o servidor.',
+        'De red o perimetral: controla el paso entre redes o entre la empresa e Internet.',
+        'De nueva generación (NGFW): reconoce aplicaciones y usuarios. WAF: protege aplicaciones web de ataques concretos.'
+      ],
+      chk: {
+        q: 'El firewall de Windows en un portátil es…',
+        o: ['De equipo (host)', 'Perimetral', 'Un WAF'],
+        a: 0,
+        x: 'Protege solo ese equipo.'
+      }
+    },
+    {
+      h: 'El orden de las reglas importa',
+      p: [
+        'Normalmente las reglas se leen de arriba abajo y se aplica la primera que coincide.',
+        'Una regla muy amplia arriba puede anular las de abajo.',
+        'Por eso se ponen primero las reglas concretas y después las generales.'
+      ],
+      caso: 'Regla 1: permitir todo hacia la red de servidores. Regla 2: denegar a los invitados el acceso a servidores. La regla 2 nunca llega a aplicarse: los invitados ya han pasado por la regla 1.',
+      an: {
+        ic: '📋',
+        t: 'Es una lista de instrucciones al portero',
+        x: 'Si la primera línea dice «deja pasar a todos», da igual lo que diga la segunda. El portero ya ha dejado pasar a todo el mundo.',
+        map: [['Regla amplia arriba', 'Deja pasar a todos'], ['Regla concreta abajo', 'Nunca se lee']]
+      },
+      chk: {
+        q: '¿Cómo se arregla el ejemplo de los invitados?',
+        o: ['Poner la regla de denegar invitados antes de la de permitir', 'Borrar la regla de los invitados', 'Añadir una tercera regla al final'],
+        a: 0,
+        x: 'La regla concreta debe ir antes que la general.'
+      }
+    },
+    {
+      h: 'Denegar por defecto',
+      p: [
+        'Se bloquea todo y solo se permite lo que hace falta. Es más seguro que permitirlo todo y bloquear lo malo conocido.',
+        'Cada regla que permite algo debe tener un motivo, un responsable y, si es temporal, una fecha de caducidad.'
+      ],
+      chk: {
+        q: '¿Qué enfoque es el recomendado?',
+        o: ['Denegar todo y permitir lo necesario', 'Permitir todo y bloquear lo malo', 'No poner reglas'],
+        a: 0,
+        x: 'Lo que no se ha previsto queda bloqueado.'
+      }
+    },
+    {
+      h: 'Con estado y sin estado',
+      p: [
+        'Un cortafuegos sin estado mira cada paquete por separado.',
+        'Uno con estado recuerda las conexiones: si un equipo interno pide una web, deja volver la respuesta sin abrir una regla de entrada para todo el mundo.'
+      ]
+    },
+    {
+      h: 'Entrada, salida y entre redes',
+      p: [
+        'Tráfico de entrada: lo que llega. Tráfico de salida: lo que sale. Controlar la salida también ayuda a frenar a un equipo infectado que quiera comunicarse fuera.',
+        'Entre redes internas: los invitados no deberían llegar a los servidores ni a la gestión.'
+      ],
+      chk: {
+        q: '¿Por qué controlar también el tráfico de salida?',
+        o: ['Para frenar a un equipo infectado que intente comunicarse fuera', 'No sirve de nada', 'Para que Internet vaya más rápido'],
+        a: 0,
+        x: 'Limita lo que puede hacer un malware desde dentro.'
+      }
+    },
+    {
+      h: 'NAT no es un cortafuegos',
+      p: [
+        'El NAT traduce direcciones para que varios equipos compartan una IP pública. Puede dificultar algunas conexiones, pero no es un control de seguridad completo.',
+        'El reenvío de puertos (abrir un puerto en el router hacia un equipo interno) expone ese servicio a Internet. Hay que hacerlo solo si hace falta y con cuidado.'
+      ]
+    },
+    {
+      h: 'Qué tiene una regla',
+      p: [
+        'Origen, destino, protocolo (TCP, UDP…), puerto, acción (permitir, denegar), interfaz o sentido, si se registra, y una descripción con su motivo.',
+        'Errores típicos: reglas «cualquiera a cualquiera», puertos abiertos «por si acaso», reglas temporales que se quedan para siempre, reglas sin descripción y no probar lo que se cambia.'
+      ],
+      tabla: {
+        head: ['Origen', 'Destino', 'Puerto', 'Acción'],
+        rows: [
+          ['Usuarios 192.168.20.0/24', 'Web 192.168.30.10', 'TCP 443', 'Permitir'],
+          ['Admin 192.168.20.10', 'Servidores', 'TCP 22', 'Permitir'],
+          ['Invitados 192.168.40.0/24', 'Servidores', 'Cualquiera', 'Denegar'],
+          ['Cualquiera', 'Cualquiera', 'Cualquiera', 'Denegar']
+        ]
+      }
+    },
+    {
+      h: 'Cuando algo no funciona',
+      p: [
+        'No se empieza desactivando todos los cortafuegos «para ver si es eso».',
+        'Se diagnostica con orden: definir qué falla, comprobar red e IP, comprobar que el servicio está activo, mirar las reglas implicadas, revisar los registros, hacer un cambio pequeño, probar y documentar.'
+      ],
+      chk: {
+        q: 'Una aplicación no conecta. ¿Qué no se debe hacer lo primero?',
+        o: ['Desactivar todos los cortafuegos', 'Comprobar que el servicio está activo', 'Revisar los registros'],
+        a: 0,
+        x: 'Deja todo expuesto y no explica la causa.'
+      }
+    },
+    {
+      h: 'Registros y revisión',
+      p: [
+        'Registrar los bloqueos y los accesos importantes ayuda a detectar ataques y a diagnosticar problemas.',
+        'Las reglas se revisan cada cierto tiempo: ¿siguen haciendo falta?, ¿tienen responsable?, ¿hay temporales caducadas?'
+      ],
+      caso: 'En la Práctica 5 se diseña la tabla de reglas para las tres redes y se comprueba con pruebas concretas qué pasa y qué se bloquea.'
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Un cortafuegos sustituye al antivirus?',
+      o: ['No, son capas distintas', 'Sí, hace lo mismo', 'Solo si es de nueva generación'],
+      a: 0,
+      x: 'Controla tráfico; no limpia equipos.'
+    },
+    {
+      q: '¿Por qué importa el orden de las reglas?',
+      o: ['Porque suele aplicarse la primera que coincide', 'Porque se aplican al azar', 'No importa'],
+      a: 0,
+      x: 'Una regla amplia arriba anula a las de abajo.'
+    },
+    {
+      q: '¿Qué hace un cortafuegos con estado?',
+      o: ['Recuerda las conexiones y deja volver las respuestas', 'Bloquea todo siempre', 'Mira cada paquete sin contexto'],
+      a: 0,
+      x: 'Así no hay que abrir reglas de entrada para cada respuesta.'
+    },
+    {
+      q: 'El NAT del router…',
+      o: ['No es un control de seguridad completo', 'Es un cortafuegos perfecto', 'Es un antivirus'],
+      a: 0,
+      x: 'Traduce direcciones; no sustituye a un firewall.'
+    },
+    {
+      q: '¿Qué le falta a una regla bien hecha si no tiene descripción?',
+      o: ['El motivo y el responsable', 'Nada', 'La velocidad'],
+      a: 0,
+      x: 'Sin descripción, nadie sabe si se puede quitar.'
+    },
+    {
+      q: '¿Qué es una regla «cualquiera a cualquiera»?',
+      o: ['Una regla demasiado amplia que conviene evitar', 'La regla más segura', 'Una regla de registro'],
+      a: 0,
+      x: 'Permite casi todo y anula la segmentación.'
+    }
+  ],
+  prac: [
+    {
+      type: 'clas',
+      t: '¿Permitir o denegar?',
+      ins: 'Red de usuarios 192.168.20.0/24, servidores 192.168.30.0/24 e invitados 192.168.40.0/24.',
+      cats: ['Permitir', 'Denegar'],
+      items: [
+        ['Usuarios hacia la web 192.168.30.10 por HTTPS (443)', 0, 'Es el uso normal de la web interna.'],
+        ['Invitados hacia la base de datos 192.168.30.20', 1, 'Los invitados no tienen nada que hacer en servidores.'],
+        ['El equipo de administración 192.168.20.10 hacia servidores por SSH (22)', 0, 'Es el acceso de mantenimiento, desde un solo equipo.'],
+        ['Todos los usuarios hacia servidores por SSH', 1, 'Solo administración debería entrar por SSH.'],
+        ['La web 192.168.30.10 hacia la base de datos 192.168.30.20', 0, 'La aplicación necesita su base de datos.'],
+        ['Invitados hacia Internet por HTTPS', 0, 'Es para lo que existe la red de invitados.'],
+        ['Cualquier tráfico no previsto', 1, 'Denegación por defecto.']
+      ]
+    },
+    {
+      type: 'ord',
+      t: 'Diagnosticar un fallo de conexión',
+      ins: 'Ordena los pasos de un diagnóstico prudente.',
+      items: ['Definir qué falla exactamente', 'Comprobar la red y las direcciones IP', 'Comprobar que el servicio está activo', 'Revisar las reglas implicadas', 'Revisar los registros', 'Hacer un cambio pequeño y concreto', 'Probar de nuevo', 'Documentar lo que se hizo']
+    },
+    {
+      type: 'multi',
+      t: 'Errores en la tabla de reglas',
+      ins: 'Marca los que son errores habituales.',
+      opts: [
+        ['Una regla que permite cualquier origen a cualquier destino', true, 'Anula todo el control.'],
+        ['Una regla temporal que lleva meses sin quitarse', true, 'Las temporales deben caducar.'],
+        ['Reglas sin descripción ni responsable', true, 'Nadie sabe si se pueden quitar.'],
+        ['Denegar por defecto al final de la tabla', false, 'Es la práctica recomendada.'],
+        ['Registrar los bloqueos', false, 'Ayuda a diagnosticar y detectar.'],
+        ['Abrir puertos «por si acaso»', true, 'Solo se abre lo que hace falta.']
+      ]
+    }
+  ],
+  cards: [
+    ['¿Qué hace un cortafuegos?', 'Permite, bloquea o registra tráfico según reglas.'],
+    ['Tipos', 'De equipo, de red o perimetral, NGFW y WAF.'],
+    ['Orden de las reglas', 'Se aplica la primera que coincide: concretas arriba, generales abajo.'],
+    ['Denegación por defecto', 'Bloquear todo y permitir solo lo necesario.'],
+    ['Con estado', 'Recuerda las conexiones y deja volver las respuestas.'],
+    ['NAT', 'Traduce direcciones. No es un cortafuegos completo.'],
+    ['Campos de una regla', 'Origen, destino, protocolo, puerto, acción, sentido, registro y descripción.'],
+    ['Si algo no conecta', 'Diagnosticar con orden, no desactivar todos los cortafuegos.']
+  ],
+  caso: 'Las tres redes de la empresa'
+},
+
+/* ---------------- 28 ---------------- */
+{
+  id: 28,
+  ud: 5,
+  ses: 'UD3 · S06 · Práctica 06',
+  ic: 'zonas',
+  t: 'Segmentación y auditoría de cortafuegos',
+  res: 'Separar la red en zonas evita que un problema se extienda. Y hay que auditar las reglas y controlar cada cambio.',
+  scr: [
+    {
+      h: 'El problema de la red plana',
+      p: [
+        'En una red plana todos los equipos están juntos: PCs, servidores, impresoras, invitados y cámaras.',
+        'Si un equipo se infecta, puede llegar a todos los demás. Es como una casa sin puertas interiores.'
+      ],
+      caso: 'Una oficina tiene todo en 192.168.1.0/24: 15 PCs, 2 servidores, una impresora, un punto de acceso para visitantes y 2 equipos de administración. Sus reglas: cualquiera a cualquiera, invitados con acceso a la gestión, SSH abierto desde Internet, una regla temporal de hace dos años y ningún registro de cambios.',
+      an: {
+        ic: '🚢',
+        t: 'Segmentar es dividir un barco en compartimentos',
+        x: 'Si hay una vía de agua, se cierra ese compartimento y el barco sigue a flote. Sin compartimentos, el agua llega a todas partes.',
+        map: [['Red plana', 'Barco sin compartimentos'], ['Segmentos', 'Compartimentos estancos']]
+      }
+    },
+    {
+      h: 'VLAN: redes separadas en el mismo equipo',
+      p: [
+        'Una VLAN separa la red en grupos lógicos aunque compartan los mismos switches.',
+        'Separar no basta: entre VLAN el tráfico pasa por un router o switch de capa 3, donde se ponen listas de control de acceso (ACL) o un cortafuegos.'
+      ],
+      tabla: {
+        head: ['VLAN', 'Uso', 'Red'],
+        rows: [
+          ['10', 'Administración', '192.168.10.0/24'],
+          ['20', 'Usuarios', '192.168.20.0/24'],
+          ['30', 'Servidores', '192.168.30.0/24'],
+          ['40', 'Invitados', '192.168.40.0/24'],
+          ['50', 'Gestión de equipos de red', '192.168.50.0/24']
+        ]
+      },
+      chk: {
+        q: 'Si hay VLAN pero el router deja pasar todo entre ellas…',
+        o: ['La separación sirve de poco', 'La red ya es segura', 'Las VLAN se bloquean solas'],
+        a: 0,
+        x: 'Hace falta controlar el tráfico entre VLAN.'
+      }
+    },
+    {
+      h: 'Zonas de seguridad',
+      p: [
+        'Externa (Internet). DMZ: servicios publicados hacia fuera, como la web. Interna: usuarios.',
+        'Servidores: aplicaciones y datos internos. Gestión: administración de equipos. Copias: separada y muy protegida.',
+        'La DMZ no es una zona segura: es donde se pone lo que da la cara a Internet, para que si cae no arrastre al resto.'
+      ],
+      chk: {
+        q: '¿Dónde se pone la web pública de la empresa?',
+        o: ['En la DMZ', 'En la red de usuarios', 'En la zona de copias'],
+        a: 0,
+        x: 'Así, si la atacan, no está junto a lo interno.'
+      }
+    },
+    {
+      h: 'Confianza cero (Zero Trust)',
+      p: [
+        'No se confía en algo solo por estar dentro de la red.',
+        'Cada acceso se comprueba: quién es, desde qué equipo, a qué recurso, con mínimo privilegio y registrándolo.'
+      ],
+      an: {
+        ic: '🪪',
+        t: 'Es enseñar la tarjeta en cada puerta',
+        x: 'En un hospital, entrar al edificio no te deja entrar al quirófano. Cada puerta vuelve a comprobar quién eres.',
+        map: [['Red interna', 'Haber entrado al edificio'], ['Zero Trust', 'Tarjeta en cada puerta']]
+      }
+    },
+    {
+      h: 'Listas de control de acceso (ACL)',
+      p: [
+        'Una ACL es una lista de reglas que permite o deniega tráfico, por ejemplo en un router entre VLAN.',
+        'Muchas tienen una denegación implícita al final: lo que no se permite expresamente queda bloqueado.',
+        'También aquí cuenta el orden.'
+      ]
+    },
+    {
+      h: 'Disponibilidad',
+      p: [
+        'Un único cortafuegos o un único enlace a Internet es un punto único de fallo: si cae, cae todo.',
+        'Según lo crítico que sea, se usan equipos duplicados, enlaces de respaldo y copias de la configuración.'
+      ]
+    },
+    {
+      h: 'Auditar un cortafuegos',
+      p: [
+        'Se revisa: el alcance, el inventario de reglas, las reglas demasiado amplias, las que nunca se usan, las duplicadas o tapadas por otras, las temporales caducadas, las que no tienen dueño, los registros, la configuración de administración y las copias de la configuración.'
+      ],
+      chk: {
+        q: '¿Qué indica una regla temporal que lleva dos años activa?',
+        o: ['Una gestión de cambios débil', 'Que la regla funciona bien', 'Nada importante'],
+        a: 0,
+        x: 'Las temporales deben caducar y revisarse.'
+      }
+    },
+    {
+      h: 'Señales de alarma',
+      p: [
+        'Reglas «cualquiera a cualquiera», invitados que llegan a la gestión, administración expuesta a Internet, reglas sin descripción, nadie sabe quién pidió una regla, no hay copia de la configuración, no se registra nada.'
+      ],
+      caso: 'La oficina de la red plana tiene casi todas estas señales. Por eso la Práctica 6 propone separarla en VLAN y rehacer las reglas.'
+    },
+    {
+      h: 'Gestión de cambios',
+      p: [
+        'Cada cambio en la red sigue un camino: solicitud, análisis de impacto, aprobación, plan de vuelta atrás, ejecución, pruebas, documentación y revisión posterior.',
+        'Así se evitan sorpresas y se sabe siempre quién cambió qué y por qué.'
+      ],
+      chk: {
+        q: '¿Para qué sirve el plan de vuelta atrás?',
+        o: ['Para deshacer el cambio si algo sale mal', 'Para retrasar el cambio', 'Para no documentar'],
+        a: 0,
+        x: 'Si falla, se vuelve al estado anterior sin improvisar.'
+      }
+    },
+    {
+      h: 'Documentar la red',
+      p: [
+        'Un esquema de red, la lista de VLAN y direcciones, la tabla de reglas con su motivo y responsable, y el historial de cambios.',
+        'Sin documentación, cada problema se convierte en una investigación desde cero.'
+      ]
+    }
+  ],
+  quiz: [
+    {
+      q: '¿Qué problema tiene una red plana?',
+      o: ['Un equipo infectado puede llegar a todos los demás', 'Va más lenta siempre', 'Ninguno'],
+      a: 0,
+      x: 'No hay barreras internas.'
+    },
+    {
+      q: '¿Basta con crear VLAN para estar protegido?',
+      o: ['No, hay que controlar el tráfico entre ellas', 'Sí, siempre', 'Solo si son más de cinco'],
+      a: 0,
+      x: 'Sin ACL o cortafuegos entre VLAN, separan poco.'
+    },
+    {
+      q: 'La DMZ es…',
+      o: ['La zona para servicios publicados hacia Internet', 'La zona más segura de la red', 'La red de invitados'],
+      a: 0,
+      x: 'No es segura: aísla lo expuesto del resto.'
+    },
+    {
+      q: 'Zero Trust significa…',
+      o: ['No confiar en nada solo por estar dentro', 'No usar contraseñas', 'Confiar en toda la red interna'],
+      a: 0,
+      x: 'Cada acceso se comprueba.'
+    },
+    {
+      q: '¿Qué es la denegación implícita de una ACL?',
+      o: ['Lo que no se permite expresamente queda bloqueado', 'Una regla que permite todo', 'Un tipo de VLAN'],
+      a: 0,
+      x: 'Suele estar al final de la lista.'
+    },
+    {
+      q: '¿Qué es un punto único de fallo?',
+      o: ['Un elemento que, si falla, para todo el servicio', 'Un error de ortografía', 'Una VLAN vacía'],
+      a: 0,
+      x: 'Se reduce con equipos o enlaces de respaldo.'
+    }
+  ],
+  prac: [
+    {
+      type: 'clas',
+      t: '¿En qué zona va cada cosa?',
+      ins: 'Coloca cada elemento en su zona.',
+      cats: ['DMZ', 'Usuarios', 'Servidores internos', 'Invitados', 'Gestión'],
+      items: [
+        ['La web pública de la empresa', 0, 'Da la cara a Internet.'],
+        ['Los 15 ordenadores de la plantilla', 1, 'Equipos de trabajo diario.'],
+        ['El servidor de archivos interno', 2, 'Datos internos, sin exponer.'],
+        ['El punto de acceso para visitantes', 3, 'Separado de todo lo interno.'],
+        ['El panel de administración del switch', 4, 'Solo para administrar la red.'],
+        ['La base de datos de la aplicación de facturas', 2, 'Datos internos sensibles.']
+      ]
+    },
+    {
+      type: 'ord',
+      t: 'Gestión de un cambio en el cortafuegos',
+      ins: 'Ordena las fases.',
+      items: ['Solicitud', 'Análisis de impacto', 'Aprobación', 'Plan de vuelta atrás', 'Ejecución', 'Pruebas', 'Documentación', 'Revisión posterior']
+    },
+    {
+      type: 'multi',
+      t: 'Auditoría de la red plana',
+      ins: 'Marca los hallazgos que indican un problema.',
+      opts: [
+        ['Una regla permite cualquier origen a cualquier destino', true, 'Anula toda separación.'],
+        ['Los invitados pueden llegar a la gestión de los equipos', true, 'La red de invitados debe estar aislada.'],
+        ['SSH abierto desde Internet', true, 'La administración no debe estar expuesta.'],
+        ['Una regla temporal creada hace dos años', true, 'Debió caducar.'],
+        ['Cada regla tiene descripción y responsable', false, 'Es una buena práctica.'],
+        ['No se registran los cambios', true, 'Sin trazabilidad no se sabe quién cambió qué.']
+      ]
+    }
+  ],
+  cards: [
+    ['Red plana', 'Todos los equipos juntos: un problema se extiende con facilidad.'],
+    ['VLAN', 'Red lógica separada. Necesita control entre VLAN para proteger.'],
+    ['Zonas habituales', 'Externa, DMZ, interna, servidores, gestión y copias.'],
+    ['DMZ', 'Zona para lo que se publica hacia Internet. No es segura.'],
+    ['Zero Trust', 'No confiar por estar dentro: comprobar cada acceso.'],
+    ['ACL', 'Lista de reglas que permite o deniega tráfico, con denegación implícita al final.'],
+    ['Fases de la gestión de cambios', 'Solicitud, impacto, aprobación, vuelta atrás, ejecución, pruebas, documentación y revisión.'],
+    ['Señales de alarma en un firewall', 'Reglas amplias, temporales caducadas, sin dueño, sin registros, sin copia.']
+  ],
+  caso: 'La oficina de la red plana'
+},
+
+/* ---------------- 29 ---------------- */
+{
+  id: 29,
+  ud: 5,
+  ses: 'UD3 · S07 · Práctica 07',
+  ic: 'lupa',
+  t: 'Auditoría integral e informe técnico',
+  res: 'Auditar es comparar lo que hay con lo que debería haber, con permiso y con pruebas. El informe explica qué se encontró y qué hacer.',
+  scr: [
+    {
+      h: 'Tres cosas que se confunden',
+      p: [
+        'Auditoría: comprueba si los sistemas cumplen unos criterios (políticas, normas, buenas prácticas) y lo demuestra con evidencias.',
+        'Análisis de vulnerabilidades: busca fallos conocidos, a menudo con herramientas automáticas.',
+        'Prueba de penetración (pentest): intenta aprovechar los fallos de forma controlada para ver hasta dónde se llega.'
+      ],
+      caso: 'Se audita un servidor del laboratorio. Hay actualizaciones pendientes, dos cuentas de administrador (una sin responsable), SSH abierto a toda la red del laboratorio, un cortafuegos sin documentar, los registros activados y ninguna prueba de que las copias se puedan restaurar.',
+      an: {
+        ic: '🚗',
+        t: 'Es como la ITV de un coche',
+        x: 'La ITV compara el coche con una lista de requisitos y deja constancia. Un mecánico que busca averías es el análisis de vulnerabilidades. Un piloto de pruebas que lo lleva al límite es el pentest.',
+        map: [['Auditoría', 'ITV'], ['Análisis de vulnerabilidades', 'Mecánico buscando averías'], ['Pentest', 'Piloto de pruebas']]
+      }
+    },
+    {
+      h: 'Alcance y autorización',
+      p: [
+        'Antes de empezar se acuerda por escrito qué se revisa, cuándo, con qué métodos y quién autoriza.',
+        'Sin autorización no se audita: revisar o probar sistemas ajenos sin permiso puede ser ilegal.',
+        'Lo que queda fuera del alcance no se toca.'
+      ],
+      chk: {
+        q: '¿Qué hace falta antes de auditar un sistema?',
+        o: ['Autorización por escrito y un alcance definido', 'Solo tener ganas', 'Avisar después'],
+        a: 0,
+        x: 'Sin permiso no se empieza.'
+      }
+    },
+    {
+      h: 'Evidencias',
+      p: [
+        'Cada conclusión se apoya en pruebas: capturas, salidas de comandos, configuraciones, registros, entrevistas o documentos.',
+        'Se apunta de dónde sale, cuándo y quién la obtuvo. Las evidencias con datos sensibles se protegen.',
+        'Sin evidencia, un hallazgo es solo una opinión.'
+      ]
+    },
+    {
+      h: 'Qué se comprueba',
+      p: [
+        'Inventario, actualizaciones, cuentas y permisos, contraseñas y doble factor, servicios y puertos, cortafuegos, registros, copias y su restauración, cifrado, seguridad física y documentación.',
+        'Son los temas de toda la unidad, ahora revisados juntos.'
+      ]
+    },
+    {
+      h: 'Cómo se escribe un hallazgo',
+      p: [
+        'Título claro. Evidencia (qué se vio). Criterio (qué debería pasar). Riesgo (por qué importa). Recomendación (qué hacer). Prioridad.'
+      ],
+      tabla: {
+        head: ['Parte', 'Ejemplo'],
+        rows: [
+          ['Título', 'Cuenta de administrador sin responsable'],
+          ['Evidencia', 'La cuenta admin2 no aparece en el registro de usuarios'],
+          ['Criterio', 'Cada cuenta debe tener un responsable'],
+          ['Riesgo', 'Nadie controla su uso ni sabe si alguien la usa'],
+          ['Recomendación', 'Asignar responsable o desactivarla'],
+          ['Prioridad', 'Alta']
+        ]
+      },
+      chk: {
+        q: '¿Qué parte del hallazgo explica qué debería pasar?',
+        o: ['El criterio', 'La evidencia', 'El título'],
+        a: 0,
+        x: 'Es la referencia con la que se compara lo que se ha visto.'
+      }
+    },
+    {
+      h: 'Tipos de hallazgo',
+      p: [
+        'No conformidad: incumple un requisito. Debilidad: no incumple nada concreto, pero aumenta el riesgo.',
+        'Observación: algo a vigilar o mejorar. Buena práctica: algo que se hace bien y conviene mantener.'
+      ],
+      chk: {
+        q: 'Los registros del servidor están activados y se revisan. Es…',
+        o: ['Una buena práctica', 'Una no conformidad', 'Una debilidad'],
+        a: 0,
+        x: 'Un informe también recoge lo que está bien.'
+      }
+    },
+    {
+      h: 'Prioridades',
+      p: [
+        'Crítica: riesgo grave e inmediato. Alta: importante, a corregir pronto. Media: a planificar. Baja: mejora recomendable.',
+        'La prioridad sale del riesgo, no de lo fácil que sea arreglarlo.'
+      ]
+    },
+    {
+      h: 'El informe',
+      p: [
+        '1. Portada y control del documento. 2. Resumen para la dirección. 3. Alcance. 4. Metodología. 5. Limitaciones.',
+        '6. Hallazgos. 7. Buenas prácticas. 8. Plan de acción. 9. Conclusiones. 10. Anexos con las evidencias.',
+        'El resumen va para quien decide, sin tecnicismos. Los detalles técnicos van en los hallazgos y los anexos.'
+      ],
+      an: {
+        ic: '🩺',
+        t: 'Es el informe de un médico',
+        x: 'Arriba, un resumen que entiende el paciente. Después, las pruebas, los resultados y el tratamiento. Al final, los análisis completos.',
+        map: [['Resumen ejecutivo', 'Lo que entiende el paciente'], ['Hallazgos', 'Resultados'], ['Plan de acción', 'Tratamiento'], ['Anexos', 'Análisis completos']]
+      }
+    },
+    {
+      h: 'Plan de acción',
+      p: [
+        'Cada acción tiene responsable, fecha, prioridad y cómo se comprobará que está hecha.',
+        'Un hallazgo no se cierra sin evidencia de la corrección: decir «ya está» no basta.'
+      ],
+      caso: 'En el servidor del laboratorio: instalar las actualizaciones (alta), asignar responsable o desactivar la segunda cuenta de administrador (alta), limitar SSH a los equipos de administración (alta), documentar el cortafuegos (media) y hacer una prueba de restauración de copias (alta).',
+      chk: {
+        q: '¿Cuándo se cierra un hallazgo?',
+        o: ['Cuando hay evidencia de que se ha corregido', 'Cuando alguien dice que ya está', 'A los tres meses'],
+        a: 0,
+        x: 'Igual que al abrirlo: con pruebas.'
+      }
+    },
+    {
+      h: 'Ética del auditor',
+      p: [
+        'Actuar solo dentro del alcance y con autorización. Ser objetivo. Proteger la información que se ve.',
+        'No exagerar ni ocultar hallazgos. No usar lo que se descubre para otra cosa.'
+      ]
+    }
+  ],
+  quiz: [
+    {
+      q: '¿En qué se diferencia una auditoría de un pentest?',
+      o: ['La auditoría compara con criterios; el pentest intenta aprovechar fallos', 'Son lo mismo', 'El pentest no necesita permiso'],
+      a: 0,
+      x: 'Los dos necesitan autorización.'
+    },
+    {
+      q: '¿Qué es una evidencia?',
+      o: ['Una prueba que respalda una conclusión', 'Una opinión del auditor', 'Un rumor'],
+      a: 0,
+      x: 'Capturas, salidas de comandos, configuraciones, registros…'
+    },
+    {
+      q: 'Algo que no incumple un requisito pero aumenta el riesgo es…',
+      o: ['Una debilidad', 'Una no conformidad', 'Una buena práctica'],
+      a: 0,
+      x: 'La no conformidad sí incumple un requisito.'
+    },
+    {
+      q: '¿Para quién es el resumen ejecutivo?',
+      o: ['Para la dirección, sin tecnicismos', 'Solo para técnicos', 'Para nadie'],
+      a: 0,
+      x: 'Quien decide necesita entenderlo rápido.'
+    },
+    {
+      q: 'No hay prueba de que las copias se puedan restaurar. ¿Qué haces?',
+      o: ['Recomendar una prueba de restauración', 'Darlo por bueno', 'Borrar las copias'],
+      a: 0,
+      x: 'Una copia que no se ha probado no está garantizada.'
+    },
+    {
+      q: '¿Qué tiene cada acción del plan?',
+      o: ['Responsable, fecha, prioridad y forma de comprobarla', 'Solo un título', 'Solo la prioridad'],
+      a: 0,
+      x: 'Así se puede seguir y cerrar con evidencia.'
+    }
+  ],
+  prac: [
+    {
+      type: 'clas',
+      t: 'Clasifica los hallazgos del servidor',
+      ins: 'Elige el tipo que mejor encaja.',
+      cats: ['No conformidad', 'Debilidad', 'Buena práctica'],
+      items: [
+        ['Una cuenta de administrador sin responsable, cuando la norma exige uno', 0, 'Incumple un requisito.'],
+        ['Los registros están activados', 2, 'Se hace bien y hay que mantenerlo.'],
+        ['SSH accesible desde toda la red del laboratorio', 1, 'Aumenta el riesgo, aunque no haya una norma concreta.'],
+        ['Actualizaciones pendientes, cuando la política exige aplicarlas', 0, 'Incumple la política.'],
+        ['El cortafuegos no tiene documentación', 1, 'Dificulta saber si las reglas son correctas.']
+      ]
+    },
+    {
+      type: 'ord',
+      t: 'Estructura del informe',
+      ins: 'Ordena las partes del informe técnico.',
+      items: ['Portada y control del documento', 'Resumen ejecutivo', 'Alcance', 'Metodología', 'Limitaciones', 'Hallazgos', 'Buenas prácticas', 'Plan de acción', 'Conclusiones', 'Anexos']
+    },
+    {
+      type: 'match',
+      t: 'Las partes de un hallazgo',
+      ins: 'Hallazgo: «SSH abierto a toda la red del laboratorio». Elige qué parte es cada frase.',
+      items: [
+        ['«El comando ss muestra el puerto 22 accesible desde 192.168.x.x»', ['Evidencia', 'Criterio', 'Recomendación'], 0, 'Es lo que se ha visto.'],
+        ['«La administración remota debe limitarse a equipos autorizados»', ['Criterio', 'Riesgo', 'Evidencia'], 0, 'Es lo que debería pasar.'],
+        ['«Cualquier equipo comprometido del laboratorio podría intentar entrar»', ['Riesgo', 'Título', 'Criterio'], 0, 'Explica por qué importa.'],
+        ['«Permitir SSH solo desde los equipos de administración»', ['Recomendación', 'Evidencia', 'Riesgo'], 0, 'Es lo que hay que hacer.']
+      ]
+    }
+  ],
+  cards: [
+    ['Auditoría', 'Comparar con criterios y demostrarlo con evidencias.'],
+    ['Análisis de vulnerabilidades', 'Buscar fallos conocidos, a menudo con herramientas.'],
+    ['Pentest', 'Intentar aprovechar fallos de forma controlada y autorizada.'],
+    ['Partes de un hallazgo', 'Título, evidencia, criterio, riesgo, recomendación y prioridad.'],
+    ['Tipos de hallazgo', 'No conformidad, debilidad, observación y buena práctica.'],
+    ['Prioridades', 'Crítica, alta, media y baja.'],
+    ['Partes del informe', 'Portada, resumen, alcance, metodología, limitaciones, hallazgos, buenas prácticas, plan, conclusiones y anexos.'],
+    ['¿Cuándo se cierra un hallazgo?', 'Solo con evidencia de la corrección.']
+  ],
+  caso: 'El servidor del laboratorio'
 }
 ];
